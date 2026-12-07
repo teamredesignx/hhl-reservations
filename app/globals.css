@@ -13,14 +13,14 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--blue);min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.5}
+body{margin:0;font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--blue);min-height:100vh;min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.5}
 .hidden{display:none!important}
 .accent{color:var(--leaf-l)}
 .ico{width:1.1em;height:1.1em;flex:none;vertical-align:-.15em}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
 
-.app{min-height:100dvh;display:flex;flex-direction:column}
+.app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 
 /* ---------- HERO (brand side) ---------- */
 .hero{--tw:520px;position:relative;color:#fff;overflow:hidden;display:flex;flex-direction:column;
@@ -290,7 +290,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .field.invalid .tp-btn{border-color:var(--err);box-shadow:0 0 0 4px rgba(198,40,40,.1)}
 /* opens as a centred card over a dimmed page, so it is always fully visible wherever the box sits on screen */
 .tp-shade{position:fixed;inset:0;z-index:59;background:rgba(0,36,58,.5);backdrop-filter:blur(2px)}
-.tp-pop{position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;padding:18px;background:#fff;border-radius:22px;box-shadow:0 24px 70px rgba(0,20,34,.45);animation:pop .25s var(--ease)}
+.tp-pop{position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto;padding:18px;background:#fff;border-radius:22px;box-shadow:0 24px 70px rgba(0,20,34,.45);animation:pop .25s var(--ease)}
 .tp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
 .tp-head b{font-size:19px;font-weight:800;color:var(--navy)}
 .tp-close{white-space:nowrap;flex:none;border:0;background:var(--snow);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:800;color:var(--blue);cursor:pointer;border:1.5px solid var(--line)}
@@ -321,7 +321,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .tp-loose{margin-top:20px}
 .tp-grid.l.tp-loose:only-of-type,.tp-pop:not(.sp) .tp-head+.tp-grid.l.tp-loose{grid-template-columns:1fr;margin-top:0}
 /* searchable country card: title and search stay put, only the list scrolls */
-.tp-pop.sp{display:flex;flex-direction:column;overflow:hidden;max-height:min(620px,calc(100dvh - 28px))}
+.tp-pop.sp{display:flex;flex-direction:column;overflow:hidden;max-height:min(620px,calc(100vh - 28px));max-height:min(620px,calc(100dvh - 28px))}
 .tp-search{flex:none;width:100%;min-height:56px;padding:12px 18px;margin:0 0 14px;font-size:17px;font-weight:600;background:#fff;border:1.5px solid var(--line);border-radius:14px;outline:0;appearance:none;-webkit-appearance:none}
 .tp-search:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,78,122,.16)}
 .tp-list{flex:1;min-height:0;overflow:auto;display:grid;gap:10px;padding:2px 2px 6px;overscroll-behavior:contain}
@@ -484,7 +484,7 @@ input[type=time]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,78,1
 /* ---------- DESKTOP: split layout, whole form on one screen ---------- */
 @media (min-width:960px){
   .app{flex-direction:row}
-  .hero{--tw:560px;flex:0 0 40%;position:sticky;top:0;height:100dvh;justify-content:flex-start}
+  .hero{--tw:560px;flex:0 0 40%;position:sticky;top:0;height:100vh;height:100dvh;justify-content:flex-start}
   .cover-band{padding:clamp(18px,3.4vh,34px) clamp(24px,3vw,48px) clamp(18px,3vh,34px)}
   .hero-inner{max-width:none;margin:0;padding:0 clamp(24px,3vw,48px)}
   .cover-band{padding-top:clamp(18px,3.4vh,34px)}
@@ -739,7 +739,7 @@ input[type=time]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,78,1
 
 /* ---------- phones and tablets: pop-up lists (airline, ID, country, times) fit the screen, one tidy column, header stays put ---------- */
 @media (max-width:959px){
-  .tp-pop{width:calc(100vw - 20px);max-width:460px;max-height:calc(100dvh - 20px);padding:0 14px 16px;border-radius:22px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .tp-pop{width:calc(100vw - 20px);max-width:460px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);padding:0 14px 16px;border-radius:22px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .tp-pop .tp-head{position:sticky;top:0;z-index:2;margin:0 -14px 12px;padding:16px 14px 12px;background:#fff;border-bottom:1px solid var(--line)}
   .tp-pop .tp-head b{font-size:17px}
   .tp-pop .tp-close{padding:8px 14px;font-size:13px}

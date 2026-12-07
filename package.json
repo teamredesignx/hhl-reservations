@@ -8,6 +8,14 @@
     "build": "next build",
     "start": "next start"
   },
+  "browserslist": [
+    "iOS >= 12",
+    "Safari >= 12",
+    "last 3 Chrome versions",
+    "last 3 Firefox versions",
+    "last 3 Edge versions",
+    "Android >= 8"
+  ],
   "engines": {
     "node": ">=20.9.0"
   },
