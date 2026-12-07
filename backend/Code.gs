@@ -243,18 +243,18 @@ var tr = rows.map(function (r) {
 }).join('');
 
 var logoB64 = assetData_('hhl-logo-pdf.png'), stampB64 = assetData_('hhl-stamp-ink.png');
-var logoCell = logoB64 ? '<td width="110" bgcolor="#004e7a" align="right" style="vertical-align:middle;padding:14px 30px 14px 0;background:#004e7a"><img src="data:image/png;base64,' + logoB64 + '" width="80" height="80" style="display:block"></td>' : '';
+var logoCell = logoB64 ? '<td width="110" align="right" style="vertical-align:middle;padding:20px 30px 12px 0;border-bottom:4px solid #61ac27"><img src="data:image/png;base64,' + logoB64 + '" width="80" height="80" style="display:block"></td>' : '';
 var stampCell = stampB64 ? '<td width="190" align="right" style="vertical-align:middle"><img src="data:image/png;base64,' + stampB64 + '" width="165" height="165" style="display:block"></td>' : '';
 var issued = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'd MMM yyyy');
 
 // Everything is sized to fit one page: compact header, tight rows, and the stamp sits beside the hotel address (not in its own block below).
 var html = '<html><body style="font-family:Arial,Helvetica,sans-serif;color:#10222f;margin:0">' +
-  '<table width="100%" bgcolor="#004e7a" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;background:#004e7a"><tr><td bgcolor="#004e7a" style="vertical-align:middle;padding:22px 30px;background:#004e7a">' +
-  '<div style="font-size:27px;font-weight:bold;color:#ffffff"><font color="#ffffff">' + h_(HOTEL.name) + '</font></div>' +
-  '<div style="font-size:11px;letter-spacing:2px;margin-top:6px;color:#ffffff"><font color="#ffffff">' + h_(HOTEL.tagline) + '</font></div></td>' + logoCell + '</tr></table>' +
-  '<div style="padding:30px 30px 0 30px">' +
+  '<table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse"><tr><td style="vertical-align:middle;padding:26px 30px 16px 30px;border-bottom:4px solid #61ac27">' +
+  '<div style="font-size:27px;font-weight:bold;color:#004e7a">' + h_(HOTEL.name) + '</div>' +
+  '<div style="font-size:11px;letter-spacing:2px;margin-top:6px;color:#556b7b">' + h_(HOTEL.tagline) + '</div></td>' + logoCell + '</tr></table>' +
+  '<div style="padding:22px 30px 0 30px">' +
   '<div style="font-size:23px;font-weight:bold;color:#004e7a">Reservation confirmation</div>' +
-  '<div style="height:4px;width:60px;background:#61ac27;margin:10px 0 20px"></div>' +
+  '<div style="height:4px;width:60px;background:#61ac27;margin:8px 0 16px"></div>' +
   '<p style="font-size:13.5px;line-height:1.7;margin:0 0 18px">Dear ' + h_(d.customerName) + ', thank you for choosing ' + h_(HOTEL.name) +
   '. We have received your reservation. Please keep this confirmation and show it when you arrive.</p>' +
   '<table style="width:100%;border-collapse:collapse">' + tr + '</table>' +
