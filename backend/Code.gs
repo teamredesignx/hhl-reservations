@@ -235,35 +235,37 @@ function makePdf_(d, nums, nights) {
     ['Email', d.customerEmail]
   ];
   if (d.guestNameRoomNo) rows.push(['Visiting guest / room', d.guestNameRoomNo]);
-  if (d.specialRequests) rows.push(['Special requests', d.specialRequests]);
+  if (d.specialRequests) rows.push(['Special requests', String(d.specialRequests).slice(0, 160)]); // kept short so the PDF always stays on ONE page
 
-  var tr = rows.map(function (r) {
-    return '<tr><td style="padding:9px 12px;border-bottom:1px solid #dbe6ee;color:#556b7b;width:38%">' + h_(r[0]) +
-      '</td><td style="padding:9px 12px;border-bottom:1px solid #dbe6ee;font-weight:bold;color:#10222f">' + h_(r[1]) + '</td></tr>';
-  }).join('');
+var tr = rows.map(function (r) {
+  return '<tr><td style="padding:5px 10px;border-bottom:1px solid #dbe6ee;color:#556b7b;width:38%;font-size:12px">' + h_(r[0]) +
+    '</td><td style="padding:5px 10px;border-bottom:1px solid #dbe6ee;font-weight:bold;color:#10222f;font-size:12px">' + h_(r[1]) + '</td></tr>';
+}).join('');
 
-  var logoB64 = assetData_('hhl-logo-pdf.png'), stampB64 = assetData_('hhl-stamp-ink.png');
-var logoCell = logoB64 ? '<td width="100" align="right" style="vertical-align:middle"><img src="data:image/png;base64,' + logoB64 + '" width="84" height="84" style="display:block"></td>' : '';
-var stampBlock = stampB64 ? '<table style="width:100%;border-collapse:collapse;margin-top:26px"><tr>' +
-'<td style="vertical-align:bottom;font-size:12px;color:#556b7b;line-height:1.6">Issued ' + h_(Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'd MMM yyyy')) + '<br>This confirmation is valid with the hotel stamp.</td>' +
-'<td width="190" align="right" style="vertical-align:bottom"><img src="data:image/png;base64,' + stampB64 + '" width="170" height="170" style="display:block"></td></tr></table>' : '';
+var logoB64 = assetData_('hhl-logo-pdf.png'), stampB64 = assetData_('hhl-stamp-ink.png');
+var logoCell = logoB64 ? '<td width="76" align="right" style="vertical-align:middle"><img src="data:image/png;base64,' + logoB64 + '" width="62" height="62" style="display:block"></td>' : '';
+var stampCell = stampB64 ? '<td width="130" align="right" style="vertical-align:middle"><img src="data:image/png;base64,' + stampB64 + '" width="118" height="118" style="display:block"></td>' : '';
+var issued = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'd MMM yyyy');
+
+// Everything is sized to fit one page: compact header, tight rows, and the stamp sits beside the hotel address (not in its own block below).
 var html = '<html><body style="font-family:Arial,Helvetica,sans-serif;color:#10222f;margin:0">' +
-    '<div style="background:#004e7a;color:#ffffff;padding:20px 30px"><table style="width:100%;border-collapse:collapse"><tr><td style="vertical-align:middle;color:#ffffff">' +
-    '<div style="font-size:26px;font-weight:bold">' + h_(HOTEL.name) + '</div>' +
-    '<div style="font-size:13px;letter-spacing:2px;margin-top:4px">' + h_(HOTEL.tagline) + '</div></td>' + logoCell + '</tr></table></div>' +
-    '<div style="padding:28px 30px">' +
-    '<div style="font-size:22px;font-weight:bold;color:#004e7a">Reservation confirmation</div>' +
-    '<div style="height:4px;width:60px;background:#61ac27;margin:8px 0 18px"></div>' +
-    '<p style="font-size:14px;line-height:1.6">Dear ' + h_(d.customerName) + ', thank you for choosing ' + h_(HOTEL.name) +
-    '. We have received your reservation. Please keep this confirmation and show it when you arrive.</p>' +
-    '<table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:10px">' + tr + '</table>' +
-    '<p style="font-size:13px;line-height:1.6;margin-top:22px;color:#556b7b">Please bring the ID you registered with. ' +
-    'If anything above is not right, or you need to change your booking, please contact us.</p>' +
-    '<div style="margin-top:22px;padding:14px 16px;background:#eaf3e0;border-radius:8px;font-size:13px;line-height:1.7">' +
-    '<b>' + h_(HOTEL.name) + '</b><br>' + h_(HOTEL.address) + '<br>' + h_(HOTEL.phones) + '<br>' + h_(HOTEL.email) + '</div>' +
-    stampBlock + '</div></body></html>';
+  '<div style="background:#004e7a;color:#ffffff;padding:12px 24px"><table style="width:100%;border-collapse:collapse"><tr><td style="vertical-align:middle;color:#ffffff">' +
+  '<div style="font-size:22px;font-weight:bold">' + h_(HOTEL.name) + '</div>' +
+  '<div style="font-size:11px;letter-spacing:2px;margin-top:3px">' + h_(HOTEL.tagline) + '</div></td>' + logoCell + '</tr></table></div>' +
+  '<div style="padding:16px 24px 0 24px">' +
+  '<div style="font-size:19px;font-weight:bold;color:#004e7a">Reservation confirmation</div>' +
+  '<div style="height:3px;width:50px;background:#61ac27;margin:6px 0 10px"></div>' +
+  '<p style="font-size:12px;line-height:1.5;margin:0 0 8px">Dear ' + h_(d.customerName) + ', thank you for choosing ' + h_(HOTEL.name) +
+  '. We have received your reservation. Please keep this confirmation and show it when you arrive.</p>' +
+  '<table style="width:100%;border-collapse:collapse">' + tr + '</table>' +
+  '<p style="font-size:11px;line-height:1.5;margin:8px 0 0;color:#556b7b">Please bring the ID you registered with. If anything above is not right, or you need to change your booking, please contact us.</p>' +
+  '<table style="width:100%;border-collapse:collapse;margin-top:10px;page-break-inside:avoid"><tr>' +
+  '<td style="vertical-align:middle;padding:10px 14px;background:#eaf3e0;font-size:11.5px;line-height:1.6">' +
+  '<b>' + h_(HOTEL.name) + '</b><br>' + h_(HOTEL.address) + '<br>' + h_(HOTEL.phones) + '<br>' + h_(HOTEL.email) +
+  '<br><span style="color:#556b7b">Issued ' + h_(issued) + ' · valid with the hotel stamp</span></td>' + stampCell +
+  '</tr></table></div></body></html>';
 
-  return Utilities.newBlob(html, 'text/html', 'confirmation.html').getAs('application/pdf')
+return Utilities.newBlob(html, 'text/html', 'confirmation.html').getAs('application/pdf')
     .setName('Hera Lodge confirmation ' + nums.booking + '.pdf');
 }
 
