@@ -1,0 +1,64 @@
+name: Deploy backend to Google Apps Script
+
+# Runs when backend/Code.gs (or the manifest) changes on main. It pushes the code to the Apps Script
+# project and publishes it as a new version of the SAME web app deployment, so the /exec address never changes.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/Code.gs"
+      - "backend/appsscript.json"
+      - ".github/workflows/deploy-backend.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-backend
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CLASP_VERSION: "3.4.1"
+  # Public identifier (not a secret): the existing web app deployment whose address the website uses.
+  DEPLOYMENT_ID: "AKfycbylpgVp2ky6C-e86KrrycTHflZgya3dXivTiksIxuVmkixcwjYGGmUCi4b_id7yVD6Y"
+  CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check the Google sign-in secret exists
+        id: gate
+        run: |
+          if [ -z "$CLASPRC_JSON" ]; then
+            echo "::warning title=Backend not deployed::Add the CLASPRC_JSON secret (see backend/README.md, 'Automatic deploy from GitHub') and re-run this workflow."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.ready == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.ready == 'true'
+        with:
+          node-version: 22
+
+      - name: Sign in to Google (clasp)
+        if: steps.gate.outputs.ready == 'true'
+        run: printf '%s' "$CLASPRC_JSON" > "$HOME/.clasprc.json"
+
+      - name: Push the code to Apps Script
+        if: steps.gate.outputs.ready == 'true'
+        run: npx --yes @google/clasp@${CLASP_VERSION} push --force
+
+      - name: Publish a new version of the existing web app
+        if: steps.gate.outputs.ready == 'true'
+        run: npx --yes @google/clasp@${CLASP_VERSION} deploy --deploymentId "$DEPLOYMENT_ID" --description "GitHub ${GITHUB_SHA::7}"
+
+      - name: Remove the saved sign-in
+        if: always()
+        run: rm -f "$HOME/.clasprc.json"
