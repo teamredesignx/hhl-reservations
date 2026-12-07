@@ -1,82 +1,155 @@
 # Hotel Hera Lodge · Online Guest Reservation
 
-Live site: **https://hhl-reservations.vercel.app**
+**Live site: [hhl-reservations.vercel.app](https://hhl-reservations.vercel.app)**
 
-A Next.js (App Router, TypeScript) version of the reservation form. It is an installable PWA
-(works offline, can be added to the home screen) and sends each reservation to a Google Apps Script web app.
+A fast, friendly, installable web app that lets guests of **Hotel Hera Lodge** (Tilganga, Kathmandu, near Tribhuvan International Airport) reserve a room in four short steps, on any phone, tablet or computer. Each reservation is saved securely, the guest receives a PDF confirmation by email, and the hotel is notified instantly.
 
-## What is where
+It was designed for guests of all reading and technology levels: large touch targets, plain-language questions, one-tap shortcuts, and clear, calm screens.
+
+---
+
+## What it does
+
+**For the guest**
+
+- A four-step reservation form: **Stay**, **Arrival**, **About you**, **Confirm**, with a progress road and a van that drives you through the steps.
+- Plain-language date and time pickers with one-tap shortcuts (Today, Tomorrow, 1 night, 2 nights, 1 week).
+- Easy pickers for airline, flight number and landing time, for country (with search) and for ID type. No tiny native menus.
+- Optional airport pickup, with the flight details collected in a ticket-style layout.
+- Photo upload for the guest's ID, shrunk automatically on the device before sending.
+- A review screen with **Edit** buttons, a **Start over** button, and a draft that is saved automatically if the page is closed.
+- Works **offline**: a reservation completed without internet is kept safely and sent when the connection returns.
+- Installable on a phone's home screen like an app (PWA).
+- A **PDF confirmation** emailed automatically, with booking confirmation and reference numbers.
+
+**For the hotel**
+
+- Every booking becomes one row in a Google Sheet, with links to the ID photo and the PDF.
+- Each guest's ID photo is stored in its own **private** Google Drive folder.
+- A new-booking email arrives at the hotel's inbox with the key details.
+- Repeated sends of the same reservation never create duplicate bookings.
+
+---
+
+## How it works
+
+```
+ Guest's phone / computer
+        |
+        |   Next.js web app  (hosted on Vercel, rebuilt automatically from GitHub)
+        v
+ Google Apps Script web app   (runs as the hotel's Google account)
+        |
+        +--> Google Sheet   : one row per reservation
+        +--> Google Drive   : private folder for ID photos, private folder for PDFs
+        +--> Gmail          : PDF to the guest, notice to the hotel
+```
+
+The website itself stores no guest data. Reservations and documents live only in the hotel's own Google account.
+
+---
+
+## Technology
+
+| Area | Choice |
+|---|---|
+| Framework | Next.js (App Router) with React and TypeScript |
+| Styling | Hand-written CSS, responsive for laptop, tablet and phone |
+| App features | Progressive Web App: web manifest and service worker (offline shell and queued reservations) |
+| Backend | Google Apps Script web app with Google Sheets, Google Drive and Gmail |
+| Hosting | Vercel (automatic deploys from GitHub) |
+
+---
+
+## Project structure
 
 | Path | What it is |
 |---|---|
 | `app/layout.tsx` | Page title, description, theme colour, icons, font preload |
 | `app/page.tsx` | The page. Renders the form markup on the server, then starts the logic |
-| `app/markup.ts` | The form's HTML (header, 4 steps, pop-ups, success screen) |
+| `app/markup.ts` | The form's HTML (header, four steps, pop-ups, success screen) |
 | `app/ReservationApp.tsx` | Small client component that starts the form logic in the browser |
 | `app/globals.css` | All styling (laptop, tablet and phone layouts) |
-| `lib/reservation.ts` | The form logic: steps, validation, pickers, draft saving, Start over, offline queue, submit |
-| `public/sw.js` | Service worker (offline shell + queued reservations) |
-| `public/manifest.webmanifest` | PWA settings (name, icons, colours) |
+| `lib/reservation.ts` | Form logic: steps, checks, pickers, draft saving, Start over, offline queue, submit |
+| `public/sw.js` | Service worker (offline shell and queued reservations) |
+| `public/manifest.webmanifest` | App install settings (name, icons, colours) |
 | `public/assets`, `public/icons`, `public/fonts` | Logo, cover image, leaves, app icons, Montserrat font |
-| `backend/Code.gs` | The complete Google Apps Script backend: receives bookings, saves ID photos to Drive, makes the PDF, writes the sheet, sends the emails |
-| `backend/README.md` | Setup guide for the Apps Script and Drive folder |
-| `next.config.ts` | Security and cache headers |
+| `backend/Code.gs` | The complete Google Apps Script backend |
+| `backend/README.md` | Backend setup, safety and maintenance guide |
+| `next.config.ts` | Security and caching headers |
 
-## Run it on your computer
+---
+
+## Getting started
+
+Requires **Node.js 20.9 or newer**.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000   (the service worker is switched off in dev)
+npm run dev        # http://localhost:3000  (the service worker is off in development)
 npm run build      # production build
-npm start          # run the production build (try the offline/PWA behaviour here)
+npm start          # run the production build locally (test the offline / install behaviour here)
 ```
 
-Needs Node 20.9 or newer.
+### Configuration
 
-## Settings
-
-Copy `.env.example` to `.env.local` and set your Apps Script address:
+Create `.env.local` (see `.env.example`) with the address of the Google Apps Script web app:
 
 ```
-NEXT_PUBLIC_RESERVATION_ENDPOINT=https://script.google.com/macros/s/XXXX/exec
+NEXT_PUBLIC_RESERVATION_ENDPOINT=https://script.google.com/macros/s/XXXXXXXX/exec
 ```
 
-If it is left out, the form shows a "could not reach the booking service" message instead of sending.
+This setting is **required**. Without it the form cannot send reservations and shows a friendly "could not reach the booking service" message.
 
-## IMPORTANT: Google Apps Script backend (and Google Drive for ID photos)
+### Backend
 
-The form posts to your Apps Script web app, and the script saves each guest's ID photo into a private Google Drive folder.
-The whole backend is `backend/Code.gs`: paste it into the Apps Script attached to the reservations Google Sheet, run `setup`, and deploy it as a Web app.
-**Step-by-step guide: `backend/README.md`.** Until this is done, real submissions fail with
-"Script function not found: doPost" (the script is not deployed yet).
+The whole backend is `backend/Code.gs`. It is pasted into an Apps Script project attached to the reservations Google Sheet, set up once with the `setup` function, and deployed as a web app. The step-by-step guide, including privacy notes, limits and how to update it, is in [`backend/README.md`](backend/README.md).
 
-## Put it on GitHub
+> The backend runs inside Google, so a website redeploy does not change it. After editing `backend/Code.gs`, paste the new version into Apps Script and deploy a **new version** of the existing web app deployment (the `/exec` address stays the same).
 
-```bash
-git init
-git add .
-git commit -m "Hotel Hera Lodge reservation (Next.js)"
-git branch -M main
-git remote add origin https://github.com/YOUR-NAME/YOUR-REPO.git
-git push -u origin main
-```
+---
 
-(No Git on the computer? Create an empty repository on github.com, then use
-**Add file > Upload files** and drag in everything in this folder except `node_modules` and `.next`.)
+## Deployment
 
-## Host it on Vercel
+The site is deployed on **Vercel** from the `main` branch of this repository.
 
-1. Go to vercel.com, **Add New > Project**, and import the GitHub repository.
-2. Vercel detects Next.js by itself. Leave the build settings as they are.
-3. Name the project **hhl-reservations** (this gives the address `hhl-reservations.vercel.app`).
-4. Under **Environment Variables**, add `NEXT_PUBLIC_RESERVATION_ENDPOINT` = your Apps Script `/exec` link. **Required**: without it the form cannot send reservations.
-5. Click **Deploy**. Every later push to `main` redeploys automatically.
+1. Push to `main`. Vercel builds and publishes automatically.
+2. Environment variable on Vercel: `NEXT_PUBLIC_RESERVATION_ENDPOINT` (Production and Preview).
+3. After changing `public/sw.js` or the files it caches, increase `VERSION` in `public/sw.js` so returning visitors receive the update.
 
-After the first deploy, open the site on a phone and choose **Add to Home Screen** to check the app install.
+---
 
-## Notes
+## Privacy and security
 
-- `lib/reservation.ts` is the original page logic moved across as-is (it has `// @ts-nocheck` at the top).
-  The layout, page, config and starter component are fully typed.
-- When you change the service worker or the files it caches, bump `VERSION` in `public/sw.js`
-  so returning visitors get the update.
+- Guests' ID photos and details are written only to the hotel's private Google Drive and Sheet. Keep those folders private and share them only with the staff who need them.
+- The Drive folder IDs and all private settings stay inside the Apps Script project. They are not in this repository.
+- The backend validates every request: required fields, email format, dates, and photo type and size (JPG, PNG or WebP).
+- Anything a guest types that starts with `=`, `+`, `-` or `@` is stored as plain text, so it can never run as a spreadsheet formula.
+- Each reservation carries a unique id, so a repeated send is recognised and never booked twice.
+- The consent tick-box tells guests their ID photo is stored securely for guest registration.
+
+---
+
+## About the hotel
+
+**Hotel Hera Lodge** · Road No. 5, Tilganga, Kathmandu 44600, Nepal
+Phone / WhatsApp: +977 985-1090217 · +977 984-1625002
+Email: hotelheralodge@gmail.com
+
+---
+
+## Built by Team Redesign X
+
+This project was designed and built by **Team Redesign X**, a website redesign studio. We redesign and architect websites.
+
+| | |
+|---|---|
+| **Email** | [contact@teamredesign.com](mailto:contact@teamredesign.com) |
+| **GitHub** | [github.com/teamredesignx](https://github.com/teamredesignx) |
+| **Instagram** | [instagram.com/teamredesignx](https://www.instagram.com/teamredesignx/) |
+| **X** | [x.com/teamredesignx](https://x.com/teamredesignx) |
+| **YouTube** | [youtube.com/@teamredesignx](https://www.youtube.com/@teamredesignx) |
+| **LinkedIn** | [linkedin.com/company/teamredesignx](https://www.linkedin.com/company/teamredesignx) |
+| **Based in** | Australia |
+
+&copy; 2026 Team Redesign X. All rights reserved. Built for Hotel Hera Lodge.
