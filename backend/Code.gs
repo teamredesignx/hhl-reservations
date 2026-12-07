@@ -235,7 +235,7 @@ function makePdf_(d, nums, nights) {
     ['Email', d.customerEmail]
   ];
   if (d.guestNameRoomNo) rows.push(['Visiting guest / room', d.guestNameRoomNo]);
-  if (d.specialRequests) rows.push(['Special requests', String(d.specialRequests).slice(0, 160)]); // kept short so the PDF always stays on ONE page
+  if (d.specialRequests) rows.push(['Special requests', String(d.specialRequests).slice(0, 160) + (String(d.specialRequests).length > 160 ? '…' : '')]); // kept short so the PDF always stays on ONE page
 
 var tr = rows.map(function (r) {
   return '<tr><td style="padding:5px 10px;border-bottom:1px solid #dbe6ee;color:#556b7b;width:38%;font-size:12px">' + h_(r[0]) +
@@ -243,15 +243,15 @@ var tr = rows.map(function (r) {
 }).join('');
 
 var logoB64 = assetData_('hhl-logo-pdf.png'), stampB64 = assetData_('hhl-stamp-ink.png');
-var logoCell = logoB64 ? '<td width="76" align="right" style="vertical-align:middle"><img src="data:image/png;base64,' + logoB64 + '" width="62" height="62" style="display:block"></td>' : '';
-var stampCell = stampB64 ? '<td width="130" align="right" style="vertical-align:middle"><img src="data:image/png;base64,' + stampB64 + '" width="118" height="118" style="display:block"></td>' : '';
+var logoCell = logoB64 ? '<td width="90" bgcolor="#004e7a" align="right" style="vertical-align:middle;padding:10px 24px 10px 0;background:#004e7a"><img src="data:image/png;base64,' + logoB64 + '" width="62" height="62" style="display:block"></td>' : '';
+var stampCell = stampB64 ? '<td width="160" align="right" style="vertical-align:middle"><img src="data:image/png;base64,' + stampB64 + '" width="140" height="140" style="display:block"></td>' : '';
 var issued = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'd MMM yyyy');
 
 // Everything is sized to fit one page: compact header, tight rows, and the stamp sits beside the hotel address (not in its own block below).
 var html = '<html><body style="font-family:Arial,Helvetica,sans-serif;color:#10222f;margin:0">' +
-  '<div style="background:#004e7a;color:#ffffff;padding:12px 24px"><table style="width:100%;border-collapse:collapse"><tr><td style="vertical-align:middle;color:#ffffff">' +
-  '<div style="font-size:22px;font-weight:bold">' + h_(HOTEL.name) + '</div>' +
-  '<div style="font-size:11px;letter-spacing:2px;margin-top:3px">' + h_(HOTEL.tagline) + '</div></td>' + logoCell + '</tr></table></div>' +
+  '<table width="100%" bgcolor="#004e7a" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;background:#004e7a"><tr><td bgcolor="#004e7a" style="vertical-align:middle;padding:14px 24px;background:#004e7a">' +
+  '<div style="font-size:22px;font-weight:bold;color:#ffffff"><font color="#ffffff">' + h_(HOTEL.name) + '</font></div>' +
+  '<div style="font-size:11px;letter-spacing:2px;margin-top:3px;color:#ffffff"><font color="#ffffff">' + h_(HOTEL.tagline) + '</font></div></td>' + logoCell + '</tr></table>' +
   '<div style="padding:16px 24px 0 24px">' +
   '<div style="font-size:19px;font-weight:bold;color:#004e7a">Reservation confirmation</div>' +
   '<div style="height:3px;width:50px;background:#61ac27;margin:6px 0 10px"></div>' +
@@ -260,7 +260,7 @@ var html = '<html><body style="font-family:Arial,Helvetica,sans-serif;color:#102
   '<table style="width:100%;border-collapse:collapse">' + tr + '</table>' +
   '<p style="font-size:11px;line-height:1.5;margin:8px 0 0;color:#556b7b">Please bring the ID you registered with. If anything above is not right, or you need to change your booking, please contact us.</p>' +
   '<table style="width:100%;border-collapse:collapse;margin-top:10px;page-break-inside:avoid"><tr>' +
-  '<td style="vertical-align:middle;padding:10px 14px;background:#eaf3e0;font-size:11.5px;line-height:1.6">' +
+  '<td bgcolor="#eaf3e0" style="vertical-align:middle;padding:12px 16px;background:#eaf3e0;font-size:11.5px;line-height:1.6">' +
   '<b>' + h_(HOTEL.name) + '</b><br>' + h_(HOTEL.address) + '<br>' + h_(HOTEL.phones) + '<br>' + h_(HOTEL.email) +
   '<br><span style="color:#556b7b">Issued ' + h_(issued) + ' · valid with the hotel stamp</span></td>' + stampCell +
   '</tr></table></div></body></html>';
