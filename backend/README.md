@@ -41,9 +41,41 @@ so nothing private goes to GitHub.
 8. *(Optional)* Choose **testBooking** and Run: it sends a made-up booking through everything, with the email going to you only.
    Delete the test row and the test Drive items afterwards, then run **resetNumbering** so the first real guest is number 1.
 
+## Automatic deploy from GitHub
+
+Changing `backend/Code.gs` on GitHub updates the live Google script by itself. A GitHub Action
+(`.github/workflows/deploy-backend.yml`) uses Google's `clasp` tool to push the code to Apps Script and publish it as a
+**new version of the existing web app deployment**, so the `/exec` address never changes.
+
+It runs on every push to `main` that touches `backend/Code.gs` or `backend/appsscript.json`, and can also be started by hand
+(**Actions > Deploy backend to Google Apps Script > Run workflow**).
+
+### One-time setup (already done for this project except the secret)
+
+1. Google account > Apps Script **Settings** > **Google Apps Script API: On** (done).
+2. On a computer: `npx @google/clasp login` and approve with the hotel's Google account. This writes `~/.clasprc.json`.
+3. GitHub repository > **Settings > Secrets and variables > Actions > New repository secret**
+   - Name: `CLASPRC_JSON`
+   - Value: the full contents of `~/.clasprc.json` (Windows: `C:\Users\<you>\.clasprc.json`)
+4. **Actions** tab > the latest "Deploy backend" run > **Re-run all jobs**. A green tick means the live script now matches GitHub.
+
+Until the secret exists the workflow finishes with a yellow notice ("Backend not deployed"), and nothing else is affected.
+
+### Good to know
+
+- **GitHub is now the source of truth.** Every automatic deploy overwrites the code in the Apps Script editor. Make backend
+  changes in this repository, not in the Apps Script editor (or copy your editor changes back into `backend/Code.gs` first).
+- `backend/appsscript.json` holds the script's settings (time zone Asia/Kathmandu, web app runs as the hotel account, open to
+  anyone). Keep it in step with the project.
+- The script's private settings (the Drive folder ID, the booking counters) live in Apps Script **Script properties**, so they
+  survive every deploy. The `useMyOwnIdFolder` function in this file keeps a placeholder; it is only needed on a brand-new project.
+- If the Google sign-in ever expires or is revoked, repeat steps 2 and 3.
+- The sign-in token can edit your Apps Script projects. Treat the secret like a password, and delete it
+  (and revoke clasp at myaccount.google.com/permissions) if the repository access changes.
 ## Changing the script later
 
-After any edit: **Deploy > Manage deployments > pencil > Version: New version > Deploy.**
+With automatic deploy set up, just commit the change to `backend/Code.gs` on `main`.
+Manually (without automatic deploy): paste it into Apps Script, then **Deploy > Manage deployments > pencil > Version: New version > Deploy**.
 Edit the existing deployment, do not create a new one, so the `/exec` link stays the same.
 
 ## Checking that it is live
