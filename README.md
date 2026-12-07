@@ -75,7 +75,10 @@ The website itself stores no guest data. Reservations and documents live only in
 | `public/manifest.webmanifest` | App install settings (name, icons, colours) |
 | `public/assets`, `public/icons`, `public/fonts` | Logo, cover image, leaves, app icons, Montserrat font |
 | `backend/Code.gs` | The complete Google Apps Script backend |
+| `backend/appsscript.json` | Apps Script settings (time zone, web app access) |
 | `backend/README.md` | Backend setup, safety and maintenance guide |
+| `.github/workflows/deploy-backend.yml` | GitHub Action that deploys the backend to Google when `backend/Code.gs` changes |
+| `.clasp.json` | Tells `clasp` which Apps Script project to update |
 | `next.config.ts` | Security and caching headers |
 
 ---
@@ -105,7 +108,7 @@ This setting is **required**. Without it the form cannot send reservations and s
 
 The whole backend is `backend/Code.gs`. It is pasted into an Apps Script project attached to the reservations Google Sheet, set up once with the `setup` function, and deployed as a web app. The step-by-step guide, including privacy notes, limits and how to update it, is in [`backend/README.md`](backend/README.md).
 
-> The backend runs inside Google, so a website redeploy does not change it. After editing `backend/Code.gs`, paste the new version into Apps Script and deploy a **new version** of the existing web app deployment (the `/exec` address stays the same).
+> The backend runs inside Google, but it is kept in step with this repository: a push to `main` that changes `backend/Code.gs` is deployed to Apps Script automatically by GitHub Actions (see [ackend/README.md](backend/README.md#automatic-deploy-from-github)). The `/exec` address never changes.
 
 ---
 
@@ -113,7 +116,7 @@ The whole backend is `backend/Code.gs`. It is pasted into an Apps Script project
 
 The site is deployed on **Vercel** from the `main` branch of this repository.
 
-1. Push to `main`. Vercel builds and publishes automatically.
+1. Push to `main`. Vercel builds and publishes the website automatically, and GitHub Actions deploys `backend/Code.gs` to Google when it changed.
 2. Environment variable on Vercel: `NEXT_PUBLIC_RESERVATION_ENDPOINT` (Production and Preview).
 3. After changing `public/sw.js` or the files it caches, increase `VERSION` in `public/sw.js` so returning visitors receive the update.
 
