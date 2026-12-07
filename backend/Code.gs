@@ -393,17 +393,9 @@ function h_(s) {                     // escape text for the PDF page
   return String(s === undefined || s === null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-
-/* Logo and stamp for the PDF: fetched once from the live website (public/assets) and kept in the script cache. If the site cannot be reached, the PDF is still made, just without them. */
-var SITE_URL = 'https://hhl-reservations.vercel.app';
+/* Logo and stamp for the PDF: the two pictures are stored in Assets.gs, so no web access or extra permission is needed. */
 function assetData_(name) {
-  try {
-    var cache = CacheService.getScriptCache(), k = 'asset_' + name, c = cache.get(k);
-    if (c) return c;
-    var r = UrlFetchApp.fetch(SITE_URL + '/assets/' + name, { muteHttpExceptions: true });
-    if (r.getResponseCode() !== 200) return '';
-    var b = Utilities.base64Encode(r.getContent());
-    if (b.length < 95000) cache.put(k, b, 21600);
-    return b;
-  } catch (err) { console.error('Asset ' + name + ': ' + err); return ''; }
+  if (name === 'hhl-logo-pdf.png') return typeof HHL_LOGO_B64 === 'string' ? HHL_LOGO_B64 : '';
+  if (name === 'hhl-stamp-ink.png') return typeof HHL_STAMP_B64 === 'string' ? HHL_STAMP_B64 : '';
+  return '';
 }
