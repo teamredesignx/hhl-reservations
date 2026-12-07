@@ -242,10 +242,15 @@ function makePdf_(d, nums, nights) {
       '</td><td style="padding:9px 12px;border-bottom:1px solid #dbe6ee;font-weight:bold;color:#10222f">' + h_(r[1]) + '</td></tr>';
   }).join('');
 
-  var html = '<html><body style="font-family:Arial,Helvetica,sans-serif;color:#10222f;margin:0">' +
-    '<div style="background:#004e7a;color:#ffffff;padding:26px 30px">' +
+  var logoB64 = assetData_('hhl-logo-pdf.png'), stampB64 = assetData_('hhl-stamp-ink.png');
+var logoCell = logoB64 ? '<td width="100" align="right" style="vertical-align:middle"><img src="data:image/png;base64,' + logoB64 + '" width="84" height="84" style="display:block"></td>' : '';
+var stampBlock = stampB64 ? '<table style="width:100%;border-collapse:collapse;margin-top:26px"><tr>' +
+'<td style="vertical-align:bottom;font-size:12px;color:#556b7b;line-height:1.6">Issued ' + h_(Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'd MMM yyyy')) + '<br>This confirmation is valid with the hotel stamp.</td>' +
+'<td width="190" align="right" style="vertical-align:bottom"><img src="data:image/png;base64,' + stampB64 + '" width="170" height="170" style="display:block"></td></tr></table>' : '';
+var html = '<html><body style="font-family:Arial,Helvetica,sans-serif;color:#10222f;margin:0">' +
+    '<div style="background:#004e7a;color:#ffffff;padding:20px 30px"><table style="width:100%;border-collapse:collapse"><tr><td style="vertical-align:middle;color:#ffffff">' +
     '<div style="font-size:26px;font-weight:bold">' + h_(HOTEL.name) + '</div>' +
-    '<div style="font-size:13px;letter-spacing:2px;margin-top:4px">' + h_(HOTEL.tagline) + '</div></div>' +
+    '<div style="font-size:13px;letter-spacing:2px;margin-top:4px">' + h_(HOTEL.tagline) + '</div></td>' + logoCell + '</tr></table></div>' +
     '<div style="padding:28px 30px">' +
     '<div style="font-size:22px;font-weight:bold;color:#004e7a">Reservation confirmation</div>' +
     '<div style="height:4px;width:60px;background:#61ac27;margin:8px 0 18px"></div>' +
@@ -256,7 +261,7 @@ function makePdf_(d, nums, nights) {
     'If anything above is not right, or you need to change your booking, please contact us.</p>' +
     '<div style="margin-top:22px;padding:14px 16px;background:#eaf3e0;border-radius:8px;font-size:13px;line-height:1.7">' +
     '<b>' + h_(HOTEL.name) + '</b><br>' + h_(HOTEL.address) + '<br>' + h_(HOTEL.phones) + '<br>' + h_(HOTEL.email) + '</div>' +
-    '</div></body></html>';
+    stampBlock + '</div></body></html>';
 
   return Utilities.newBlob(html, 'text/html', 'confirmation.html').getAs('application/pdf')
     .setName('Hera Lodge confirmation ' + nums.booking + '.pdf');
@@ -386,4 +391,19 @@ function safeName_(s) {
 
 function h_(s) {                     // escape text for the PDF page
   return String(s === undefined || s === null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+
+/* Logo and stamp for the PDF: fetched once from the live website (public/assets) and kept in the script cache. If the site cannot be reached, the PDF is still made, just without them. */
+var SITE_URL = 'https://hhl-reservations.vercel.app';
+function assetData_(name) {
+  try {
+    var cache = CacheService.getScriptCache(), k = 'asset_' + name, c = cache.get(k);
+    if (c) return c;
+    var r = UrlFetchApp.fetch(SITE_URL + '/assets/' + name, { muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) return '';
+    var b = Utilities.base64Encode(r.getContent());
+    if (b.length < 95000) cache.put(k, b, 21600);
+    return b;
+  } catch (err) { console.error('Asset ' + name + ': ' + err); return ''; }
 }
