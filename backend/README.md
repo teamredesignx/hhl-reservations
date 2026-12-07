@@ -106,7 +106,7 @@ Four layers run on every reservation:
 
 1. **Trap field and speed check.** A hidden box that people never see, and a minimum time to fill the form (25 seconds). Robots fail one or both.
 2. **Cloudflare Turnstile.** A free, mostly invisible "are you human" check, verified here on the server.
-3. **Server rules.** Throw-away email services are refused (list `DISPOSABLE_DOMAINS` in `Code.gs`), the same email or phone cannot book the same check-in twice within 6 hours, one address gets at most 3 codes per hour, and at most 80 bookings are taken per day. All limits are the `MAX_...` and `MIN_...` values at the top of that section.
+3. **Server rules.** Throw-away email services are refused (list `DISPOSABLE_DOMAINS` in `Code.gs`), the same guest (same email, check-in date and name) cannot be sent twice within 30 minutes, which stops accidental double sends but still lets agents and families book several different guests with one email or phone, one address gets at most 3 codes per hour, and at most 80 bookings are taken per day. All limits are the `MAX_...` and `MIN_...` values at the top of that section.
 4. **Email code.** Before a booking is accepted, the guest types a 6-digit code emailed to them. This proves the address is real and stops the form being used to send mail to strangers. The booking PDF is sent only after this.
 
 ### One-time setup for Turnstile (layers 1, 3 and 4 work without it)

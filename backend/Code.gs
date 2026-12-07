@@ -183,7 +183,8 @@ var CODE_MINUTES = 10;              // how long an emailed code stays valid
 var MAX_CODE_TRIES = 5;             // wrong guesses before the code is cancelled
 var MAX_CODES_PER_EMAIL_HOUR = 3;   // codes sent to one address per hour
 var MAX_CODES_PER_HOUR = 30;        // codes sent in total per hour (also protects the Gmail daily mail quota)
-var MAX_BOOKINGS_PER_DAY = 80;      // a hard stop if something goes badly wrong
+var DUPLICATE_MINUTES = 30;         // the same guest (email + check-in + name) cannot be sent again within this time
+var MAX_BOOKINGS_PER_DAY = 80;     // a hard stop if something goes badly wrong
 var DISPOSABLE_DOMAINS = ['mailinator.com', 'guerrillamail.com', 'guerrillamail.net', 'guerrillamail.org', 'guerrillamail.biz', 'sharklasers.com',
   'grr.la', 'spam4.me', 'yopmail.com', 'yopmail.net', 'yopmail.fr', 'cool.fr.nf', 'jetable.fr.nf', 'nospam.ze.tc', 'nomail.xl.cx', 'mega.zik.dj',
   'speed.1s.fr', 'courriel.fr.nf', 'moncourrier.fr.nf', 'monemail.fr.nf', 'monmail.fr.nf', '10minutemail.com', '10minutemail.net', '10minmail.com',
@@ -272,9 +273,11 @@ function verifyCode_(email, code) {
   return '';
 }
 
-function dupeKeys_(d) {
-  var phone = String(d.contactNumber || '').replace(/\D/g, '');
-  return ['dupe_' + hash_(String(d.customerEmail).trim().toLowerCase() + '|' + d.checkIn), 'dupe_' + hash_(phone + '|' + d.checkIn)];
+/* A repeat is the SAME email, the SAME check-in AND the SAME guest name: it stops an accidental double send,
+   but still lets an agent or a family book several different guests with one email or phone. */
+function dupeKey_(d) {
+  var name = String(d.customerName || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  return 'dupe2_' + hash_(String(d.customerEmail).trim().toLowerCase() + '|' + d.checkIn + '|' + name);
 }
 
 function guard_(d) {                // called while the lock is held; returns '' when all is fine
@@ -282,8 +285,7 @@ function guard_(d) {                // called while the lock is held; returns ''
   if (Number(d.elapsedMs) < MIN_FILL_MS) return 'Please take a moment to check your details, then try again.';
   if (isDisposable_(d.customerEmail)) return 'Please use your own email address. Temporary email services are not accepted.';
   var cache = CacheService.getScriptCache();
-  var dk = dupeKeys_(d);
-  if (cache.get(dk[0]) || cache.get(dk[1])) return 'We already have a reservation for these details. If you need a change, please call the hotel.';
+  if (cache.get(dupeKey_(d))) return 'We have just received this reservation, so there is no need to send it again. If you need a change, please call the hotel on ' + HOTEL.phones.split('·')[0].trim() + '.';
   var p = PropertiesService.getScriptProperties(), day = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd');
   if (p.getProperty('GUARD_DAY') === day && Number(p.getProperty('GUARD_N') || 0) >= MAX_BOOKINGS_PER_DAY) return 'We cannot take more online reservations today. Please call the hotel on ' + HOTEL.phones.split('·')[0].trim() + '.';
   var bad = verifyCode_(d.customerEmail, d.emailCode);
@@ -292,8 +294,7 @@ function guard_(d) {                // called while the lock is held; returns ''
 }
 
 function markBooked_(d) {           // called while the lock is held, after a successful booking
-  var cache = CacheService.getScriptCache(), dk = dupeKeys_(d);
-  cache.put(dk[0], '1', 21600); cache.put(dk[1], '1', 21600);
+  CacheService.getScriptCache().put(dupeKey_(d), '1', DUPLICATE_MINUTES * 60);
   var p = PropertiesService.getScriptProperties(), day = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd');
   var n = (p.getProperty('GUARD_DAY') === day) ? Number(p.getProperty('GUARD_N') || 0) + 1 : 1;
   p.setProperties({ GUARD_DAY: day, GUARD_N: String(n) });
