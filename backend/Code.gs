@@ -161,6 +161,7 @@ function validate_(d) {
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.customerEmail))) return 'The email address does not look right.';
   if (String(d.termsAccepted) !== 'Yes') return 'Please confirm the details are correct before submitting.';
+  if (String(d.availabilityAck) !== 'Yes') return 'Please tick the box to confirm you understand that room availability is confirmed in person on arrival.';
   var a = parseLocal_(d.checkIn), b = parseLocal_(d.checkOut);
   if (!a || !b || b <= a) return 'Check-out must be after check-in.';
   if (d.airportPickup === 'Yes' && !String(d.flightDetails || '').trim()) return 'Please give your flight number and landing time.';
@@ -395,12 +396,16 @@ var html = '<html><body style="font-family:Arial,Helvetica,sans-serif;color:#102
   '<p style="font-size:13.5px;line-height:1.7;margin:0 0 18px">Dear ' + h_(d.customerName) + ', thank you for choosing ' + h_(HOTEL.name) +
   '. We have received your reservation. Please keep this confirmation and show it when you arrive.</p>' +
   '<table style="width:100%;border-collapse:collapse">' + tr + '</table>' +
-  '<p style="font-size:12px;line-height:1.6;margin:20px 0 0;color:#556b7b">Please bring the ID you registered with. If anything above is not right, or you need to change your booking, please contact us.</p>' +
-  '<table style="width:100%;border-collapse:collapse;margin-top:26px;page-break-inside:avoid"><tr>' +
+  '<p style="font-size:12px;line-height:1.6;margin:14px 0 0;color:#556b7b">Please bring the ID you registered with. If anything above is not right, or you need to change your booking, please contact us.</p>' +
+  '<table style="width:100%;border-collapse:collapse;margin-top:16px;page-break-inside:avoid"><tr>' +
   '<td bgcolor="#eaf3e0" style="vertical-align:middle;padding:18px 22px;background:#eaf3e0;font-size:13px;line-height:1.75">' +
   '<b>' + h_(HOTEL.name) + '</b><br>' + h_(HOTEL.address) + '<br>' + h_(HOTEL.phones) + '<br>' + h_(HOTEL.email) +
   '<br><span style="color:#556b7b">Issued ' + h_(issued) + ' · valid with the hotel stamp</span></td>' + stampCell +
-  '</tr></table></div></body></html>';
+  '</tr></table>' +
+  '<table style="width:100%;border-collapse:collapse;margin-top:12px;page-break-inside:avoid"><tr>' +
+  '<td bgcolor="#fff6e0" style="padding:10px 14px;background:#fff6e0;border-left:4px solid #e0a100;font-size:12px;line-height:1.6;color:#4a3b00">' +
+  '<b>Note:</b> Your reservation with us has been confirmed; however, the final availability of the room will be confirmed in person once you arrive at the Hotel.</td></tr></table>' +
+  '</div></body></html>';
 
 return Utilities.newBlob(html, 'text/html', 'confirmation.html').getAs('application/pdf')
     .setName('Hera Lodge confirmation ' + nums.booking + '.pdf');

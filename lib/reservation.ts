@@ -168,10 +168,11 @@ const RULES = {
   3: () => {
     const r = {};
     if (!form.elements.termsAccepted.checked) r.termsAccepted = 'Please confirm to submit your reservation.';
+    if (!form.elements.availabilityAck.checked) r.availabilityAck = 'Please tick this box to confirm you understand.';
     return r;
   }
 };
-const ALL_FIELDS = ['checkIn', 'checkOut', 'roomType', 'airportPickup', 'flightNo', 'flightTime', 'purposeOfStay', 'visitGuestName', 'visitRoomNo', 'customerName', 'customerEmail', 'contactNumber', 'emergencyContactNumber', 'idType', 'passportId', 'nationality', 'passportPhoto', 'termsAccepted'];
+const ALL_FIELDS = ['checkIn', 'checkOut', 'roomType', 'airportPickup', 'flightNo', 'flightTime', 'purposeOfStay', 'visitGuestName', 'visitRoomNo', 'customerName', 'customerEmail', 'contactNumber', 'emergencyContactNumber', 'idType', 'passportId', 'nationality', 'passportPhoto', 'termsAccepted', 'availabilityAck'];
 
 function validateStep(i) {
   const errs = RULES[i]();
@@ -569,6 +570,7 @@ function collect() {
     purposeOfStay: radio('purposeOfStay'), guestNameRoomNo: val('guestNameRoomNo'),
     arrivingFrom: val('arrivingFrom'), specialRequests: val('specialRequests'),
     termsAccepted: form.elements.termsAccepted.checked ? 'Yes' : '',
+    availabilityAck: form.elements.availabilityAck.checked ? 'Yes' : '',
     submittedFrom: 'PWA', clientId
   };
   return d;

@@ -774,3 +774,6 @@ input[type=time]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,78,1
 .otp-note{min-height:20px;margin:6px 0 10px;font-size:13.5px;color:#b3261e;text-align:center}
 .cf .cf-actions{flex-wrap:wrap}
 .ts-box{display:flex;justify-content:center;margin:10px 0}
+
+/* ---------- availability note on the confirm step ---------- */
+.avail-note{margin:14px 0 10px;padding:12px 14px;border-left:4px solid #e0a100;border-radius:10px;background:#fff6e0;color:#4a3b00;font-size:14px;line-height:1.6}
