@@ -1,12 +1,13 @@
 name: Deploy backend to Google Apps Script
 
-# Runs when backend/Code.gs (or the manifest) changes on main. It pushes the code to the Apps Script
-# project and publishes it as a new version of the SAME web app deployment, so the /exec address never changes.
+# Runs when backend/Code.gs, backend/Assets.gs (the PDF logo and stamp) or the manifest changes on main. It pushes the code
+# to the Apps Script project and publishes it as a new version of the SAME web app deployment, so the /exec address never changes.
 on:
   push:
     branches: [main]
     paths:
       - "backend/Code.gs"
+      - "backend/Assets.gs"
       - "backend/appsscript.json"
       - ".github/workflows/deploy-backend.yml"
   workflow_dispatch:

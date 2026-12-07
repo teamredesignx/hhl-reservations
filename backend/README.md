@@ -47,7 +47,7 @@ Changing `backend/Code.gs` on GitHub updates the live Google script by itself. A
 (`.github/workflows/deploy-backend.yml`) uses Google's `clasp` tool to push the code to Apps Script and publish it as a
 **new version of the existing web app deployment**, so the `/exec` address never changes.
 
-It runs on every push to `main` that touches `backend/Code.gs` or `backend/appsscript.json`, and can also be started by hand
+It runs on every push to `main` that touches `backend/Code.gs`, `backend/Assets.gs` (the PDF logo and stamp) or `backend/appsscript.json`, and can also be started by hand
 (**Actions > Deploy backend to Google Apps Script > Run workflow**).
 
 ### One-time setup (already done for this project except the secret)
