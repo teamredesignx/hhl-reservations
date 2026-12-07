@@ -598,16 +598,84 @@ const qAdd = p => tx('readwrite', s => s.add({ payload: p, at: Date.now() }));
 const qAll = () => tx('readonly', s => s.getAll());
 const qDel = id => tx('readwrite', s => s.delete(id));
 
-async function send(payload) {
+async function send(payload, action = 'submitReservation') {
   if (!ENDPOINT) { const e = new Error('NO_ENDPOINT'); e.code = 'BACKEND'; throw e; }
   const res = await fetch(ENDPOINT, {
     method: 'POST', redirect: 'follow',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // simple request: no CORS preflight
-    body: JSON.stringify({ action: 'submitReservation', data: payload })
+    body: JSON.stringify({ action, data: payload })
   });
   const text = await res.text();
   let j; try { j = JSON.parse(text); } catch { const e = new Error('BACKEND_NOT_READY'); e.code = 'BACKEND'; throw e; }
   return j;
+}
+
+/* ============ ANTI-SPAM: trap field, speed check, Turnstile, emailed code ============ */
+const T0 = Date.now();                                   // when the guest opened the form
+const TS_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '';
+// a field real people never see or fill: robots that fill every box give themselves away
+const hp = document.createElement('input');
+hp.type = 'text'; hp.name = 'hhl_extra'; hp.tabIndex = -1; hp.autocomplete = 'off'; hp.setAttribute('aria-hidden', 'true');
+hp.style.cssText = 'position:absolute;left:-9999px;top:auto;width:1px;height:1px;opacity:0;pointer-events:none';
+form.append(hp);
+
+let tsWid = null, tsDone = null, tsFail = null;
+function loadTurnstile() {
+  return new Promise((res, rej) => {
+    if (window.turnstile) return res();
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true;
+    s.onload = () => res(); s.onerror = () => rej(Object.assign(new Error('The security check could not load. Please check your internet and try again.'), { code: 'REJECT' }));
+    document.head.append(s);
+  });
+}
+async function getToken() {                              // a fresh single-use Turnstile token ('' if Turnstile is not set up)
+  if (!TS_KEY) return '';
+  await loadTurnstile();
+  let box = $('#tsBox');
+  if (!box) { box = document.createElement('div'); box.id = 'tsBox'; box.className = 'ts-box'; $('#msg').before(box); }
+  return new Promise((resolve, reject) => {
+    const to = setTimeout(() => reject(Object.assign(new Error('The security check took too long. Please try again.'), { code: 'REJECT' })), 30000);
+    tsDone = t => { clearTimeout(to); resolve(t); };
+    tsFail = () => { clearTimeout(to); reject(Object.assign(new Error('The security check did not pass. Please refresh the page and try again.'), { code: 'REJECT' })); };
+    if (tsWid === null) {
+      tsWid = window.turnstile.render(box, { sitekey: TS_KEY, appearance: 'interaction-only', execution: 'execute', callback: t => tsDone && tsDone(t), 'error-callback': () => tsFail && tsFail() });
+    } else window.turnstile.reset(tsWid);
+    window.turnstile.execute(tsWid);
+  });
+}
+const spamFields = () => ({ hpField: hp.value, elapsedMs: Date.now() - T0 });
+async function emailCode(email) {                        // asks the backend to email a 6-digit code
+  const r = await send({ customerEmail: email, turnstileToken: await getToken(), ...spamFields() }, 'sendCode');
+  if (!r.success) throw Object.assign(new Error(r.message || 'We could not send the code.'), { code: 'REJECT' });
+}
+/* a small card asking for the code; resolves with the code, or null if the guest closes it */
+function askCode(email, note) {
+  return new Promise(resolve => {
+    $$('.tp-pop').forEach(p => p.classList.add('hidden'));
+    let shade = $('.tp-shade'); if (!shade) { shade = document.createElement('div'); shade.className = 'tp-shade hidden'; document.body.append(shade); }
+    const c = document.createElement('div'); c.className = 'tp-pop cf'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Enter your email code');
+    c.innerHTML = '<div class="tp-head"><b>Check your email</b></div><p class="cf-text">We sent a 6-digit code to <b></b>. Type it here to finish your reservation. Check your spam folder if you can\'t see it.</p>' +
+      '<input class="otp-in" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------" aria-label="6-digit code">' +
+      '<p class="otp-note" role="status"></p>' +
+      '<div class="cf-actions"><button type="button" class="btn primary" data-ok>Verify and submit</button><button type="button" class="btn ghost" data-resend>Send a new code</button><button type="button" class="btn ghost" data-no>Cancel</button></div>';
+    c.querySelector('b').textContent = email;
+    const inp = c.querySelector('.otp-in'), nt = c.querySelector('.otp-note'), ok = c.querySelector('[data-ok]'), rs = c.querySelector('[data-resend]');
+    nt.textContent = note || '';
+    document.body.append(c); shade.classList.remove('hidden'); setTimeout(() => inp.focus({ preventScroll: true }), 150);
+    const close = v => { c.remove(); shade.classList.add('hidden'); resolve(v); };
+    const go = () => { const v = inp.value.replace(/\D/g, ''); if (v.length !== 6) { nt.textContent = 'Please type the 6 digits from the email.'; inp.focus(); return; } close(v); };
+    inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g, '').slice(0, 6); if (inp.value.length === 6) go(); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    ok.addEventListener('click', go);
+    c.querySelector('[data-no]').addEventListener('click', () => close(null));
+    rs.addEventListener('click', async () => {
+      rs.disabled = true; nt.textContent = 'Sending a new code…';
+      try { await emailCode(email); nt.textContent = 'A new code is on its way.'; }
+      catch (err) { nt.textContent = err.message || 'We could not send a new code.'; }
+      setTimeout(() => { rs.disabled = false; }, 20000);
+    });
+  });
 }
 
 let lastResult = null;
@@ -619,14 +687,23 @@ async function submit() {
   const payload = collect(); payload.passportPhoto = { fileName: photo.fileName, mimeType: photo.mimeType, data: photo.data };
   btn.classList.add('loading'); btn.disabled = true; $('#nextTxt').textContent = 'Submitting…';
   try {
-    if (!navigator.onLine) throw new TypeError('offline');
-    const r = await send(payload);
-    if (!r.success) throw Object.assign(new Error(r.message || 'Submission failed.'), { code: 'REJECT' });
-    finish(payload, r);
+    if (!navigator.onLine) throw Object.assign(new Error('You are offline. Please reconnect to the internet: we email you a code to confirm your address before sending your reservation.'), { code: 'REJECT' });
+    Object.assign(payload, spamFields());
+    await emailCode(payload.customerEmail);              // layers 1 to 3 are checked here; the guest gets a 6-digit code
+    let note = '';
+    for (;;) {
+      const code = await askCode(payload.customerEmail, note);
+      if (code === null) throw Object.assign(new Error('cancelled'), { code: 'CANCEL' });
+      payload.emailCode = code; payload.elapsedMs = Date.now() - T0; payload.hpField = hp.value;
+      $('#nextTxt').textContent = 'Submitting…';
+      const r = await send(payload);
+      if (r.success) { finish(payload, r); break; }
+      if (/code/i.test(r.message || '')) { note = r.message; continue; } // wrong or expired code: ask again
+      throw Object.assign(new Error(r.message || 'Submission failed.'), { code: 'REJECT' });
+    }
   } catch (err) {
-    if (err instanceof TypeError && !navigator.onLine) { // really offline: keep it safe and send later
-      await qAdd(payload);
-      finish(payload, null);
+    if (err && err.code === 'CANCEL') {
+      /* the guest closed the code box: nothing to show */
     } else {
       msg.className = 'msg error';
       msg.innerHTML = (err.code === 'BACKEND' || err instanceof TypeError)

@@ -109,9 +109,15 @@ function doPost(e) {
     var body = JSON.parse(e.postData.contents);
 
     if (body.action === 'ping') return json_({ success: true, message: 'Hotel Hera Lodge reservation backend is live.' });
+    if (body.action === 'sendCode') {            // step 1 of sending: email the guest a 6-digit code
+      lock.waitLock(15000);
+      locked = true;
+      return json_(sendCode_(body.data || {}));
+    }
     if (body.action !== 'submitReservation') return json_({ success: false, message: 'Unknown action.' });
 
     var d = body.data || {};
+    delete d.__test;               // only the in-editor testBooking() may use this
     var problem = validate_(d);
     if (problem) return json_({ success: false, message: problem });
 
@@ -126,7 +132,11 @@ function doPost(e) {
       if (seen) return json_(JSON.parse(seen));
     }
 
+    var blocked = guard_(d);       // spam checks: trap field, speed, emailed code, repeats, daily limit
+    if (blocked) return json_({ success: false, message: blocked });
+
     var result = handleReservation_(d);
+    if (result && result.success) markBooked_(d);
     if (key) cache.put(key, JSON.stringify(result), 21600);
     return json_(result);
   } catch (err) {
@@ -159,6 +169,133 @@ function validate_(d) {
   if (ALLOWED_PHOTO_TYPES.indexOf(p.mimeType) === -1) return 'The ID photo must be a JPG, PNG or WebP picture.';
   if (String(p.data).length > MAX_PHOTO_BASE64_CHARS) return 'The ID photo is too large. Please choose a smaller one.';
   return '';
+}
+
+/* ============================ 4b. ANTI-SPAM ============================ */
+/*
+ * Layers: (1) hidden trap field + minimum fill time, (2) Cloudflare Turnstile, (3) throw-away email blocklist,
+ * duplicate and daily limits, (4) a 6-digit code emailed to the guest, which must be typed before the booking is accepted.
+ * Turnstile needs the script property TURNSTILE_SECRET (see backend/README.md). Without it that one layer is skipped.
+ */
+var MIN_FILL_MS = 25000;            // a real person needs longer than this to fill 4 steps
+var CODE_MINUTES = 10;              // how long an emailed code stays valid
+var MAX_CODE_TRIES = 5;             // wrong guesses before the code is cancelled
+var MAX_CODES_PER_EMAIL_HOUR = 3;   // codes sent to one address per hour
+var MAX_CODES_PER_HOUR = 30;        // codes sent in total per hour (also protects the Gmail daily mail quota)
+var MAX_BOOKINGS_PER_DAY = 80;      // a hard stop if something goes badly wrong
+var DISPOSABLE_DOMAINS = ['mailinator.com', 'guerrillamail.com', 'guerrillamail.net', 'guerrillamail.org', 'guerrillamail.biz', 'sharklasers.com',
+  'grr.la', 'spam4.me', 'yopmail.com', 'yopmail.net', 'yopmail.fr', 'cool.fr.nf', 'jetable.fr.nf', 'nospam.ze.tc', 'nomail.xl.cx', 'mega.zik.dj',
+  'speed.1s.fr', 'courriel.fr.nf', 'moncourrier.fr.nf', 'monemail.fr.nf', 'monmail.fr.nf', '10minutemail.com', '10minutemail.net', '10minmail.com',
+  '20minutemail.com', 'tempmail.com', 'temp-mail.org', 'temp-mail.io', 'tempmail.net', 'tempmailo.com', 'tempail.com', 'tmpmail.org', 'tmpmail.net',
+  'throwawaymail.com', 'trashmail.com', 'trashmail.net', 'trashmail.de', 'trash-mail.com', 'fakeinbox.com', 'fakemail.net', 'fake-mail.net',
+  'getnada.com', 'nada.email', 'dispostable.com', 'maildrop.cc', 'mailnesia.com', 'mailcatch.com', 'mintemail.com', 'mytemp.email', 'mohmal.com',
+  'emailondeck.com', 'burnermail.io', 'anonbox.net', 'discard.email', 'discardmail.com', 'spambox.us', 'spamgourmet.com', 'getairmail.com',
+  'harakirimail.com', 'inboxbear.com', 'instantemailaddress.com', 'jourrapide.com', 'mailforspam.com', 'mailnull.com', 'meltmail.com',
+  'moakt.com', 'owlymail.com', 'rcpt.at', 'receiveee.com', 'spamex.com', 'tempinbox.com', 'tempr.email', 'throwam.com', 'vomoto.com',
+  'wegwerfmail.de', 'wegwerfemail.de', 'zetmail.com', 'emailfake.com', 'fakemailgenerator.com', 'luxusmail.org', 'cuvox.de', 'dayrep.com',
+  'einrot.com', 'fleckens.hu', 'gustr.com', 'rhyta.com', 'superrito.com', 'teleworm.us', 'armyspy.com', 'eelmail.com', 'example.com', 'test.com'];
+
+function hash_(s) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s), Utilities.Charset.UTF_8)
+    .map(function (b) { return ('0' + (b & 0xff).toString(16)).slice(-2); }).join('');
+}
+
+function isDisposable_(email) {
+  var dom = String(email).toLowerCase().split('@').pop().trim();
+  for (var i = 0; i < DISPOSABLE_DOMAINS.length; i++) {
+    var bad = DISPOSABLE_DOMAINS[i];
+    if (dom === bad || dom.slice(-(bad.length + 1)) === '.' + bad) return true;
+  }
+  return false;
+}
+
+function verifyTurnstile_(token) {
+  var secret = PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET');
+  if (!secret) return true;                      // not set up yet: skip this one layer
+  if (!token) return false;
+  try {
+    var res = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'post', payload: { secret: secret, response: String(token) }, muteHttpExceptions: true
+    });
+    return JSON.parse(res.getContentText()).success === true;
+  } catch (err) { console.error('Turnstile check failed: ' + err); return false; }
+}
+
+/* counts something inside a time window; returns true if the limit has been reached */
+function overLimit_(key, max, seconds) {
+  var cache = CacheService.getScriptCache();
+  var n = Number(cache.get(key) || 0);
+  if (n >= max) return true;
+  cache.put(key, String(n + 1), seconds);
+  return false;
+}
+
+/* step 1 of sending: check the person, then email a 6-digit code */
+function sendCode_(d) {
+  if (String(d.hpField || '').trim()) return { success: false, message: 'Sorry, we could not send the code. Please call the hotel.' };
+  if (Number(d.elapsedMs) < MIN_FILL_MS) return { success: false, message: 'Please take a moment to check your details, then try again.' };
+  var email = String(d.customerEmail || '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { success: false, message: 'The email address does not look right.' };
+  if (isDisposable_(email)) return { success: false, message: 'Please use your own email address. Temporary email services are not accepted.' };
+  if (!verifyTurnstile_(d.turnstileToken)) return { success: false, message: 'The security check did not pass. Please wait a moment and try again.' };
+  if (overLimit_('codes_e_' + hash_(email), MAX_CODES_PER_EMAIL_HOUR, 3600)) return { success: false, message: 'We have already sent several codes to this address. Please check your inbox and spam folder, or try again in an hour.' };
+  if (overLimit_('codes_all_' + Utilities.formatDate(new Date(), 'UTC', 'yyyyMMddHH'), MAX_CODES_PER_HOUR, 3600)) return { success: false, message: 'We are very busy right now. Please try again later or call the hotel on ' + HOTEL.phones.split('·')[0].trim() + '.' };
+  var code = ('000000' + Math.floor(Math.random() * 1000000)).slice(-6);
+  CacheService.getScriptCache().put('otp_' + hash_(email), JSON.stringify({ h: hash_(code + '|' + email), n: 0 }), CODE_MINUTES * 60);
+  try {
+    MailApp.sendEmail({
+      to: email, name: HOTEL.name, replyTo: HOTEL.email,
+      subject: 'Your ' + HOTEL.name + ' verification code: ' + code,
+      body: 'Your verification code is ' + code + '\n\nType it on the reservation page to finish your booking. It works for ' + CODE_MINUTES + ' minutes.\n\n' +
+        'If you did not ask for this, you can ignore this email.\n\n' + HOTEL.name + '\n' + HOTEL.phones
+    });
+  } catch (err) {
+    console.error('Code email failed: ' + err);
+    return { success: false, message: 'We could not send the code to that address. Please check it, or call the hotel.' };
+  }
+  return { success: true, message: 'Code sent.' };
+}
+
+/* returns '' if the code is right, otherwise a message for the guest */
+function verifyCode_(email, code) {
+  var cache = CacheService.getScriptCache(), k = 'otp_' + hash_(String(email).trim().toLowerCase());
+  var raw = cache.get(k);
+  if (!raw) return 'Your code has expired. Please ask for a new one.';
+  var o = JSON.parse(raw);
+  if (o.n >= MAX_CODE_TRIES) { cache.remove(k); return 'Too many wrong tries. Please ask for a new code.'; }
+  if (o.h !== hash_(String(code || '').trim() + '|' + String(email).trim().toLowerCase())) {
+    o.n++; cache.put(k, JSON.stringify(o), CODE_MINUTES * 60);
+    return 'That code is not right. Please check your email and try again.';
+  }
+  cache.remove(k);
+  return '';
+}
+
+function dupeKeys_(d) {
+  var phone = String(d.contactNumber || '').replace(/\D/g, '');
+  return ['dupe_' + hash_(String(d.customerEmail).trim().toLowerCase() + '|' + d.checkIn), 'dupe_' + hash_(phone + '|' + d.checkIn)];
+}
+
+function guard_(d) {                // called while the lock is held; returns '' when all is fine
+  if (String(d.hpField || '').trim()) return 'Sorry, this reservation could not be accepted. Please call the hotel.';
+  if (Number(d.elapsedMs) < MIN_FILL_MS) return 'Please take a moment to check your details, then try again.';
+  if (isDisposable_(d.customerEmail)) return 'Please use your own email address. Temporary email services are not accepted.';
+  var cache = CacheService.getScriptCache();
+  var dk = dupeKeys_(d);
+  if (cache.get(dk[0]) || cache.get(dk[1])) return 'We already have a reservation for these details. If you need a change, please call the hotel.';
+  var p = PropertiesService.getScriptProperties(), day = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd');
+  if (p.getProperty('GUARD_DAY') === day && Number(p.getProperty('GUARD_N') || 0) >= MAX_BOOKINGS_PER_DAY) return 'We cannot take more online reservations today. Please call the hotel on ' + HOTEL.phones.split('·')[0].trim() + '.';
+  var bad = verifyCode_(d.customerEmail, d.emailCode);
+  if (bad) return bad;
+  return '';
+}
+
+function markBooked_(d) {           // called while the lock is held, after a successful booking
+  var cache = CacheService.getScriptCache(), dk = dupeKeys_(d);
+  cache.put(dk[0], '1', 21600); cache.put(dk[1], '1', 21600);
+  var p = PropertiesService.getScriptProperties(), day = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd');
+  var n = (p.getProperty('GUARD_DAY') === day) ? Number(p.getProperty('GUARD_N') || 0) + 1 : 1;
+  p.setProperties({ GUARD_DAY: day, GUARD_N: String(n) });
 }
 
 /* ============================ 5. THE BOOKING ============================ */

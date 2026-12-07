@@ -767,3 +767,10 @@ input[type=time]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,78,1
   .credit-side{display:none}
   .credit-form{display:block}
 }
+
+/* ---------- email code box (anti-spam) ---------- */
+.otp-in{display:block;width:100%;box-sizing:border-box;margin:6px 0 4px;padding:12px 14px;font:700 26px/1.2 "Montserrat",system-ui,sans-serif;letter-spacing:.5em;text-align:center;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px}
+.otp-in:focus{outline:none;border-color:#2f6b12;box-shadow:0 0 0 4px rgba(97,172,39,.2)}
+.otp-note{min-height:20px;margin:6px 0 10px;font-size:13.5px;color:#b3261e;text-align:center}
+.cf .cf-actions{flex-wrap:wrap}
+.ts-box{display:flex;justify-content:center;margin:10px 0}

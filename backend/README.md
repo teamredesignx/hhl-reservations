@@ -100,6 +100,28 @@ Invoke-RestMethod -Method Post -ContentType 'text/plain;charset=utf-8' `
 Expected: `success : True` and `message : Hotel Hera Lodge reservation backend is live.`
 (An HTML page or "Script function not found: doPost" means the deployment is out of date.)
 
+## Spam and fake-booking protection
+
+Four layers run on every reservation:
+
+1. **Trap field and speed check.** A hidden box that people never see, and a minimum time to fill the form (25 seconds). Robots fail one or both.
+2. **Cloudflare Turnstile.** A free, mostly invisible "are you human" check, verified here on the server.
+3. **Server rules.** Throw-away email services are refused (list `DISPOSABLE_DOMAINS` in `Code.gs`), the same email or phone cannot book the same check-in twice within 6 hours, one address gets at most 3 codes per hour, and at most 80 bookings are taken per day. All limits are the `MAX_...` and `MIN_...` values at the top of that section.
+4. **Email code.** Before a booking is accepted, the guest types a 6-digit code emailed to them. This proves the address is real and stops the form being used to send mail to strangers. The booking PDF is sent only after this.
+
+### One-time setup for Turnstile (layers 1, 3 and 4 work without it)
+
+1. Create a free Cloudflare account, open **Turnstile**, choose **Add widget**, add your site's domain (for example `hhl-reservations.vercel.app`) and pick **Managed**.
+2. Copy the **Site key** into Vercel: Project, Settings, Environment Variables, name `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. Redeploy.
+3. Copy the **Secret key** into Apps Script: Project Settings, Script properties, add `TURNSTILE_SECRET`.
+4. The backend now makes one outside web request, so Google asks for one new permission. In the Apps Script editor, open `Code.gs`, choose `setup` in the function list, press Run, and allow it. Then Deploy, Manage deployments, edit the existing deployment, New version, Deploy (the address stays the same).
+
+### Good to know
+
+- Each code email counts toward Gmail's daily sending limit (about 100 a day for a normal Gmail account), so keep `MAX_CODES_PER_HOUR` modest.
+- A guest must be online to send a reservation, because the code has to be checked.
+- To allow an email domain that is on the blocklist, delete it from `DISPOSABLE_DOMAINS`.
+
 ## Keeping guests' documents safe
 
 - Keep the Drive folders **private**. Share them only with staff who must see IDs. Never "Anyone with the link".
