@@ -70,8 +70,20 @@ Until the secret exists the workflow finishes with a yellow notice ("Backend not
 - The script's private settings (the Drive folder ID, the booking counters) live in Apps Script **Script properties**, so they
   survive every deploy. The `useMyOwnIdFolder` function in this file keeps a placeholder; it is only needed on a brand-new project.
 - If the Google sign-in ever expires or is revoked, repeat steps 2 and 3.
-- The sign-in token can edit your Apps Script projects. Treat the secret like a password, and delete it
-  (and revoke clasp at myaccount.google.com/permissions) if the repository access changes.
+- The sign-in token can edit your Apps Script projects. Treat the secret like a password.
+
+### Turning the automatic deploy off (or cutting its access)
+
+Do both, so nothing can change the script any more:
+
+1. **Remove Google's permission:** open <https://myaccount.google.com/connections> (the *Linked apps* page; the old
+   `myaccount.google.com/permissions` address forwards there), choose **clasp – The Apps Script CLI**, then **Remove all access**.
+   This stops the saved sign-in from working even if someone still has a copy.
+2. **Delete the GitHub secret:** repository **Settings > Secrets and variables > Actions >** `CLASPRC_JSON` **> Remove**.
+3. *(Optional)* Turn off the Apps Script API: <https://script.google.com/home/usersettings> > **Google Apps Script API: Off**.
+
+After that, the backend can still be updated by hand: paste `backend/Code.gs` into the Apps Script editor and deploy a new
+version of the existing web app deployment. The website keeps working either way.
 ## Changing the script later
 
 With automatic deploy set up, just commit the change to `backend/Code.gs` on `main`.
