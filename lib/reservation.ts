@@ -187,6 +187,41 @@ function validateStep(i) {
   }
   return true;
 }
+/* Phones and tablets: once a field is filled correctly, glide to the next one that still needs an answer. */
+const mobileMQ = matchMedia('(max-width:959px)');
+let autoT;
+function wrapVisible(w) {
+const rv = w.closest('.reveal'); if (rv && !rv.classList.contains('open')) return false;
+return !!(w.offsetWidth || w.offsetHeight || w.getClientRects().length);
+}
+function goToNextField(fromWrap) {
+if (!mobileMQ.matches || !fromWrap) return;
+const scope = steps[cur]; if (!scope || !scope.contains(fromWrap)) return;
+const errs = RULES[cur]();
+if (errs[fromWrap.dataset.f]) return; // this one is not finished or not right yet: stay here
+const all = $$('[data-f]', scope).filter(wrapVisible);
+const i = all.indexOf(fromWrap);
+const next = all.slice(i + 1).find(w => errs[w.dataset.f]) || all.find(w => errs[w.dataset.f]);
+let top;
+if (next && next !== fromWrap) top = next;
+else if (!next) top = $('#bar'); // everything is done: point at Continue
+if (!top) return;
+const bar = $('#bar'), ms = $('#mobileStep');
+const r = top.getBoundingClientRect(), head = (ms ? ms.getBoundingClientRect().bottom : 0) + 12;
+const barTop = bar ? bar.getBoundingClientRect().top : innerHeight;
+if (top === bar) { if (r.top > innerHeight - 10) bar.scrollIntoView({ behavior: 'smooth', block: 'end' }); return; }
+if (r.top >= head && r.bottom <= Math.min(innerHeight, barTop) - 8) { top.classList.remove('nudge'); void top.offsetWidth; top.classList.add('nudge'); return; } // already comfortably in view
+scrollTo({ top: Math.max(0, scrollY + r.top - head - 8), behavior: 'smooth' });
+top.classList.remove('nudge'); void top.offsetWidth; top.classList.add('nudge');
+}
+function queueNext(e) {
+if (e.isTrusted === false && !e.target.closest('.tp, .tp-pop') && !e.target.classList?.contains('tp-native')) return;
+const w = e.target.closest && e.target.closest('[data-f]'); if (!w) return;
+if (e.target.type === 'file' || e.target.id === 'specialRequests') return;
+clearTimeout(autoT); autoT = setTimeout(() => goToNextField(w), 380); // wait for sections to open
+}
+form.addEventListener('change', queueNext);
+
 // live: clear an error once the field is fixed
 form.addEventListener('input', e => {
   const w = e.target.closest('[data-f]'); if (!w || !w.classList.contains('invalid')) return;
