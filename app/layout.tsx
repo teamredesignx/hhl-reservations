@@ -6,7 +6,6 @@ export const metadata: Metadata = {
   description:
     "Reserve a room at Hotel Hera Lodge, Tilganga, Kathmandu near Tribhuvan International Airport. A PDF confirmation is emailed to you automatically.",
   manifest: "/manifest.webmanifest",
-  icons: { icon: "/icons/icon-192.png", apple: "/icons/icon-192.png" },
   appleWebApp: { capable: true, title: "Hera Lodge", statusBarStyle: "black-translucent" },
   other: { "mobile-web-app-capable": "yes" },
 };
