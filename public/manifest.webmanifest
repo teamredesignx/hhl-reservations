@@ -1,0 +1,23 @@
+{
+  "name": "Hotel Hera Lodge · Reserve Your Stay",
+  "short_name": "Hera Lodge",
+  "description": "Reserve a room at Hotel Hera Lodge, Tilganga, Kathmandu.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#004e7a",
+  "theme_color": "#004e7a",
+  "lang": "en",
+  "categories": ["travel", "lifestyle"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/hhl-logo-english.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Call the hotel", "url": "tel:+9779851090217" }
+  ]
+}
