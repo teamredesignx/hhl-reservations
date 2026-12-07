@@ -736,3 +736,22 @@ input[type=time]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,78,1
   .sum-row,.step[data-step="3"] .sum-row{font-size:14px;padding:7px 0}
   .terms,.step[data-step="3"] .terms{font-size:14px;line-height:1.65;padding:18px 20px}
 }
+
+/* ---------- phones and tablets: pop-up lists (airline, ID, country, times) fit the screen, one tidy column, header stays put ---------- */
+@media (max-width:959px){
+  .tp-pop{width:calc(100vw - 20px);max-width:460px;max-height:calc(100dvh - 20px);padding:0 14px 16px;border-radius:22px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .tp-pop .tp-head{position:sticky;top:0;z-index:2;margin:0 -14px 12px;padding:16px 14px 12px;background:#fff;border-bottom:1px solid var(--line)}
+  .tp-pop .tp-head b{font-size:17px}
+  .tp-pop .tp-close{padding:8px 14px;font-size:13px}
+  .tp-pop .tp-grid.l{grid-template-columns:1fr;gap:8px}
+  .tp-pop .tp-opt.wide{min-height:48px;padding:8px 14px;font-size:15.5px;font-weight:600;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+  .tp-group{margin:16px 0 8px!important}
+  .tp-pop .tp-grid{gap:10px}
+  .tp-pop .tp-opt{min-height:54px;font-size:17px}
+  .tp-pop.sp{padding:0 14px 14px;overflow:hidden}
+  .tp-pop.sp .tp-head{position:static}
+  .tp-search{min-height:50px;font-size:16px}
+}
+/* highlight the next field after auto-scroll */
+.field.nudge,.when-card.nudge{animation:nudgeGlow 1.2s ease-out}
+@keyframes nudgeGlow{0%{box-shadow:0 0 0 0 rgba(97,172,39,.55)}60%{box-shadow:0 0 0 10px rgba(97,172,39,.18)}100%{box-shadow:0 0 0 0 rgba(97,172,39,0)}}
