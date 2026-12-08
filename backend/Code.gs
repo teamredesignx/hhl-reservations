@@ -86,7 +86,7 @@ var TXT = {
     lblBooking: 'Booking confirmation no.', lblRef: 'Reservation reference no.', lblName: 'Guest name', lblIn: 'Check-in', lblOut: 'Check-out',
     lblNights: 'Nights', lblGuests: 'Guests', lblRooms: 'Rooms', lblRoom: 'Room type', lblPickup: 'Airport pickup', lblPurpose: 'Purpose of stay',
     lblPhone: 'Contact number', lblEmail: 'Email', lblVisiting: 'Visiting guest / room', lblRequests: 'Special requests',
-    adults: '{n} adult(s)', children: ', {n} child(ren)', child1: ', {n} child(ren)',
+    adults: '{n} adult(s)', children: ', {n} child(ren)', child1: ', {n} child(ren)', roomsOne: '{n} room', roomsMany: '{n} rooms',
     pdfTitle: 'Reservation confirmation',
     pdfDear: 'Dear {name}, thank you for choosing {hotel}. We have received your reservation. Please keep this confirmation and show it when you arrive.',
     pdfBring: 'Please bring the ID you registered with. If anything above is not right, or you need to change your booking, please contact us.',
@@ -127,10 +127,10 @@ var TXT = {
     lblBooking: 'बुकिङ पुष्टि नम्बर', lblRef: 'आरक्षण सन्दर्भ नम्बर', lblName: 'पाहुनाको नाम', lblIn: 'चेक-इन', lblOut: 'चेक-आउट',
     lblNights: 'रात', lblGuests: 'पाहुना', lblRooms: 'कोठा', lblRoom: 'कोठाको प्रकार', lblPickup: 'एयरपोर्ट पिकअप', lblPurpose: 'बसाइको उद्देश्य',
     lblPhone: 'सम्पर्क नम्बर', lblEmail: 'इमेल', lblVisiting: 'भेट्न आएका पाहुना / कोठा', lblRequests: 'विशेष अनुरोध',
-    adults: '{n} वयस्क', children: ', {n} बालबालिका', child1: ', {n} बालबालिका',
+    adults: '{n} वयस्क', children: ', {n} बालबालिका', child1: ', {n} बालबालिका', roomsOne: '{n} कोठा', roomsMany: '{n} कोठा',
     pdfTitle: 'आरक्षण पुष्टि',
     pdfDear: 'प्रिय {name}, {hotel} रोज्नुभएकोमा धन्यवाद। हामीले तपाईंको आरक्षण प्राप्त गरेका छौं। कृपया यो पुष्टिपत्र सुरक्षित राख्नुहोस् र आइपुग्दा देखाउनुहोस्।',
-    pdfBring: 'कृपया दर्ता गर्दा प्रयोग गरेको परिचयपत्र साथमा ल्याउनुहोस्। माथिको कुनै जानकारी मिलेन भने, वा बुकिङ परिवर्तन गर्नुपरे, कृपया हामीलाई सम्पर्क गर्नुहोस्।',
+    pdfBring: 'कृपया दर्ता गरेको परिचयपत्र साथमा ल्याउनुहोस्। केही परिवर्तन गर्नुपरे हामीलाई सम्पर्क गर्नुहोस्।',
     pdfIssued: 'जारी मिति {date} · होटलको छापसहित मात्र मान्य',
     pdfNote: '<b>सूचना:</b> तपाईंको आरक्षण पुष्टि भएको छ; तर कोठाको अन्तिम उपलब्धता तपाईं होटलमा आइपुगेपछि प्रत्यक्ष रूपमा पुष्टि गरिनेछ।'
   },
@@ -168,10 +168,10 @@ var TXT = {
     lblBooking: 'बुकिंग पुष्टि संख्या', lblRef: 'आरक्षण संदर्भ संख्या', lblName: 'अतिथि का नाम', lblIn: 'चेक-इन', lblOut: 'चेक-आउट',
     lblNights: 'रातें', lblGuests: 'अतिथि', lblRooms: 'कमरे', lblRoom: 'कमरे का प्रकार', lblPickup: 'एयरपोर्ट पिकअप', lblPurpose: 'ठहरने का उद्देश्य',
     lblPhone: 'संपर्क नंबर', lblEmail: 'ईमेल', lblVisiting: 'मिलने आए अतिथि / कमरा', lblRequests: 'विशेष अनुरोध',
-    adults: '{n} वयस्क', children: ', {n} बच्चे', child1: ', {n} बच्चा',
+    adults: '{n} वयस्क', children: ', {n} बच्चे', child1: ', {n} बच्चा', roomsOne: '{n} कमरा', roomsMany: '{n} कमरे',
     pdfTitle: 'आरक्षण पुष्टि',
     pdfDear: 'प्रिय {name}, {hotel} को चुनने के लिए धन्यवाद। हमें आपका आरक्षण प्राप्त हो गया है। कृपया इस पुष्टि को सँभालकर रखें और पहुँचने पर दिखाएँ।',
-    pdfBring: 'कृपया पंजीकरण में दिया गया पहचान पत्र साथ लाएँ। यदि ऊपर दी गई कोई जानकारी सही नहीं है, या आपको बुकिंग बदलनी है, तो कृपया हमसे संपर्क करें।',
+    pdfBring: 'कृपया पंजीकरण वाला पहचान पत्र साथ लाएँ। कुछ बदलना हो तो हमसे संपर्क करें।',
     pdfIssued: 'जारी तिथि {date} · होटल की मुहर के साथ ही मान्य',
     pdfNote: '<b>सूचना:</b> आपका आरक्षण पुष्ट हो चुका है; हालाँकि कमरे की अंतिम उपलब्धता आपके होटल पहुँचने पर व्यक्तिगत रूप से पुष्ट की जाएगी।'
   }
@@ -535,7 +535,22 @@ function pickupText_(d, L) {         // "Yes" / "No" in the guest's language (th
 function makePdf_(d, nums, nights, L) {
   L = L || lang_(d);
   var hotel = tr_(L, 'hotel');
-  var rows = [
+  var C = L !== 'en';
+  var guestsTxt = tr_(L, 'adults', { n: d.adults || '1' }) + (Number(d.children) ? tr_(L, Number(d.children) === 1 ? 'child1' : 'children', { n: d.children }) : '');
+  var roomsN = Number(d.numberOfRooms || 1);
+  var rows = C ? [
+    [tr_(L, 'lblBooking'), nums.booking],
+    [tr_(L, 'lblRef'), nums.reference],
+    [tr_(L, 'lblName'), d.customerName],
+    [tr_(L, 'lblIn'), fmtDT_(d.checkIn, L)],
+    [tr_(L, 'lblOut'), fmtDT_(d.checkOut, L) + '  (' + nights + ' ' + tr_(L, 'lblNights') + ')'],   // the nights count sits beside check-out
+    [tr_(L, 'lblGuests'), guestsTxt + '  ·  ' + tr_(L, roomsN === 1 ? 'roomsOne' : 'roomsMany', { n: roomsN })],   // guests and rooms on one line
+    [tr_(L, 'lblRoom'), d.roomType],
+    [tr_(L, 'lblPickup'), pickupText_(d, L) + (d.airportPickup === 'Yes' && d.flightDetails ? '  (' + d.flightDetails + ')' : '')],
+    [tr_(L, 'lblPurpose'), d.purposeOfStay],
+    [tr_(L, 'lblPhone'), d.contactNumber],
+    [tr_(L, 'lblEmail'), d.customerEmail]
+  ] : [
     [tr_(L, 'lblBooking'), nums.booking],
     [tr_(L, 'lblRef'), nums.reference],
     [tr_(L, 'lblName'), d.customerName],
@@ -553,37 +568,37 @@ function makePdf_(d, nums, nights, L) {
   if (d.guestNameRoomNo) rows.push([tr_(L, 'lblVisiting'), d.guestNameRoomNo]);
   if (d.specialRequests) rows.push([tr_(L, 'lblRequests'), String(d.specialRequests).slice(0, 140) + (String(d.specialRequests).length > 140 ? '…' : '')]); // kept short so the PDF always stays on ONE page
 
-// Nepali and Hindi lines are taller and wrap more, so their spacing is a little tighter to keep the PDF on ONE page.
-var C = L !== 'en', rp = C ? 3 : 6, fs = C ? 13 : 13.5, stampPx = C ? 112 : 140;
+// Nepali and Hindi use a shorter row list (see above) and shorter sentences, so they keep comfortable spacing on ONE page.
+var rp = C ? 5 : 6, fs = 13.5, stampPx = C ? 124 : 140;
 var tr = rows.map(function (r) {
   return '<tr><td style="padding:' + rp + 'px 12px;border-bottom:1px solid #dbe6ee;color:#556b7b;width:38%;font-size:' + fs + 'px">' + h_(r[0]) +
     '</td><td style="padding:' + rp + 'px 12px;border-bottom:1px solid #dbe6ee;font-weight:bold;color:#10222f;font-size:' + fs + 'px">' + h_(r[1]) + '</td></tr>';
 }).join('');
 
 var logoB64 = assetData_('hhl-logo-pdf.png'), stampB64 = assetData_('hhl-stamp-ink.png');   // the hotel stamp is the same in every language
-var logoCell = logoB64 ? '<td width="110" align="right" style="vertical-align:middle;padding:' + (C ? 12 : 20) + 'px 30px ' + (C ? 8 : 12) + 'px 0;border-bottom:4px solid #61ac27"><img src="data:image/png;base64,' + logoB64 + '" width="' + (C ? 64 : 80) + '" height="' + (C ? 64 : 80) + '" style="display:block"></td>' : '';
+var logoCell = logoB64 ? '<td width="110" align="right" style="vertical-align:middle;padding:' + (C ? 16 : 20) + 'px 30px ' + (C ? 10 : 12) + 'px 0;border-bottom:4px solid #61ac27"><img src="data:image/png;base64,' + logoB64 + '" width="' + (C ? 72 : 80) + '" height="' + (C ? 72 : 80) + '" style="display:block"></td>' : '';
 var stampCell = stampB64 ? '<td width="' + (stampPx + 25) + '" align="right" style="vertical-align:middle"><img src="data:image/png;base64,' + stampB64 + '" width="' + stampPx + '" height="' + stampPx + '" style="display:block"></td>' : '';
 var issued = fmtDate_(new Date(), L);
 
 // Everything is sized to fit one page: compact header, tight rows, and the stamp sits beside the hotel address (not in its own block below).
 // Nepali and Hindi use the same layout; the font list ends with fonts that carry Devanagari.
 var html = '<html><head><meta charset="utf-8"></head><body style="font-family:Arial,Helvetica,\'Noto Sans Devanagari\',\'Mangal\',sans-serif;color:#10222f;margin:0">' +
-  '<table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse"><tr><td style="vertical-align:middle;padding:' + (C ? 12 : 20) + 'px 30px ' + (C ? 8 : 12) + 'px 30px;border-bottom:4px solid #61ac27">' +
+  '<table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse"><tr><td style="vertical-align:middle;padding:' + (C ? 16 : 20) + 'px 30px ' + (C ? 10 : 12) + 'px 30px;border-bottom:4px solid #61ac27">' +
   '<div style="font-size:27px;font-weight:bold;color:#004e7a">' + h_(hotel) + '</div>' +
   '<div style="font-size:11px;' + (L === 'en' ? 'letter-spacing:2px;' : '') + 'margin-top:6px;color:#556b7b">' + h_(tr_(L, 'tagline')) + '</div></td>' + logoCell + '</tr></table>' +
-  '<div style="padding:' + (C ? 8 : 16) + 'px 30px 0 30px">' +
+  '<div style="padding:' + (C ? 14 : 16) + 'px 30px 0 30px">' +
   '<div style="font-size:23px;font-weight:bold;color:#004e7a">' + h_(tr_(L, 'pdfTitle')) + '</div>' +
   '<div style="height:4px;width:60px;background:#61ac27;margin:6px 0 12px"></div>' +
-  '<p style="font-size:' + fs + 'px;line-height:' + (C ? 1.45 : 1.6) + ';margin:0 0 ' + (C ? 8 : 12) + 'px">' + h_(tr_(L, 'pdfDear', { name: d.customerName, hotel: hotel })) + '</p>' +
+  '<p style="font-size:' + fs + 'px;line-height:1.6;margin:0 0 12px">' + h_(tr_(L, 'pdfDear', { name: d.customerName, hotel: hotel })) + '</p>' +
   '<table style="width:100%;border-collapse:collapse">' + tr + '</table>' +
-  '<p style="font-size:' + (C ? 11.5 : 12) + 'px;line-height:' + (C ? 1.45 : 1.6) + ';margin:' + (C ? 8 : 14) + 'px 0 0;color:#556b7b">' + h_(tr_(L, 'pdfBring')) + '</p>' +
-  '<table style="width:100%;border-collapse:collapse;margin-top:' + (C ? 8 : 16) + 'px;page-break-inside:avoid"><tr>' +
-  '<td bgcolor="#eaf3e0" style="vertical-align:middle;padding:' + (C ? 10 : 18) + 'px 22px;background:#eaf3e0;font-size:' + (C ? 12.5 : 13) + 'px;line-height:' + (C ? 1.5 : 1.75) + '">' +
+  '<p style="font-size:12px;line-height:1.6;margin:' + (C ? 12 : 14) + 'px 0 0;color:#556b7b">' + h_(tr_(L, 'pdfBring')) + '</p>' +
+  '<table style="width:100%;border-collapse:collapse;margin-top:' + (C ? 12 : 16) + 'px;page-break-inside:avoid"><tr>' +
+  '<td bgcolor="#eaf3e0" style="vertical-align:middle;padding:' + (C ? 14 : 18) + 'px 22px;background:#eaf3e0;font-size:13px;line-height:' + (C ? 1.65 : 1.75) + '">' +
   '<b>' + h_(hotel) + '</b><br>' + h_(tr_(L, 'address')) + '<br>' + h_(HOTEL.phones) + '<br>' + h_(HOTEL.email) +
   '<br><span style="color:#556b7b">' + h_(tr_(L, 'pdfIssued', { date: issued })) + '</span></td>' + stampCell +
   '</tr></table>' +
-  '<table style="width:100%;border-collapse:collapse;margin-top:' + (C ? 8 : 12) + 'px;page-break-inside:avoid"><tr>' +
-  '<td bgcolor="#fff6e0" style="padding:' + (C ? 7 : 10) + 'px 14px;background:#fff6e0;border-left:4px solid #e0a100;font-size:' + (C ? 11.5 : 12) + 'px;line-height:' + (C ? 1.45 : 1.6) + ';color:#4a3b00">' +
+  '<table style="width:100%;border-collapse:collapse;margin-top:12px;page-break-inside:avoid"><tr>' +
+  '<td bgcolor="#fff6e0" style="padding:10px 14px;background:#fff6e0;border-left:4px solid #e0a100;font-size:12px;line-height:1.6;color:#4a3b00">' +
   tr_(L, 'pdfNote') + '</td></tr></table>' +
   '</div></body></html>';
 
