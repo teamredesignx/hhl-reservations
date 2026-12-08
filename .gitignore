@@ -26,3 +26,6 @@ Thumbs.db
 
 # typescript
 *.tsbuildinfo
+
+# local Claude Code settings
+.claude/
