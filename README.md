@@ -143,21 +143,21 @@ Email: hotelheralodge@gmail.com
 
 ---
 
-## Built by Team Redesign X
+## Built by Team Redesign
 
-This project was designed and built by **Team Redesign X**, a website redesign studio. We redesign and architect websites.
+This project was designed and built by **Team Redesign**, a website redesign studio. We redesign and architect websites.
 
 | | |
 |---|---|
+| **Website** | [teamredesign.com](https://teamredesign.com/) |
 | **Email** | [contact@teamredesign.com](mailto:contact@teamredesign.com) |
 | **GitHub** | [github.com/teamredesignx](https://github.com/teamredesignx) |
 | **Instagram** | [instagram.com/teamredesignx](https://www.instagram.com/teamredesignx/) |
 | **X** | [x.com/teamredesignx](https://x.com/teamredesignx) |
 | **YouTube** | [youtube.com/@teamredesignx](https://www.youtube.com/@teamredesignx) |
 | **LinkedIn** | [linkedin.com/company/teamredesignx](https://www.linkedin.com/company/teamredesignx) |
-| **Based in** | Australia |
 
-&copy; 2026 Team Redesign X. All rights reserved. Built for Hotel Hera Lodge.
+&copy; 2026 Team Redesign. All rights reserved. Built for Hotel Hera Lodge.
 
 ## Languages
 
