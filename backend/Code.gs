@@ -130,7 +130,7 @@ var TXT = {
     adults: '{n} वयस्क', children: ', {n} बालबालिका', child1: ', {n} बालबालिका', roomsOne: '{n} कोठा', roomsMany: '{n} कोठा',
     pdfTitle: 'आरक्षण पुष्टि',
     pdfDear: 'प्रिय {name}, {hotel} रोज्नुभएकोमा धन्यवाद। हामीले तपाईंको आरक्षण प्राप्त गरेका छौं। कृपया यो पुष्टिपत्र सुरक्षित राख्नुहोस् र आइपुग्दा देखाउनुहोस्।',
-    pdfBring: 'कृपया दर्ता गरेको परिचयपत्र साथमा ल्याउनुहोस्। केही परिवर्तन गर्नुपरे हामीलाई सम्पर्क गर्नुहोस्।',
+    pdfBring: 'कृपया दर्ता गर्दा प्रयोग गरेको परिचयपत्र साथमा ल्याउनुहोस्। माथिको कुनै जानकारी मिलेन भने, वा बुकिङ परिवर्तन गर्नुपरे, कृपया हामीलाई सम्पर्क गर्नुहोस्।',
     pdfIssued: 'जारी मिति {date} · होटलको छापसहित मात्र मान्य',
     pdfNote: '<b>सूचना:</b> तपाईंको आरक्षण पुष्टि भएको छ; तर कोठाको अन्तिम उपलब्धता तपाईं होटलमा आइपुगेपछि प्रत्यक्ष रूपमा पुष्टि गरिनेछ।'
   },
@@ -535,7 +535,7 @@ function pickupText_(d, L) {         // "Yes" / "No" in the guest's language (th
 function makePdf_(d, nums, nights, L) {
   L = L || lang_(d);
   var hotel = tr_(L, 'hotel');
-  var C = L !== 'en';
+  var C = L === 'hi';   // only Hindi needs the compact layout; English and Nepali fit on one page with the standard one
   var guestsTxt = tr_(L, 'adults', { n: d.adults || '1' }) + (Number(d.children) ? tr_(L, Number(d.children) === 1 ? 'child1' : 'children', { n: d.children }) : '');
   var roomsN = Number(d.numberOfRooms || 1);
   var rows = C ? [
@@ -568,7 +568,7 @@ function makePdf_(d, nums, nights, L) {
   if (d.guestNameRoomNo) rows.push([tr_(L, 'lblVisiting'), d.guestNameRoomNo]);
   if (d.specialRequests) rows.push([tr_(L, 'lblRequests'), String(d.specialRequests).slice(0, 140) + (String(d.specialRequests).length > 140 ? '…' : '')]); // kept short so the PDF always stays on ONE page
 
-// Nepali and Hindi use a shorter row list (see above) and shorter sentences, so they keep comfortable spacing on ONE page.
+// Hindi uses a shorter row list (see above) and shorter sentences, so it keeps comfortable spacing on ONE page.
 var rp = C ? 5 : 6, fs = 13.5, stampPx = C ? 124 : 140;
 var tr = rows.map(function (r) {
   return '<tr><td style="padding:' + rp + 'px 12px;border-bottom:1px solid #dbe6ee;color:#556b7b;width:38%;font-size:' + fs + 'px">' + h_(r[0]) +
