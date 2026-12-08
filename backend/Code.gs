@@ -553,35 +553,37 @@ function makePdf_(d, nums, nights, L) {
   if (d.guestNameRoomNo) rows.push([tr_(L, 'lblVisiting'), d.guestNameRoomNo]);
   if (d.specialRequests) rows.push([tr_(L, 'lblRequests'), String(d.specialRequests).slice(0, 140) + (String(d.specialRequests).length > 140 ? '…' : '')]); // kept short so the PDF always stays on ONE page
 
+// Nepali and Hindi lines are taller and wrap more, so their spacing is a little tighter to keep the PDF on ONE page.
+var C = L !== 'en', rp = C ? 3 : 6, fs = C ? 13 : 13.5, stampPx = C ? 112 : 140;
 var tr = rows.map(function (r) {
-  return '<tr><td style="padding:6px 12px;border-bottom:1px solid #dbe6ee;color:#556b7b;width:38%;font-size:13.5px">' + h_(r[0]) +
-    '</td><td style="padding:6px 12px;border-bottom:1px solid #dbe6ee;font-weight:bold;color:#10222f;font-size:13.5px">' + h_(r[1]) + '</td></tr>';
+  return '<tr><td style="padding:' + rp + 'px 12px;border-bottom:1px solid #dbe6ee;color:#556b7b;width:38%;font-size:' + fs + 'px">' + h_(r[0]) +
+    '</td><td style="padding:' + rp + 'px 12px;border-bottom:1px solid #dbe6ee;font-weight:bold;color:#10222f;font-size:' + fs + 'px">' + h_(r[1]) + '</td></tr>';
 }).join('');
 
 var logoB64 = assetData_('hhl-logo-pdf.png'), stampB64 = assetData_('hhl-stamp-ink.png');   // the hotel stamp is the same in every language
-var logoCell = logoB64 ? '<td width="110" align="right" style="vertical-align:middle;padding:20px 30px 12px 0;border-bottom:4px solid #61ac27"><img src="data:image/png;base64,' + logoB64 + '" width="80" height="80" style="display:block"></td>' : '';
-var stampCell = stampB64 ? '<td width="165" align="right" style="vertical-align:middle"><img src="data:image/png;base64,' + stampB64 + '" width="140" height="140" style="display:block"></td>' : '';
+var logoCell = logoB64 ? '<td width="110" align="right" style="vertical-align:middle;padding:' + (C ? 12 : 20) + 'px 30px ' + (C ? 8 : 12) + 'px 0;border-bottom:4px solid #61ac27"><img src="data:image/png;base64,' + logoB64 + '" width="' + (C ? 64 : 80) + '" height="' + (C ? 64 : 80) + '" style="display:block"></td>' : '';
+var stampCell = stampB64 ? '<td width="' + (stampPx + 25) + '" align="right" style="vertical-align:middle"><img src="data:image/png;base64,' + stampB64 + '" width="' + stampPx + '" height="' + stampPx + '" style="display:block"></td>' : '';
 var issued = fmtDate_(new Date(), L);
 
 // Everything is sized to fit one page: compact header, tight rows, and the stamp sits beside the hotel address (not in its own block below).
 // Nepali and Hindi use the same layout; the font list ends with fonts that carry Devanagari.
 var html = '<html><head><meta charset="utf-8"></head><body style="font-family:Arial,Helvetica,\'Noto Sans Devanagari\',\'Mangal\',sans-serif;color:#10222f;margin:0">' +
-  '<table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse"><tr><td style="vertical-align:middle;padding:20px 30px 12px 30px;border-bottom:4px solid #61ac27">' +
+  '<table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse"><tr><td style="vertical-align:middle;padding:' + (C ? 12 : 20) + 'px 30px ' + (C ? 8 : 12) + 'px 30px;border-bottom:4px solid #61ac27">' +
   '<div style="font-size:27px;font-weight:bold;color:#004e7a">' + h_(hotel) + '</div>' +
   '<div style="font-size:11px;' + (L === 'en' ? 'letter-spacing:2px;' : '') + 'margin-top:6px;color:#556b7b">' + h_(tr_(L, 'tagline')) + '</div></td>' + logoCell + '</tr></table>' +
-  '<div style="padding:16px 30px 0 30px">' +
+  '<div style="padding:' + (C ? 8 : 16) + 'px 30px 0 30px">' +
   '<div style="font-size:23px;font-weight:bold;color:#004e7a">' + h_(tr_(L, 'pdfTitle')) + '</div>' +
   '<div style="height:4px;width:60px;background:#61ac27;margin:6px 0 12px"></div>' +
-  '<p style="font-size:13.5px;line-height:1.6;margin:0 0 12px">' + h_(tr_(L, 'pdfDear', { name: d.customerName, hotel: hotel })) + '</p>' +
+  '<p style="font-size:' + fs + 'px;line-height:' + (C ? 1.45 : 1.6) + ';margin:0 0 ' + (C ? 8 : 12) + 'px">' + h_(tr_(L, 'pdfDear', { name: d.customerName, hotel: hotel })) + '</p>' +
   '<table style="width:100%;border-collapse:collapse">' + tr + '</table>' +
-  '<p style="font-size:12px;line-height:1.6;margin:14px 0 0;color:#556b7b">' + h_(tr_(L, 'pdfBring')) + '</p>' +
-  '<table style="width:100%;border-collapse:collapse;margin-top:16px;page-break-inside:avoid"><tr>' +
-  '<td bgcolor="#eaf3e0" style="vertical-align:middle;padding:18px 22px;background:#eaf3e0;font-size:13px;line-height:1.75">' +
+  '<p style="font-size:' + (C ? 11.5 : 12) + 'px;line-height:' + (C ? 1.45 : 1.6) + ';margin:' + (C ? 8 : 14) + 'px 0 0;color:#556b7b">' + h_(tr_(L, 'pdfBring')) + '</p>' +
+  '<table style="width:100%;border-collapse:collapse;margin-top:' + (C ? 8 : 16) + 'px;page-break-inside:avoid"><tr>' +
+  '<td bgcolor="#eaf3e0" style="vertical-align:middle;padding:' + (C ? 10 : 18) + 'px 22px;background:#eaf3e0;font-size:' + (C ? 12.5 : 13) + 'px;line-height:' + (C ? 1.5 : 1.75) + '">' +
   '<b>' + h_(hotel) + '</b><br>' + h_(tr_(L, 'address')) + '<br>' + h_(HOTEL.phones) + '<br>' + h_(HOTEL.email) +
   '<br><span style="color:#556b7b">' + h_(tr_(L, 'pdfIssued', { date: issued })) + '</span></td>' + stampCell +
   '</tr></table>' +
-  '<table style="width:100%;border-collapse:collapse;margin-top:12px;page-break-inside:avoid"><tr>' +
-  '<td bgcolor="#fff6e0" style="padding:10px 14px;background:#fff6e0;border-left:4px solid #e0a100;font-size:12px;line-height:1.6;color:#4a3b00">' +
+  '<table style="width:100%;border-collapse:collapse;margin-top:' + (C ? 8 : 12) + 'px;page-break-inside:avoid"><tr>' +
+  '<td bgcolor="#fff6e0" style="padding:' + (C ? 7 : 10) + 'px 14px;background:#fff6e0;border-left:4px solid #e0a100;font-size:' + (C ? 11.5 : 12) + 'px;line-height:' + (C ? 1.45 : 1.6) + ';color:#4a3b00">' +
   tr_(L, 'pdfNote') + '</td></tr></table>' +
   '</div></body></html>';
 
