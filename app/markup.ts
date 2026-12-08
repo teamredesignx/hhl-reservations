@@ -2,21 +2,21 @@
 export const MARKUP: string = `<!-- Icon sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <!-- Standard: bed + bedside table with lamp -->
-  <symbol id="i-standard" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14v25M5 33h27v6M32 33v-8H8"><path d="M33 39v-9h9v9M37.500 30v-4M34 26l3.500-6 3.500 6z"></g><rect x="9" y="19" width="9" height="5" rx="2.500" fill="currentColor"></symbol>
+  <symbol id="i-standard" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14v25M5 33h27v6M32 33v-8H8"/><path d="M33 39v-9h9v9M37.500 30v-4M34 26l3.500-6 3.500 6z"/></g><rect x="9" y="19" width="9" height="5" rx="2.500" fill="currentColor"/></symbol>
   <!-- Single: one narrow bed, one pillow -->
-  <symbol id="i-single" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12v28M7 34h32v6M39 34v-9H11"></g><rect x="12" y="19" width="10" height="6" rx="3" fill="currentColor"></symbol>
+  <symbol id="i-single" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12v28M7 34h32v6M39 34v-9H11"/></g><rect x="12" y="19" width="10" height="6" rx="3" fill="currentColor"/></symbol>
   <!-- Double: wide bed, two pillows -->
-  <symbol id="i-double" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v28M4 34h40v6M44 34v-9H8"></g><rect x="9" y="19" width="12" height="6" rx="3" fill="currentColor"><rect x="24" y="19" width="12" height="6" rx="3" fill="currentColor"></symbol>
+  <symbol id="i-double" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v28M4 34h40v6M44 34v-9H8"/></g><rect x="9" y="19" width="12" height="6" rx="3" fill="currentColor"/><rect x="24" y="19" width="12" height="6" rx="3" fill="currentColor"/></symbol>
   <!-- Deluxe: bed + private bathroom (shower and tub) -->
-  <symbol id="i-deluxe" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v22M4 35h21v5M25 35v-8H8"><path d="M29 30h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zM41 30V9h-6M35 9v3"></g><rect x="8" y="22" width="9" height="5" rx="2.500" fill="currentColor"><g fill="currentColor"><circle cx="32.500" cy="17" r="1.500"><circle cx="36" cy="20" r="1.500"><circle cx="33" cy="23.500" r="1.500"></g></symbol>
-  <symbol id="i-plane" viewBox="0 0 48 48"><path d="M44 8 4 24l12 5 5 12 5-8 9 6z M16 29 44 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></symbol>
-  <symbol id="i-car" viewBox="0 0 48 48"><path d="M8 30v-7l4-9h24l4 9v7zM8 30v6h6v-6M34 30v6h6v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="25" r="2" fill="currentColor"><circle cx="33" cy="25" r="2" fill="currentColor"></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="9.500" r="2.500" fill="none" stroke="currentColor" stroke-width="1.8"></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></symbol>
-  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.500-2.500h7L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="13" r="3.500" fill="none" stroke="currentColor" stroke-width="1.8"></symbol>
-  <symbol id="i-gmail" viewBox="0 0 48 48"><path fill="#4caf50" d="M45 16.2l-5 2.75-5 4.75L35 40h7c1.657 0 3-1.343 3-3z"><path fill="#1e88e5" d="M3 16.2l3.614 1.71L13 23.7V40H6c-1.657 0-3-1.343-3-3z"><path fill="#e53935" d="M35 11.2 24 19.45 13 11.2 12 17l1 6.7 11 8.25 11-8.25 1-6.7z"><path fill="#c62828" d="M3 12.298V16.2l10 7.5V11.2L9.876 8.859A4.3 4.3 0 0 0 7.298 8C4.924 8 3 9.924 3 12.298z"><path fill="#fbc02d" d="M45 12.298V16.2l-10 7.5V11.2l3.124-2.341A4.3 4.3 0 0 1 40.702 8C43.076 8 45 9.924 45 12.298z"></symbol>
+  <symbol id="i-deluxe" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v22M4 35h21v5M25 35v-8H8"/><path d="M29 30h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zM41 30V9h-6M35 9v3"/></g><rect x="8" y="22" width="9" height="5" rx="2.500" fill="currentColor"/><g fill="currentColor"><circle cx="32.500" cy="17" r="1.500"/><circle cx="36" cy="20" r="1.500"/><circle cx="33" cy="23.500" r="1.500"/></g></symbol>
+  <symbol id="i-plane" viewBox="0 0 48 48"><path d="M44 8 4 24l12 5 5 12 5-8 9 6z M16 29 44 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-car" viewBox="0 0 48 48"><path d="M8 30v-7l4-9h24l4 9v7zM8 30v6h6v-6M34 30v6h6v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="25" r="2" fill="currentColor"/><circle cx="33" cy="25" r="2" fill="currentColor"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.500" r="2.500" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.500-2.500h7L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.500" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-gmail" viewBox="0 0 48 48"><path fill="#4caf50" d="M45 16.2l-5 2.75-5 4.75L35 40h7c1.657 0 3-1.343 3-3z"/><path fill="#1e88e5" d="M3 16.2l3.614 1.71L13 23.7V40H6c-1.657 0-3-1.343-3-3z"/><path fill="#e53935" d="M35 11.2 24 19.45 13 11.2 12 17l1 6.7 11 8.25 11-8.25 1-6.7z"/><path fill="#c62828" d="M3 12.298V16.2l10 7.5V11.2L9.876 8.859A4.3 4.3 0 0 0 7.298 8C4.924 8 3 9.924 3 12.298z"/><path fill="#fbc02d" d="M45 12.298V16.2l-10 7.5V11.2l3.124-2.341A4.3 4.3 0 0 1 40.702 8C43.076 8 45 9.924 45 12.298z"/></symbol>
 </svg>
 
 <div class="app">
@@ -36,13 +36,13 @@ export const MARKUP: string = `<!-- Icon sprite -->
       <nav class="desk" aria-label="Contact the hotel">
         <p class="desk-title"><span></span><span data-i18n>Contact the hotel</span></p>
         <div class="desk-grid">
-          <a class="desk-tile" href="tel:+9779851090217"><span class="ci"><svg class="ico"><use href="#i-phone"></svg></span><small data-i18n>Call / WhatsApp</small><b>+977 985-1090217</b></a>
-          <a class="desk-tile" href="tel:+9779841625002"><span class="ci"><svg class="ico"><use href="#i-phone"></svg></span><small data-i18n>Second line</small><b>+977 984-1625002</b></a>
-          <a class="desk-wide" href="mailto:hotelheralodge@gmail.com"><span class="ci gm"><svg class="ico"><use href="#i-gmail"></svg></span><span class="dw-txt"><small data-i18n>Email us</small><b>hotelheralodge@gmail.com</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></svg></a>
+          <a class="desk-tile" href="tel:+9779851090217"><span class="ci"><svg class="ico"><use href="#i-phone"/></svg></span><small data-i18n>Call / WhatsApp</small><b>+977 985-1090217</b></a>
+          <a class="desk-tile" href="tel:+9779841625002"><span class="ci"><svg class="ico"><use href="#i-phone"/></svg></span><small data-i18n>Second line</small><b>+977 984-1625002</b></a>
+          <a class="desk-wide" href="mailto:hotelheralodge@gmail.com"><span class="ci gm"><svg class="ico"><use href="#i-gmail"/></svg></span><span class="dw-txt"><small data-i18n>Email us</small><b>hotelheralodge@gmail.com</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </nav>
 
-      <a class="start-cta" href="#panel" id="startBtn"><span data-i18n>Start your reservation</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></svg></a>
+      <a class="start-cta" href="#panel" id="startBtn"><span data-i18n>Start your reservation</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <button class="install hidden" id="installBtn" type="button" data-i18n>Install this as an app</button>
       <p class="install-hint hidden" id="iosHint" data-i18n>On iPhone: tap <b>Share</b> → <b>Add to Home Screen</b>.</p>
       <p class="credit credit-side"><span data-i18n>Design by</span> <a href="https://teamredesign.com" target="_blank" rel="noopener" data-i18n>Team Redesign</a></p>
@@ -58,21 +58,21 @@ export const MARKUP: string = `<!-- Icon sprite -->
     <div class="form-badge"><span aria-hidden="true">📝</span><span data-i18n><b>Reservation form</b> · takes about 2 minutes</span></div>
     <div class="offline hidden" id="offlineBar" role="status" data-i18n>You're offline. You can still fill this in. We'll send it when you're back online.</div>
 
-    <p class="panel-intro"><svg class="ico"><use href="#i-check"></svg><span data-i18n>Four quick steps. A PDF confirmation with your booking details is emailed to you automatically.</span></p>
+    <p class="panel-intro"><svg class="ico"><use href="#i-check"/></svg><span data-i18n>Four quick steps. A PDF confirmation with your booking details is emailed to you automatically.</span></p>
 
     <nav class="trail" aria-label="Progress">
       <div class="trail-track" aria-hidden="true">
-        <svg class="road-svg" id="roadSvg" aria-hidden="true"><path class="road-base" id="roadBase"><path class="road-dash" id="roadDash"><path class="road-fill" id="roadFill"><g id="roadStops"></g></svg>
+        <svg class="road-svg" id="roadSvg" aria-hidden="true"><path class="road-base" id="roadBase"/><path class="road-dash" id="roadDash"/><path class="road-fill" id="roadFill"/><g id="roadStops"></g></svg>
         <svg class="car" id="car" viewBox="0 0 56 28" aria-hidden="true">
-          <path d="M2 21V8c0-1.7 1.3-3 3-3h29.500l9.500 7.200h6.500c1.700 0 3 1.300 3 3V21c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1z" fill="#004e7a">
-          <path d="M36 7.600l6.500 5H36z" fill="#d6ecf8">
-          <rect x="22" y="8" width="11" height="5" rx="1.200" fill="#d6ecf8">
-          <rect x="7" y="8" width="11" height="5" rx="1.200" fill="#d6ecf8">
-          <path d="M2 17h52" stroke="#61ac27" stroke-width="1.800">
+          <path d="M2 21V8c0-1.7 1.3-3 3-3h29.500l9.500 7.200h6.500c1.700 0 3 1.300 3 3V21c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1z" fill="#004e7a"/>
+          <path d="M36 7.600l6.500 5H36z" fill="#d6ecf8"/>
+          <rect x="22" y="8" width="11" height="5" rx="1.200" fill="#d6ecf8"/>
+          <rect x="7" y="8" width="11" height="5" rx="1.200" fill="#d6ecf8"/>
+          <path d="M2 17h52" stroke="#61ac27" stroke-width="1.800"/>
           <text x="9" y="15.800" font-family="Montserrat,Arial,sans-serif" font-size="4.600" font-weight="800" fill="#fff" letter-spacing=".4" display="none">HHL</text>
-          <rect x="51" y="14.500" width="3.500" height="2.200" rx="1.100" fill="#ffd36b">
-          <g class="wheel" style="transform-origin:14px 22px"><circle cx="14" cy="22" r="4.600" fill="#00243a"><circle cx="14" cy="22" r="1.800" fill="#d5dee4"><path d="M14 18.800v6.400M10.800 22h6.400" stroke="#d5dee4" stroke-width="1"></g>
-          <g class="wheel" style="transform-origin:43px 22px"><circle cx="43" cy="22" r="4.600" fill="#00243a"><circle cx="43" cy="22" r="1.800" fill="#d5dee4"><path d="M43 18.800v6.400M39.800 22h6.400" stroke="#d5dee4" stroke-width="1"></g>
+          <rect x="51" y="14.500" width="3.500" height="2.200" rx="1.100" fill="#ffd36b"/>
+          <g class="wheel" style="transform-origin:14px 22px"><circle cx="14" cy="22" r="4.600" fill="#00243a"/><circle cx="14" cy="22" r="1.800" fill="#d5dee4"/><path d="M14 18.800v6.400M10.800 22h6.400" stroke="#d5dee4" stroke-width="1"/></g>
+          <g class="wheel" style="transform-origin:43px 22px"><circle cx="43" cy="22" r="4.600" fill="#00243a"/><circle cx="43" cy="22" r="1.800" fill="#d5dee4"/><path d="M43 18.800v6.400M39.800 22h6.400" stroke="#d5dee4" stroke-width="1"/></g>
         </svg>
       </div>
       <ol class="trail-labels" id="trailLabels">
@@ -160,13 +160,13 @@ export const MARKUP: string = `<!-- Icon sprite -->
           <legend data-i18n>Room type <span class="star">*</span></legend>
           <div class="cards">
             <label class="card-opt"><input type="radio" name="roomType" value="Standard Room" required>
-              <span class="card-body"><svg class="card-ico"><use href="#i-standard"></svg><b data-i18n>Standard Room</b><small data-i18n>Comfortable, great value</small></span></label>
+              <span class="card-body"><svg class="card-ico"><use href="#i-standard"/></svg><b data-i18n>Standard Room</b><small data-i18n>Comfortable, great value</small></span></label>
             <label class="card-opt"><input type="radio" name="roomType" value="Single Room" required>
-              <span class="card-body"><svg class="card-ico"><use href="#i-single"></svg><b data-i18n>Single Room</b><small data-i18n>Ideal for solo travellers</small></span></label>
+              <span class="card-body"><svg class="card-ico"><use href="#i-single"/></svg><b data-i18n>Single Room</b><small data-i18n>Ideal for solo travellers</small></span></label>
             <label class="card-opt"><input type="radio" name="roomType" value="Double Room" required>
-              <span class="card-body"><svg class="card-ico"><use href="#i-double"></svg><b data-i18n>Double Room</b><small data-i18n>Ideal for couples or two guests</small></span></label>
+              <span class="card-body"><svg class="card-ico"><use href="#i-double"/></svg><b data-i18n>Double Room</b><small data-i18n>Ideal for couples or two guests</small></span></label>
             <label class="card-opt"><input type="radio" name="roomType" value="Deluxe Room with Private Bathroom" required>
-              <span class="card-body"><svg class="card-ico"><use href="#i-deluxe"></svg><b data-i18n>Deluxe Room</b><small data-i18n>With private attached bathroom</small></span></label>
+              <span class="card-body"><svg class="card-ico"><use href="#i-deluxe"/></svg><b data-i18n>Deluxe Room</b><small data-i18n>With private attached bathroom</small></span></label>
           </div>
           <div class="err" role="alert"></div>
         </fieldset>
@@ -183,9 +183,9 @@ export const MARKUP: string = `<!-- Icon sprite -->
           <legend data-i18n>Airport pickup <span class="star">*</span></legend>
           <div class="toggle2">
             <label class="card-opt wide"><input type="radio" name="airportPickup" value="Yes" required>
-              <span class="card-body row"><svg class="card-ico sm"><use href="#i-car"></svg><span><b data-i18n>Yes, please</b><small data-i18n>Tribhuvan Int'l Airport</small></span></span></label>
+              <span class="card-body row"><svg class="card-ico sm"><use href="#i-car"/></svg><span><b data-i18n>Yes, please</b><small data-i18n>Tribhuvan Int'l Airport</small></span></span></label>
             <label class="card-opt wide"><input type="radio" name="airportPickup" value="No" required>
-              <span class="card-body row"><svg class="card-ico sm"><use href="#i-pin"></svg><span><b data-i18n>No thanks</b><small data-i18n>I'll arrange my own way</small></span></span></label>
+              <span class="card-body row"><svg class="card-ico sm"><use href="#i-pin"/></svg><span><b data-i18n>No thanks</b><small data-i18n>I'll arrange my own way</small></span></span></label>
           </div>
           <div class="err" role="alert"></div>
         </fieldset>
@@ -354,7 +354,7 @@ export const MARKUP: string = `<!-- Icon sprite -->
           <div class="drop" id="drop">
             <input type="file" id="passportPhoto" name="passportPhoto" accept="image/*">
             <div class="drop-empty" id="dropEmpty">
-              <svg class="card-ico sm"><use href="#i-camera"></svg>
+              <svg class="card-ico sm"><use href="#i-camera"/></svg>
               <b data-i18n>Tap to take or choose a photo</b>
               <small data-i18n>Clear photo of the photo page · JPG / PNG / HEIC</small>
             </div>
@@ -406,10 +406,10 @@ export const MARKUP: string = `<!-- Icon sprite -->
   <section class="success hidden" id="success" aria-live="polite">
     <div class="success-card">
       <svg class="summit" viewBox="0 0 220 120" aria-hidden="true">
-        <path d="M10 112 80 34l30 34 24-24 76 68z" fill="#004e7b">
-        <path d="m80 34 14 16-9-3-8 8-8-8z" fill="#fff">
-        <path d="M80 34V6" stroke="#004e7a" stroke-width="3" stroke-linecap="round">
-        <path class="flagwave" d="M80 6l28 9-28 9z" fill="#61ac27">
+        <path d="M10 112 80 34l30 34 24-24 76 68z" fill="#004e7b"/>
+        <path d="m80 34 14 16-9-3-8 8-8-8z" fill="#fff"/>
+        <path d="M80 34V6" stroke="#004e7a" stroke-width="3" stroke-linecap="round"/>
+        <path class="flagwave" d="M80 6l28 9-28 9z" fill="#61ac27"/>
       </svg>
       <h2 id="okTitle">Reservation received!</h2>
       <p id="okText" class="muted"></p>
