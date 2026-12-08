@@ -33,7 +33,159 @@ var MAX_PHOTO_BASE64_CHARS = 8 * 1024 * 1024;   // about a 6 MB picture; the web
 var HEADERS = ['Received', 'Booking confirmation no.', 'Reservation reference no.', 'Guest name', 'Email', 'Phone', 'WhatsApp',
   'Emergency contact', 'ID type', 'ID number', 'Nationality', 'Nepal visa expiry', 'Check-in', 'Check-out', 'Nights', 'Adults',
   'Children', 'Rooms', 'Room type', 'Airport pickup', 'Flight', 'Purpose of stay', 'Visiting guest / room', 'Arriving from',
-  'Special requests', 'ID photo', 'ID folder', 'Confirmation PDF', 'Email to guest', 'Client id'];
+  'Special requests', 'ID photo', 'ID folder', 'Confirmation PDF', 'Email to guest', 'Client id', 'Language'];
+
+/* ============================ 1b. LANGUAGES (English, Nepali, Hindi) ============================ */
+/*
+ * The website sends d.lang = 'en' | 'ne' | 'hi', plus the guest's own words in that language. Everything the guest sees back
+ * (PDF, emails, replies to the website) is written in that language, and the sheet row keeps the values exactly as the guest
+ * filled them. Booking numbers do not depend on the language: they come from one shared counter (see nextNumbers_).
+ * Sheet headings and the hotel's own notice email stay in English.
+ */
+var LANG_NAMES = { en: 'English', ne: 'नेपाली', hi: 'हिन्दी' };
+var MONTHS_ = {
+  ne: ['जनवरी', 'फेब्रुअरी', 'मार्च', 'अप्रिल', 'मे', 'जुन', 'जुलाई', 'अगस्ट', 'सेप्टेम्बर', 'अक्टोबर', 'नोभेम्बर', 'डिसेम्बर'],
+  hi: ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर']
+};
+var DAYS_ = {   // Sunday first
+  ne: ['आइतबार', 'सोमबार', 'मङ्गलबार', 'बुधबार', 'बिहीबार', 'शुक्रबार', 'शनिबार'],
+  hi: ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार']
+};
+var TXT = {
+  en: {
+    hotel: 'Hotel Hera Lodge', tagline: 'Hotel and Lodging Services', address: 'Road No. 5, Tilganga, Kathmandu 44600, Nepal',
+    yes: 'Yes', no: 'No',
+    missing: 'Missing information: {field}.',
+    badEmail: 'The email address does not look right.',
+    terms: 'Please confirm the details are correct before submitting.',
+    avail: 'Please tick the box to confirm you understand that room availability is confirmed in person on arrival.',
+    dates: 'Check-out must be after check-in.',
+    flight: 'Please give your flight number and landing time.',
+    photoNeed: 'Please upload a photo of your ID.',
+    photoType: 'The ID photo must be a JPG, PNG or WebP picture.',
+    photoBig: 'The ID photo is too large. Please choose a smaller one.',
+    errServer: 'Sorry, something went wrong on our side. Please call the hotel on {phone}. ({err})',
+    hpCode: 'Sorry, we could not send the code. Please call the hotel.',
+    hpRes: 'Sorry, this reservation could not be accepted. Please call the hotel.',
+    tooFast: 'Please take a moment to check your details, then try again.',
+    disposable: 'Please use your own email address. Temporary email services are not accepted.',
+    turnstile: 'The security check did not pass. Please wait a moment and try again.',
+    codesEmail: 'We have already sent several codes to this address. Please check your inbox and spam folder, or try again in an hour.',
+    busy: 'We are very busy right now. Please try again later or call the hotel on {phone}.',
+    codeSendFail: 'We could not send the code to that address. Please check it, or call the hotel.',
+    codeSent: 'Code sent.',
+    dupe: 'We have just received this reservation, so there is no need to send it again. If you need a change, please call the hotel on {phone}.',
+    dayLimit: 'We cannot take more online reservations today. Please call the hotel on {phone}.',
+    codeExpired: 'Your code has expired. Please ask for a new one.',
+    codeTries: 'Too many wrong tries. Please ask for a new code.',
+    codeWrong: 'That code is not right. Please check your email and try again.',
+    codeSubj: 'Your {hotel} verification code: {code}',
+    codeBody: 'Your verification code is {code}\n\nType it on the reservation page to finish your booking. It works for {min} minutes.\n\nIf you did not ask for this, you can ignore this email.\n\n{hotel}\n{phones}',
+    guestSubj: 'Your reservation at {hotel} · {booking}',
+    guestBody: 'Dear {name},\n\nThank you for your reservation at {hotel}.\n\nBooking confirmation no.: {booking}\nReservation reference no.: {ref}\nCheck-in:  {in}\nCheck-out: {out}\nRoom: {room}\n\nYour PDF confirmation is attached.\n\nIf anything is not right, reply to this email or call {phones}.\n\n{hotel}\n{address}',
+    lblBooking: 'Booking confirmation no.', lblRef: 'Reservation reference no.', lblName: 'Guest name', lblIn: 'Check-in', lblOut: 'Check-out',
+    lblNights: 'Nights', lblGuests: 'Guests', lblRooms: 'Rooms', lblRoom: 'Room type', lblPickup: 'Airport pickup', lblPurpose: 'Purpose of stay',
+    lblPhone: 'Contact number', lblEmail: 'Email', lblVisiting: 'Visiting guest / room', lblRequests: 'Special requests',
+    adults: '{n} adult(s)', children: ', {n} child(ren)', child1: ', {n} child(ren)',
+    pdfTitle: 'Reservation confirmation',
+    pdfDear: 'Dear {name}, thank you for choosing {hotel}. We have received your reservation. Please keep this confirmation and show it when you arrive.',
+    pdfBring: 'Please bring the ID you registered with. If anything above is not right, or you need to change your booking, please contact us.',
+    pdfIssued: 'Issued {date} · valid with the hotel stamp',
+    pdfNote: '<b>Note:</b> Your reservation with us has been confirmed; however, the final availability of the room will be confirmed in person once you arrive at the Hotel.'
+  },
+  ne: {
+    hotel: 'होटल हेरा लज', tagline: 'होटल तथा आवास सेवा', address: 'रोड नं. 5, तिलगंगा, काठमाडौं 44600, नेपाल',
+    yes: 'हो', no: 'होइन',
+    missing: 'जानकारी अपुरो छ: {field}।',
+    badEmail: 'इमेल ठेगाना सही देखिएन।',
+    terms: 'कृपया पठाउनुअघि विवरण सही छन् भनी पुष्टि गर्नुहोस्।',
+    avail: 'कृपया कोठाको उपलब्धता आइपुगेपछि प्रत्यक्ष रूपमा पुष्टि गरिन्छ भन्ने बुझेको कुरा पुष्टि गर्न बाकसमा चिन्ह लगाउनुहोस्।',
+    dates: 'चेक-आउट चेक-इनपछिको हुनुपर्छ।',
+    flight: 'कृपया उडान नम्बर र ल्यान्डिङ समय दिनुहोस्।',
+    photoNeed: 'कृपया आफ्नो परिचयपत्रको फोटो अपलोड गर्नुहोस्।',
+    photoType: 'परिचयपत्रको फोटो JPG, PNG वा WebP तस्बिर हुनुपर्छ।',
+    photoBig: 'परिचयपत्रको फोटो धेरै ठूलो छ। कृपया सानो फोटो छान्नुहोस्।',
+    errServer: 'माफ गर्नुहोस्, हाम्रो तर्फबाट केही गडबड भयो। कृपया होटलमा {phone} मा फोन गर्नुहोस्। ({err})',
+    hpCode: 'माफ गर्नुहोस्, हामीले कोड पठाउन सकेनौं। कृपया होटललाई फोन गर्नुहोस्।',
+    hpRes: 'माफ गर्नुहोस्, यो आरक्षण स्वीकार गर्न सकिएन। कृपया होटललाई फोन गर्नुहोस्।',
+    tooFast: 'कृपया आफ्नो विवरण जाँच्न केही समय लिनुहोस्, अनि फेरि प्रयास गर्नुहोस्।',
+    disposable: 'कृपया आफ्नै इमेल ठेगाना प्रयोग गर्नुहोस्। अस्थायी इमेल सेवा स्वीकार गरिँदैन।',
+    turnstile: 'सुरक्षा जाँच सफल भएन। कृपया केही बेर पर्खेर फेरि प्रयास गर्नुहोस्।',
+    codesEmail: 'हामीले यो ठेगानामा पहिले नै धेरै कोड पठाइसकेका छौं। कृपया आफ्नो इनबक्स र स्प्याम फोल्डर हेर्नुहोस्, वा एक घण्टापछि फेरि प्रयास गर्नुहोस्।',
+    busy: 'हामी अहिले धेरै व्यस्त छौं। कृपया पछि फेरि प्रयास गर्नुहोस् वा होटललाई {phone} मा फोन गर्नुहोस्।',
+    codeSendFail: 'हामीले त्यो ठेगानामा कोड पठाउन सकेनौं। कृपया ठेगाना जाँच गर्नुहोस्, वा होटललाई फोन गर्नुहोस्।',
+    codeSent: 'कोड पठाइयो।',
+    dupe: 'हामीले यो आरक्षण भर्खरै पाइसकेका छौं, त्यसैले फेरि पठाउनु पर्दैन। परिवर्तन गर्नुपरे कृपया होटललाई {phone} मा फोन गर्नुहोस्।',
+    dayLimit: 'आज हामी थप अनलाइन आरक्षण लिन सक्दैनौं। कृपया होटललाई {phone} मा फोन गर्नुहोस्।',
+    codeExpired: 'तपाईंको कोडको समय सकियो। कृपया नयाँ कोड माग्नुहोस्।',
+    codeTries: 'धेरै पटक गलत प्रयास भयो। कृपया नयाँ कोड माग्नुहोस्।',
+    codeWrong: 'त्यो कोड सही छैन। कृपया आफ्नो इमेल जाँचेर फेरि प्रयास गर्नुहोस्।',
+    codeSubj: '{hotel} को प्रमाणीकरण कोड: {code}',
+    codeBody: 'तपाईंको प्रमाणीकरण कोड {code} हो।\n\nआरक्षण पूरा गर्न यसलाई आरक्षण पेजमा टाइप गर्नुहोस्। यो {min} मिनेटसम्म मान्य हुन्छ।\n\nयदि तपाईंले यो माग्नुभएको होइन भने, यो इमेललाई बेवास्ता गर्न सक्नुहुन्छ।\n\n{hotel}\n{phones}',
+    guestSubj: '{hotel} मा तपाईंको आरक्षण · {booking}',
+    guestBody: 'प्रिय {name},\n\n{hotel} मा आरक्षण गर्नुभएकोमा धन्यवाद।\n\nबुकिङ पुष्टि नम्बर: {booking}\nआरक्षण सन्दर्भ नम्बर: {ref}\nचेक-इन:  {in}\nचेक-आउट: {out}\nकोठा: {room}\n\nतपाईंको PDF पुष्टिपत्र संलग्न छ।\n\nकुनै जानकारी मिलेन भने यो इमेलमा जवाफ दिनुहोस् वा {phones} मा फोन गर्नुहोस्।\n\n{hotel}\n{address}',
+    lblBooking: 'बुकिङ पुष्टि नम्बर', lblRef: 'आरक्षण सन्दर्भ नम्बर', lblName: 'पाहुनाको नाम', lblIn: 'चेक-इन', lblOut: 'चेक-आउट',
+    lblNights: 'रात', lblGuests: 'पाहुना', lblRooms: 'कोठा', lblRoom: 'कोठाको प्रकार', lblPickup: 'एयरपोर्ट पिकअप', lblPurpose: 'बसाइको उद्देश्य',
+    lblPhone: 'सम्पर्क नम्बर', lblEmail: 'इमेल', lblVisiting: 'भेट्न आएका पाहुना / कोठा', lblRequests: 'विशेष अनुरोध',
+    adults: '{n} वयस्क', children: ', {n} बालबालिका', child1: ', {n} बालबालिका',
+    pdfTitle: 'आरक्षण पुष्टि',
+    pdfDear: 'प्रिय {name}, {hotel} रोज्नुभएकोमा धन्यवाद। हामीले तपाईंको आरक्षण प्राप्त गरेका छौं। कृपया यो पुष्टिपत्र सुरक्षित राख्नुहोस् र आइपुग्दा देखाउनुहोस्।',
+    pdfBring: 'कृपया दर्ता गर्दा प्रयोग गरेको परिचयपत्र साथमा ल्याउनुहोस्। माथिको कुनै जानकारी मिलेन भने, वा बुकिङ परिवर्तन गर्नुपरे, कृपया हामीलाई सम्पर्क गर्नुहोस्।',
+    pdfIssued: 'जारी मिति {date} · होटलको छापसहित मात्र मान्य',
+    pdfNote: '<b>सूचना:</b> तपाईंको आरक्षण पुष्टि भएको छ; तर कोठाको अन्तिम उपलब्धता तपाईं होटलमा आइपुगेपछि प्रत्यक्ष रूपमा पुष्टि गरिनेछ।'
+  },
+  hi: {
+    hotel: 'होटल हेरा लज', tagline: 'होटल एवं आवास सेवाएँ', address: 'रोड नं. 5, तिलगंगा, काठमांडू 44600, नेपाल',
+    yes: 'हाँ', no: 'नहीं',
+    missing: 'जानकारी अधूरी है: {field}।',
+    badEmail: 'ईमेल पता सही नहीं लग रहा।',
+    terms: 'कृपया जमा करने से पहले पुष्टि करें कि विवरण सही हैं।',
+    avail: 'कृपया यह पुष्टि करने के लिए बॉक्स पर निशान लगाएँ कि आप समझते हैं कि कमरे की उपलब्धता पहुँचने पर व्यक्तिगत रूप से पुष्ट की जाती है।',
+    dates: 'चेक-आउट चेक-इन के बाद का होना चाहिए।',
+    flight: 'कृपया अपना फ़्लाइट नंबर और लैंडिंग का समय दें।',
+    photoNeed: 'कृपया अपने पहचान पत्र की फ़ोटो अपलोड करें।',
+    photoType: 'पहचान पत्र की फ़ोटो JPG, PNG या WebP छवि होनी चाहिए।',
+    photoBig: 'पहचान पत्र की फ़ोटो बहुत बड़ी है। कृपया छोटी फ़ोटो चुनें।',
+    errServer: 'क्षमा करें, हमारी ओर से कुछ गड़बड़ हो गई। कृपया होटल को {phone} पर कॉल करें। ({err})',
+    hpCode: 'क्षमा करें, हम कोड नहीं भेज सके। कृपया होटल को कॉल करें।',
+    hpRes: 'क्षमा करें, यह आरक्षण स्वीकार नहीं किया जा सका। कृपया होटल को कॉल करें।',
+    tooFast: 'कृपया अपना विवरण जाँचने के लिए थोड़ा समय लें, फिर प्रयास करें।',
+    disposable: 'कृपया अपना स्वयं का ईमेल पता उपयोग करें। अस्थायी ईमेल सेवाएँ स्वीकार नहीं की जातीं।',
+    turnstile: 'सुरक्षा जाँच सफल नहीं हुई। कृपया थोड़ी देर रुककर फिर प्रयास करें।',
+    codesEmail: 'हम इस पते पर पहले ही कई कोड भेज चुके हैं। कृपया अपना इनबॉक्स और स्पैम फ़ोल्डर देखें, या एक घंटे बाद फिर प्रयास करें।',
+    busy: 'हम अभी बहुत व्यस्त हैं। कृपया बाद में फिर प्रयास करें या होटल को {phone} पर कॉल करें।',
+    codeSendFail: 'हम उस पते पर कोड नहीं भेज सके। कृपया पता जाँचें, या होटल को कॉल करें।',
+    codeSent: 'कोड भेज दिया गया।',
+    dupe: 'हमें यह आरक्षण अभी-अभी मिल चुका है, इसलिए इसे दोबारा भेजने की आवश्यकता नहीं है। बदलाव के लिए कृपया होटल को {phone} पर कॉल करें।',
+    dayLimit: 'आज हम और ऑनलाइन आरक्षण नहीं ले सकते। कृपया होटल को {phone} पर कॉल करें।',
+    codeExpired: 'आपके कोड की समय-सीमा समाप्त हो गई है। कृपया नया कोड मँगवाएँ।',
+    codeTries: 'बहुत बार गलत प्रयास हुआ। कृपया नया कोड मँगवाएँ।',
+    codeWrong: 'वह कोड सही नहीं है। कृपया अपना ईमेल जाँचकर फिर प्रयास करें।',
+    codeSubj: '{hotel} का सत्यापन कोड: {code}',
+    codeBody: 'आपका सत्यापन कोड {code} है।\n\nअपनी बुकिंग पूरी करने के लिए इसे आरक्षण पेज पर टाइप करें। यह {min} मिनट तक मान्य है।\n\nयदि आपने यह नहीं मँगवाया है, तो आप इस ईमेल को अनदेखा कर सकते हैं।\n\n{hotel}\n{phones}',
+    guestSubj: '{hotel} में आपका आरक्षण · {booking}',
+    guestBody: 'प्रिय {name},\n\n{hotel} में आरक्षण करने के लिए धन्यवाद।\n\nबुकिंग पुष्टि संख्या: {booking}\nआरक्षण संदर्भ संख्या: {ref}\nचेक-इन:  {in}\nचेक-आउट: {out}\nकमरा: {room}\n\nआपकी PDF पुष्टि संलग्न है।\n\nयदि कुछ सही नहीं है, तो इस ईमेल का उत्तर दें या {phones} पर कॉल करें।\n\n{hotel}\n{address}',
+    lblBooking: 'बुकिंग पुष्टि संख्या', lblRef: 'आरक्षण संदर्भ संख्या', lblName: 'अतिथि का नाम', lblIn: 'चेक-इन', lblOut: 'चेक-आउट',
+    lblNights: 'रातें', lblGuests: 'अतिथि', lblRooms: 'कमरे', lblRoom: 'कमरे का प्रकार', lblPickup: 'एयरपोर्ट पिकअप', lblPurpose: 'ठहरने का उद्देश्य',
+    lblPhone: 'संपर्क नंबर', lblEmail: 'ईमेल', lblVisiting: 'मिलने आए अतिथि / कमरा', lblRequests: 'विशेष अनुरोध',
+    adults: '{n} वयस्क', children: ', {n} बच्चे', child1: ', {n} बच्चा',
+    pdfTitle: 'आरक्षण पुष्टि',
+    pdfDear: 'प्रिय {name}, {hotel} को चुनने के लिए धन्यवाद। हमें आपका आरक्षण प्राप्त हो गया है। कृपया इस पुष्टि को सँभालकर रखें और पहुँचने पर दिखाएँ।',
+    pdfBring: 'कृपया पंजीकरण में दिया गया पहचान पत्र साथ लाएँ। यदि ऊपर दी गई कोई जानकारी सही नहीं है, या आपको बुकिंग बदलनी है, तो कृपया हमसे संपर्क करें।',
+    pdfIssued: 'जारी तिथि {date} · होटल की मुहर के साथ ही मान्य',
+    pdfNote: '<b>सूचना:</b> आपका आरक्षण पुष्ट हो चुका है; हालाँकि कमरे की अंतिम उपलब्धता आपके होटल पहुँचने पर व्यक्तिगत रूप से पुष्ट की जाएगी।'
+  }
+};
+
+function lang_(d) { var l = d && d.lang; return (l === 'ne' || l === 'hi') ? l : 'en'; }
+
+/* text in the guest's language; {name} style placeholders are filled from vars */
+function tr_(lang, key, vars) {
+  var s = (TXT[lang] && TXT[lang][key]) || TXT.en[key] || key;
+  return s.replace(/\{(\w+)\}/g, function (m, k) { return (vars && vars[k] !== undefined) ? vars[k] : m; });
+}
+
+function firstPhone_() { return HOTEL.phones.split('·')[0].trim(); }
 
 /* ============================ 2. RUN ONCE: SET EVERYTHING UP ============================ */
 
@@ -68,16 +220,28 @@ function useMyOwnIdFolder() {
  * OPTIONAL: run this to send a made-up test booking through the whole process.
  * The guest email goes to YOU only, and the hotel notice is skipped. Delete the test row afterwards.
  */
-function testBooking() {
+function testBooking() { testBookingIn_('en'); }
+
+/** The same test booking written the way a Nepali or a Hindi guest's would be saved: check the PDF, the email and the sheet row. */
+function testBookingNepali() { testBookingIn_('ne'); }
+function testBookingHindi() { testBookingIn_('hi'); }
+
+function testBookingIn_(L) {
   var me = Session.getEffectiveUser().getEmail() || HOTEL.email;
   var tiny = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+  var T = {
+    en: { name: 'Test Guest', id: 'Passport', nat: 'Germany', room: 'Double Room', purpose: 'Tourism and Leisure', flight: 'QR650 · 01:45 PM', from: 'Doha', req: 'Test booking, please ignore', yes: 'Yes' },
+    ne: { name: 'परीक्षण पाहुना', id: 'राहदानी (पासपोर्ट)', nat: 'भारत', room: 'डबल कोठा', purpose: 'पर्यटन तथा मनोरञ्जन', flight: 'QR650 · 01:45 अपराह्न', from: 'दोहा', req: 'परीक्षण बुकिङ, कृपया बेवास्ता गर्नुहोस्', yes: 'हो' },
+    hi: { name: 'परीक्षण अतिथि', id: 'पासपोर्ट', nat: 'भारत', room: 'डबल कमरा', purpose: 'पर्यटन एवं अवकाश', flight: 'QR650 · 01:45 अपराह्न', from: 'दोहा', req: 'परीक्षण बुकिंग, कृपया अनदेखा करें', yes: 'हाँ' }
+  }[L];
   var d = {
-    clientId: 'test-' + new Date().getTime(), __test: true,
-    customerName: 'Test Guest', customerEmail: me, contactNumber: '+977 9800000000', whatsapp: 'Yes',
-    emergencyContactNumber: '+977 9811111111', idType: 'Passport', passportId: 'TEST1234', nationality: 'Germany', visaExpiry: '',
+    clientId: 'test-' + new Date().getTime(), __test: true, lang: L,
+    customerName: T.name, customerEmail: me, contactNumber: '+977 9800000000', whatsapp: 'Yes', whatsappText: T.yes,
+    emergencyContactNumber: '+977 9811111111', idType: T.id, passportId: 'TEST1234', nationality: T.nat, visaExpiry: '',
     checkIn: '2030-01-10T14:00', checkOut: '2030-01-12T11:00', adults: '2', children: '0', numberOfRooms: '1',
-    roomType: 'Double Room', airportPickup: 'Yes', flightDetails: 'QR650 · 01:45 PM', purposeOfStay: 'Tourism and Leisure',
-    guestNameRoomNo: '', arrivingFrom: 'Doha', specialRequests: 'Test booking, please ignore', termsAccepted: 'Yes',
+    roomType: T.room, airportPickup: 'Yes', airportPickupText: T.yes, flightDetails: T.flight, purposeOfStay: T.purpose,
+    guestNameRoomNo: '', arrivingFrom: T.from, specialRequests: T.req, termsAccepted: 'Yes',
+    en: { roomType: 'Double Room', purposeOfStay: 'Tourism and Leisure', idType: 'Passport', airportPickup: 'Yes' },
     passportPhoto: { fileName: 'test.png', mimeType: 'image/png', data: tiny }
   };
   var res = handleReservation_(d);
@@ -103,10 +267,11 @@ function doGet() {
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
-  var locked = false;
+  var locked = false, reqLang = 'en';
   try {
     if (!e || !e.postData || !e.postData.contents) return json_({ success: false, message: 'Empty request.' });
     var body = JSON.parse(e.postData.contents);
+    reqLang = lang_(body.data);
 
     if (body.action === 'ping') return json_({ success: true, message: 'Hotel Hera Lodge reservation backend is live.' });
     if (body.action === 'sendCode') {            // step 1 of sending: email the guest a 6-digit code
@@ -133,7 +298,7 @@ function doPost(e) {
     }
 
     var blocked = guard_(d);       // spam checks: trap field, speed, emailed code, repeats, daily limit
-    if (blocked) return json_({ success: false, message: blocked });
+    if (blocked) return json_({ success: false, message: blocked, codeError: blocked.codeError === true });
 
     var result = handleReservation_(d);
     if (result && result.success) markBooked_(d);
@@ -141,7 +306,7 @@ function doPost(e) {
     return json_(result);
   } catch (err) {
     console.error(err && err.stack ? err.stack : err);
-    return json_({ success: false, message: 'Sorry, something went wrong on our side. Please call the hotel on ' + HOTEL.phones.split('·')[0].trim() + '. (' + err + ')' });
+    return json_({ success: false, message: tr_(reqLang, 'errServer', { phone: firstPhone_(), err: err }) });
   } finally {
     if (locked) { try { lock.releaseLock(); } catch (ignore) { } }
   }
@@ -157,18 +322,18 @@ function validate_(d) {
   var need = ['customerName', 'customerEmail', 'contactNumber', 'emergencyContactNumber', 'idType', 'passportId',
     'nationality', 'checkIn', 'checkOut', 'roomType', 'airportPickup', 'purposeOfStay'];
   for (var i = 0; i < need.length; i++) {
-    if (!d[need[i]] || !String(d[need[i]]).trim()) return 'Missing information: ' + need[i] + '.';
+    if (!d[need[i]] || !String(d[need[i]]).trim()) return tr_(lang_(d), 'missing', { field: need[i] });
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.customerEmail))) return 'The email address does not look right.';
-  if (String(d.termsAccepted) !== 'Yes') return 'Please confirm the details are correct before submitting.';
-  if (String(d.availabilityAck) !== 'Yes') return 'Please tick the box to confirm you understand that room availability is confirmed in person on arrival.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d.customerEmail))) return tr_(lang_(d), 'badEmail');
+  if (String(d.termsAccepted) !== 'Yes') return tr_(lang_(d), 'terms');
+  if (String(d.availabilityAck) !== 'Yes') return tr_(lang_(d), 'avail');
   var a = parseLocal_(d.checkIn), b = parseLocal_(d.checkOut);
-  if (!a || !b || b <= a) return 'Check-out must be after check-in.';
-  if (d.airportPickup === 'Yes' && !String(d.flightDetails || '').trim()) return 'Please give your flight number and landing time.';
+  if (!a || !b || b <= a) return tr_(lang_(d), 'dates');
+  if (d.airportPickup === 'Yes' && !String(d.flightDetails || '').trim()) return tr_(lang_(d), 'flight');
   var p = d.passportPhoto;
-  if (!p || !p.data) return 'Please upload a photo of your ID.';
-  if (ALLOWED_PHOTO_TYPES.indexOf(p.mimeType) === -1) return 'The ID photo must be a JPG, PNG or WebP picture.';
-  if (String(p.data).length > MAX_PHOTO_BASE64_CHARS) return 'The ID photo is too large. Please choose a smaller one.';
+  if (!p || !p.data) return tr_(lang_(d), 'photoNeed');
+  if (ALLOWED_PHOTO_TYPES.indexOf(p.mimeType) === -1) return tr_(lang_(d), 'photoType');
+  if (String(p.data).length > MAX_PHOTO_BASE64_CHARS) return tr_(lang_(d), 'photoBig');
   return '';
 }
 
@@ -234,40 +399,44 @@ function overLimit_(key, max, seconds) {
 
 /* step 1 of sending: check the person, then email a 6-digit code */
 function sendCode_(d) {
-  if (String(d.hpField || '').trim()) return { success: false, message: 'Sorry, we could not send the code. Please call the hotel.' };
-  if (Number(d.elapsedMs) < MIN_FILL_MS) return { success: false, message: 'Please take a moment to check your details, then try again.' };
+  var L = lang_(d);
+  if (String(d.hpField || '').trim()) return { success: false, message: tr_(L, 'hpCode') };
+  if (Number(d.elapsedMs) < MIN_FILL_MS) return { success: false, message: tr_(L, 'tooFast') };
   var email = String(d.customerEmail || '').trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { success: false, message: 'The email address does not look right.' };
-  if (isDisposable_(email)) return { success: false, message: 'Please use your own email address. Temporary email services are not accepted.' };
-  if (!verifyTurnstile_(d.turnstileToken)) return { success: false, message: 'The security check did not pass. Please wait a moment and try again.' };
-  if (overLimit_('codes_e_' + hash_(email), MAX_CODES_PER_EMAIL_HOUR, 3600)) return { success: false, message: 'We have already sent several codes to this address. Please check your inbox and spam folder, or try again in an hour.' };
-  if (overLimit_('codes_all_' + Utilities.formatDate(new Date(), 'UTC', 'yyyyMMddHH'), MAX_CODES_PER_HOUR, 3600)) return { success: false, message: 'We are very busy right now. Please try again later or call the hotel on ' + HOTEL.phones.split('·')[0].trim() + '.' };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { success: false, message: tr_(L, 'badEmail') };
+  if (isDisposable_(email)) return { success: false, message: tr_(L, 'disposable') };
+  if (!verifyTurnstile_(d.turnstileToken)) return { success: false, message: tr_(L, 'turnstile') };
+  if (overLimit_('codes_e_' + hash_(email), MAX_CODES_PER_EMAIL_HOUR, 3600)) return { success: false, message: tr_(L, 'codesEmail') };
+  if (overLimit_('codes_all_' + Utilities.formatDate(new Date(), 'UTC', 'yyyyMMddHH'), MAX_CODES_PER_HOUR, 3600)) return { success: false, message: tr_(L, 'busy', { phone: firstPhone_() }) };
   var code = ('000000' + Math.floor(Math.random() * 1000000)).slice(-6);
   CacheService.getScriptCache().put('otp_' + hash_(email), JSON.stringify({ h: hash_(code + '|' + email), n: 0 }), CODE_MINUTES * 60);
   try {
     MailApp.sendEmail({
-      to: email, name: HOTEL.name, replyTo: HOTEL.email,
-      subject: 'Your ' + HOTEL.name + ' verification code: ' + code,
-      body: 'Your verification code is ' + code + '\n\nType it on the reservation page to finish your booking. It works for ' + CODE_MINUTES + ' minutes.\n\n' +
-        'If you did not ask for this, you can ignore this email.\n\n' + HOTEL.name + '\n' + HOTEL.phones
+      to: email, name: tr_(L, 'hotel'), replyTo: HOTEL.email,
+      subject: tr_(L, 'codeSubj', { hotel: tr_(L, 'hotel'), code: code }),
+      body: tr_(L, 'codeBody', { code: code, min: CODE_MINUTES, hotel: tr_(L, 'hotel'), phones: HOTEL.phones })
     });
   } catch (err) {
     console.error('Code email failed: ' + err);
-    return { success: false, message: 'We could not send the code to that address. Please check it, or call the hotel.' };
+    return { success: false, message: tr_(L, 'codeSendFail') };
   }
-  return { success: true, message: 'Code sent.' };
+  return { success: true, message: tr_(L, 'codeSent') };
 }
 
+/* a String object carrying a flag, so the website can tell a wrong-code message from other refusals in any language */
+function codeErr_(m) { var o = new String(m); o.codeError = true; return o; }
+
 /* returns '' if the code is right, otherwise a message for the guest */
-function verifyCode_(email, code) {
+function verifyCode_(email, code, L) {
+  L = L || 'en';
   var cache = CacheService.getScriptCache(), k = 'otp_' + hash_(String(email).trim().toLowerCase());
   var raw = cache.get(k);
-  if (!raw) return 'Your code has expired. Please ask for a new one.';
+  if (!raw) return codeErr_(tr_(L, 'codeExpired'));
   var o = JSON.parse(raw);
-  if (o.n >= MAX_CODE_TRIES) { cache.remove(k); return 'Too many wrong tries. Please ask for a new code.'; }
+  if (o.n >= MAX_CODE_TRIES) { cache.remove(k); return codeErr_(tr_(L, 'codeTries')); }
   if (o.h !== hash_(String(code || '').trim() + '|' + String(email).trim().toLowerCase())) {
     o.n++; cache.put(k, JSON.stringify(o), CODE_MINUTES * 60);
-    return 'That code is not right. Please check your email and try again.';
+    return codeErr_(tr_(L, 'codeWrong'));
   }
   cache.remove(k);
   return '';
@@ -281,14 +450,15 @@ function dupeKey_(d) {
 }
 
 function guard_(d) {                // called while the lock is held; returns '' when all is fine
-  if (String(d.hpField || '').trim()) return 'Sorry, this reservation could not be accepted. Please call the hotel.';
-  if (Number(d.elapsedMs) < MIN_FILL_MS) return 'Please take a moment to check your details, then try again.';
-  if (isDisposable_(d.customerEmail)) return 'Please use your own email address. Temporary email services are not accepted.';
+  var L = lang_(d);
+  if (String(d.hpField || '').trim()) return tr_(L, 'hpRes');
+  if (Number(d.elapsedMs) < MIN_FILL_MS) return tr_(L, 'tooFast');
+  if (isDisposable_(d.customerEmail)) return tr_(L, 'disposable');
   var cache = CacheService.getScriptCache();
-  if (cache.get(dupeKey_(d))) return 'We have just received this reservation, so there is no need to send it again. If you need a change, please call the hotel on ' + HOTEL.phones.split('·')[0].trim() + '.';
+  if (cache.get(dupeKey_(d))) return tr_(L, 'dupe', { phone: firstPhone_() });
   var p = PropertiesService.getScriptProperties(), day = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd');
-  if (p.getProperty('GUARD_DAY') === day && Number(p.getProperty('GUARD_N') || 0) >= MAX_BOOKINGS_PER_DAY) return 'We cannot take more online reservations today. Please call the hotel on ' + HOTEL.phones.split('·')[0].trim() + '.';
-  var bad = verifyCode_(d.customerEmail, d.emailCode);
+  if (p.getProperty('GUARD_DAY') === day && Number(p.getProperty('GUARD_N') || 0) >= MAX_BOOKINGS_PER_DAY) return tr_(L, 'dayLimit', { phone: firstPhone_() });
+  var bad = verifyCode_(d.customerEmail, d.emailCode, L);
   if (bad) return bad;
   return '';
 }
@@ -303,24 +473,25 @@ function markBooked_(d) {           // called while the lock is held, after a su
 /* ============================ 5. THE BOOKING ============================ */
 
 function handleReservation_(d) {
+  var L = lang_(d);
   var nums = nextNumbers_();
   var photo = saveIdPhoto_(d, nums);
   var nights = nightsBetween_(d.checkIn, d.checkOut);
-  var pdfBlob = makePdf_(d, nums, nights);
+  var pdfBlob = makePdf_(d, nums, nights, L);
   var pdfFile = folder_('PDF_FOLDER_ID', PDF_FOLDER_NAME).createFile(pdfBlob);
 
   var sh = sheet_();
   sh.appendRow(safeRow_([
-    stamp_(), nums.booking, nums.reference, d.customerName, d.customerEmail, d.contactNumber, d.whatsapp || 'No',
-    d.emergencyContactNumber, d.idType, "'" + d.passportId, d.nationality, d.visaExpiry || '', fmtDT_(d.checkIn), fmtDT_(d.checkOut), nights,
-    d.adults || '', d.children || '', d.numberOfRooms || '', d.roomType, d.airportPickup, d.flightDetails || '', d.purposeOfStay,
-    d.guestNameRoomNo || '', d.arrivingFrom || '', d.specialRequests || '', photo.url, photo.folderUrl, pdfFile.getUrl(), 'sending…', d.clientId || ''
+    stamp_(), nums.booking, nums.reference, d.customerName, d.customerEmail, d.contactNumber, d.whatsappText || tr_(L, d.whatsapp === 'Yes' ? 'yes' : 'no'),
+    d.emergencyContactNumber, d.idType, "'" + d.passportId, d.nationality, d.visaExpiry || '', fmtDT_(d.checkIn, L), fmtDT_(d.checkOut, L), nights,
+    d.adults || '', d.children || '', d.numberOfRooms || '', d.roomType, pickupText_(d, L), d.flightDetails || '', d.purposeOfStay,
+    d.guestNameRoomNo || '', d.arrivingFrom || '', d.specialRequests || '', photo.url, photo.folderUrl, pdfFile.getUrl(), 'sending…', d.clientId || '', LANG_NAMES[L]
   ]));
   var row = sh.getLastRow();
 
   var emailed = false;
   try {
-    sendGuestEmail_(d, nums, pdfBlob);
+    sendGuestEmail_(d, nums, pdfBlob, L);
     emailed = true;
   } catch (err) { console.error('Guest email failed: ' + err); }
   if (!d.__test) {
@@ -357,55 +528,61 @@ function saveIdPhoto_(d, nums) {
 
 /* ============================ 7. PDF CONFIRMATION ============================ */
 
-function makePdf_(d, nums, nights) {
+function pickupText_(d, L) {         // "Yes" / "No" in the guest's language (the website sends both the plain value and the text)
+  return d.airportPickupText || tr_(L, d.airportPickup === 'Yes' ? 'yes' : 'no');
+}
+
+function makePdf_(d, nums, nights, L) {
+  L = L || lang_(d);
+  var hotel = tr_(L, 'hotel');
   var rows = [
-    ['Booking confirmation no.', nums.booking],
-    ['Reservation reference no.', nums.reference],
-    ['Guest name', d.customerName],
-    ['Check-in', fmtDT_(d.checkIn)],
-    ['Check-out', fmtDT_(d.checkOut)],
-    ['Nights', nights],
-    ['Guests', (d.adults || '1') + ' adult(s)' + (Number(d.children) ? ', ' + d.children + ' child(ren)' : '')],
-    ['Rooms', d.numberOfRooms || '1'],
-    ['Room type', d.roomType],
-    ['Airport pickup', d.airportPickup + (d.airportPickup === 'Yes' && d.flightDetails ? '  (' + d.flightDetails + ')' : '')],
-    ['Purpose of stay', d.purposeOfStay],
-    ['Contact number', d.contactNumber],
-    ['Email', d.customerEmail]
+    [tr_(L, 'lblBooking'), nums.booking],
+    [tr_(L, 'lblRef'), nums.reference],
+    [tr_(L, 'lblName'), d.customerName],
+    [tr_(L, 'lblIn'), fmtDT_(d.checkIn, L)],
+    [tr_(L, 'lblOut'), fmtDT_(d.checkOut, L)],
+    [tr_(L, 'lblNights'), nights],
+    [tr_(L, 'lblGuests'), tr_(L, 'adults', { n: d.adults || '1' }) + (Number(d.children) ? tr_(L, Number(d.children) === 1 ? 'child1' : 'children', { n: d.children }) : '')],
+    [tr_(L, 'lblRooms'), d.numberOfRooms || '1'],
+    [tr_(L, 'lblRoom'), d.roomType],
+    [tr_(L, 'lblPickup'), pickupText_(d, L) + (d.airportPickup === 'Yes' && d.flightDetails ? '  (' + d.flightDetails + ')' : '')],
+    [tr_(L, 'lblPurpose'), d.purposeOfStay],
+    [tr_(L, 'lblPhone'), d.contactNumber],
+    [tr_(L, 'lblEmail'), d.customerEmail]
   ];
-  if (d.guestNameRoomNo) rows.push(['Visiting guest / room', d.guestNameRoomNo]);
-  if (d.specialRequests) rows.push(['Special requests', String(d.specialRequests).slice(0, 140) + (String(d.specialRequests).length > 140 ? '…' : '')]); // kept short so the PDF always stays on ONE page
+  if (d.guestNameRoomNo) rows.push([tr_(L, 'lblVisiting'), d.guestNameRoomNo]);
+  if (d.specialRequests) rows.push([tr_(L, 'lblRequests'), String(d.specialRequests).slice(0, 140) + (String(d.specialRequests).length > 140 ? '…' : '')]); // kept short so the PDF always stays on ONE page
 
 var tr = rows.map(function (r) {
   return '<tr><td style="padding:6px 12px;border-bottom:1px solid #dbe6ee;color:#556b7b;width:38%;font-size:13.5px">' + h_(r[0]) +
     '</td><td style="padding:6px 12px;border-bottom:1px solid #dbe6ee;font-weight:bold;color:#10222f;font-size:13.5px">' + h_(r[1]) + '</td></tr>';
 }).join('');
 
-var logoB64 = assetData_('hhl-logo-pdf.png'), stampB64 = assetData_('hhl-stamp-ink.png');
+var logoB64 = assetData_('hhl-logo-pdf.png'), stampB64 = assetData_('hhl-stamp-ink.png');   // the hotel stamp is the same in every language
 var logoCell = logoB64 ? '<td width="110" align="right" style="vertical-align:middle;padding:20px 30px 12px 0;border-bottom:4px solid #61ac27"><img src="data:image/png;base64,' + logoB64 + '" width="80" height="80" style="display:block"></td>' : '';
 var stampCell = stampB64 ? '<td width="165" align="right" style="vertical-align:middle"><img src="data:image/png;base64,' + stampB64 + '" width="140" height="140" style="display:block"></td>' : '';
-var issued = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'd MMM yyyy');
+var issued = fmtDate_(new Date(), L);
 
 // Everything is sized to fit one page: compact header, tight rows, and the stamp sits beside the hotel address (not in its own block below).
-var html = '<html><body style="font-family:Arial,Helvetica,sans-serif;color:#10222f;margin:0">' +
+// Nepali and Hindi use the same layout; the font list ends with fonts that carry Devanagari.
+var html = '<html><head><meta charset="utf-8"></head><body style="font-family:Arial,Helvetica,\'Noto Sans Devanagari\',\'Mangal\',sans-serif;color:#10222f;margin:0">' +
   '<table width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse"><tr><td style="vertical-align:middle;padding:20px 30px 12px 30px;border-bottom:4px solid #61ac27">' +
-  '<div style="font-size:27px;font-weight:bold;color:#004e7a">' + h_(HOTEL.name) + '</div>' +
-  '<div style="font-size:11px;letter-spacing:2px;margin-top:6px;color:#556b7b">' + h_(HOTEL.tagline) + '</div></td>' + logoCell + '</tr></table>' +
+  '<div style="font-size:27px;font-weight:bold;color:#004e7a">' + h_(hotel) + '</div>' +
+  '<div style="font-size:11px;' + (L === 'en' ? 'letter-spacing:2px;' : '') + 'margin-top:6px;color:#556b7b">' + h_(tr_(L, 'tagline')) + '</div></td>' + logoCell + '</tr></table>' +
   '<div style="padding:16px 30px 0 30px">' +
-  '<div style="font-size:23px;font-weight:bold;color:#004e7a">Reservation confirmation</div>' +
+  '<div style="font-size:23px;font-weight:bold;color:#004e7a">' + h_(tr_(L, 'pdfTitle')) + '</div>' +
   '<div style="height:4px;width:60px;background:#61ac27;margin:6px 0 12px"></div>' +
-  '<p style="font-size:13.5px;line-height:1.6;margin:0 0 12px">Dear ' + h_(d.customerName) + ', thank you for choosing ' + h_(HOTEL.name) +
-  '. We have received your reservation. Please keep this confirmation and show it when you arrive.</p>' +
+  '<p style="font-size:13.5px;line-height:1.6;margin:0 0 12px">' + h_(tr_(L, 'pdfDear', { name: d.customerName, hotel: hotel })) + '</p>' +
   '<table style="width:100%;border-collapse:collapse">' + tr + '</table>' +
-  '<p style="font-size:12px;line-height:1.6;margin:14px 0 0;color:#556b7b">Please bring the ID you registered with. If anything above is not right, or you need to change your booking, please contact us.</p>' +
+  '<p style="font-size:12px;line-height:1.6;margin:14px 0 0;color:#556b7b">' + h_(tr_(L, 'pdfBring')) + '</p>' +
   '<table style="width:100%;border-collapse:collapse;margin-top:16px;page-break-inside:avoid"><tr>' +
   '<td bgcolor="#eaf3e0" style="vertical-align:middle;padding:18px 22px;background:#eaf3e0;font-size:13px;line-height:1.75">' +
-  '<b>' + h_(HOTEL.name) + '</b><br>' + h_(HOTEL.address) + '<br>' + h_(HOTEL.phones) + '<br>' + h_(HOTEL.email) +
-  '<br><span style="color:#556b7b">Issued ' + h_(issued) + ' · valid with the hotel stamp</span></td>' + stampCell +
+  '<b>' + h_(hotel) + '</b><br>' + h_(tr_(L, 'address')) + '<br>' + h_(HOTEL.phones) + '<br>' + h_(HOTEL.email) +
+  '<br><span style="color:#556b7b">' + h_(tr_(L, 'pdfIssued', { date: issued })) + '</span></td>' + stampCell +
   '</tr></table>' +
   '<table style="width:100%;border-collapse:collapse;margin-top:12px;page-break-inside:avoid"><tr>' +
   '<td bgcolor="#fff6e0" style="padding:10px 14px;background:#fff6e0;border-left:4px solid #e0a100;font-size:12px;line-height:1.6;color:#4a3b00">' +
-  '<b>Note:</b> Your reservation with us has been confirmed; however, the final availability of the room will be confirmed in person once you arrive at the Hotel.</td></tr></table>' +
+  tr_(L, 'pdfNote') + '</td></tr></table>' +
   '</div></body></html>';
 
 return Utilities.newBlob(html, 'text/html', 'confirmation.html').getAs('application/pdf')
@@ -414,32 +591,38 @@ return Utilities.newBlob(html, 'text/html', 'confirmation.html').getAs('applicat
 
 /* ============================ 8. EMAILS ============================ */
 
-function sendGuestEmail_(d, nums, pdfBlob) {
-  var text = 'Dear ' + d.customerName + ',\n\nThank you for your reservation at ' + HOTEL.name + '.\n\n' +
-    'Booking confirmation no.: ' + nums.booking + '\nReservation reference no.: ' + nums.reference + '\n' +
-    'Check-in:  ' + fmtDT_(d.checkIn) + '\nCheck-out: ' + fmtDT_(d.checkOut) + '\nRoom: ' + d.roomType + '\n\n' +
-    'Your PDF confirmation is attached.\n\nIf anything is not right, reply to this email or call ' + HOTEL.phones + '.\n\n' +
-    HOTEL.name + '\n' + HOTEL.address;
+function sendGuestEmail_(d, nums, pdfBlob, L) {
+  L = L || lang_(d);
+  var hotel = tr_(L, 'hotel');
+  var text = tr_(L, 'guestBody', { name: d.customerName, hotel: hotel, booking: nums.booking, ref: nums.reference, 'in': fmtDT_(d.checkIn, L), out: fmtDT_(d.checkOut, L),
+    room: d.roomType, phones: HOTEL.phones, address: tr_(L, 'address') });
   MailApp.sendEmail({
     to: d.customerEmail,
-    subject: 'Your reservation at ' + HOTEL.name + ' · ' + nums.booking,
+    subject: tr_(L, 'guestSubj', { hotel: hotel, booking: nums.booking }),
     body: text,
-    name: HOTEL.name,
+    name: hotel,
     replyTo: HOTEL.email,
     attachments: [pdfBlob]
   });
 }
 
+/* " (Double Room)" when the guest used Nepali or Hindi, so the front desk can read the choice at a glance */
+function en_(d, key) {
+  var v = d.en && d.en[key];
+  return (v && lang_(d) !== 'en' && String(v) !== String(d[key])) ? '  (' + v + ')' : '';
+}
+
 function sendHotelEmail_(d, nums, nights, photo, pdfFile) {
   var text = 'NEW RESERVATION\n\n' +
     nums.booking + '  /  ' + nums.reference + '\n\n' +
+    'Language:     ' + LANG_NAMES[lang_(d)] + '\n' +
     'Guest:        ' + d.customerName + '\nEmail:        ' + d.customerEmail + '\nPhone:        ' + d.contactNumber +
     (d.whatsapp === 'Yes' ? ' (WhatsApp)' : '') + '\nEmergency:    ' + d.emergencyContactNumber +
     '\nNationality:  ' + d.nationality + '\n\n' +
     'Check-in:     ' + fmtDT_(d.checkIn) + '\nCheck-out:    ' + fmtDT_(d.checkOut) + '  (' + nights + ' night(s))' +
-    '\nRoom:         ' + d.roomType + ' x ' + (d.numberOfRooms || 1) + '\nGuests:       ' + (d.adults || 1) + ' adult(s), ' + (d.children || 0) + ' child(ren)' +
+    '\nRoom:         ' + d.roomType + en_(d, 'roomType') + ' x ' + (d.numberOfRooms || 1) + '\nGuests:       ' + (d.adults || 1) + ' adult(s), ' + (d.children || 0) + ' child(ren)' +
     '\nAirport pickup: ' + d.airportPickup + (d.flightDetails ? '  ' + d.flightDetails : '') +
-    '\nPurpose:      ' + d.purposeOfStay + (d.guestNameRoomNo ? '  (' + d.guestNameRoomNo + ')' : '') +
+    '\nPurpose:      ' + d.purposeOfStay + en_(d, 'purposeOfStay') + (d.guestNameRoomNo ? '  (' + d.guestNameRoomNo + ')' : '') +
     (d.arrivingFrom ? '\nArriving from: ' + d.arrivingFrom : '') +
     (d.specialRequests ? '\nRequests:     ' + d.specialRequests : '') + '\n\n' +
     'ID photo:  ' + photo.url + '\nPDF copy:  ' + pdfFile.getUrl() + '\nSheet:     ' + SpreadsheetApp.getActiveSpreadsheet().getUrl() + '\n';
@@ -496,6 +679,11 @@ function sheet_() {
     sh.appendRow(HEADERS);
     sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#004e7a').setFontColor('#ffffff');
+  } else {
+    var have = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+    if (have.indexOf('Language') === -1) {         // an older sheet: add the new last heading once
+      sh.getRange(1, have.length + 1).setValue('Language').setFontWeight('bold').setBackground('#004e7a').setFontColor('#ffffff');
+    }
   }
   return sh;
 }
@@ -505,9 +693,17 @@ function parseLocal_(s) {            // "2026-12-08T14:00" -> Date (script time 
   return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : null;
 }
 
-function fmtDT_(s) {
+function fmtDT_(s, L) {
   var d = parseLocal_(s);
-  return d ? Utilities.formatDate(d, Session.getScriptTimeZone(), 'EEE, d MMM yyyy, h:mm a') : String(s || '');
+  if (!d) return String(s || '');
+  if (!L || L === 'en') return Utilities.formatDate(d, Session.getScriptTimeZone(), 'EEE, d MMM yyyy, h:mm a');
+  var h = d.getHours();     // Nepali / Hindi: "शुक्रवार, 11 दिसंबर 2026, 2:00 अपराह्न" (Western digits, like the website)
+  return DAYS_[L][d.getDay()] + ', ' + d.getDate() + ' ' + MONTHS_[L][d.getMonth()] + ' ' + d.getFullYear() + ', ' + (h % 12 || 12) + ':' + pad_(d.getMinutes(), 2) + ' ' + (h < 12 ? 'पूर्वाह्न' : 'अपराह्न');
+}
+
+function fmtDate_(d, L) {           // "8 Dec 2026" / "8 दिसंबर 2026"
+  if (!L || L === 'en') return Utilities.formatDate(d, Session.getScriptTimeZone(), 'd MMM yyyy');
+  return d.getDate() + ' ' + MONTHS_[L][d.getMonth()] + ' ' + d.getFullYear();
 }
 
 function nightsBetween_(a, b) {

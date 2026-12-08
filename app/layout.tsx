@@ -19,8 +19,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* A returning Nepali or Hindi guest never sees a flash of English: the page stays hidden until its words are switched (lib/reservation.ts removes this class; CSS reveals it after 3s regardless). */}
+        <script dangerouslySetInnerHTML={{ __html: "try{var l=localStorage.getItem('hhl-lang');if(l==='ne'||l==='hi'){var d=document.documentElement;d.lang=l;d.className+=' i18n-wait'}}catch(e){}" }} />
         <link rel="preload" href="/fonts/montserrat-var.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>{children}</body>

@@ -122,6 +122,12 @@ Four layers run on every reservation:
 - A guest must be online to send a reservation, because the code has to be checked.
 - To allow an email domain that is on the blocklist, delete it from `DISPOSABLE_DOMAINS`.
 
+## Languages (English, Nepali, Hindi)
+
+The website sends the guest's language with every request. The PDF, the guest email, the verification-code email and the messages shown on the site are written in that language (tables in section 1b of `Code.gs`). The sheet row keeps the guest's own words as filled, and a **Language** column is added at the far right (the script adds the heading by itself on an existing sheet). Booking and reference numbers come from the same counter whatever the language. The hotel stamp on the PDF is the same in every language.
+
+To check it after a deploy, run **testBookingNepali** and **testBookingHindi** once in the Apps Script editor: each sends a test booking to your own email and adds a row (delete the test rows afterwards, and run **resetNumbering** before going live).
+
 ## Keeping guests' documents safe
 
 - Keep the Drive folders **private**. Share them only with staff who must see IDs. Never "Anyone with the link".

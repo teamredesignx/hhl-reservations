@@ -1,2 +1,426 @@
-/* The page markup, moved over unchanged from the original index.html (asset paths made absolute). */
-export const MARKUP: string = "\u003c!-- Icon sprite --\u003e\n\u003csvg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"\u003e\n  \u003c!-- Standard: bed + bedside table with lamp --\u003e\n  \u003csymbol id=\"i-standard\" viewBox=\"0 0 48 48\"\u003e\u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M5 14v25M5 33h27v6M32 33v-8H8\"/\u003e\u003cpath d=\"M33 39v-9h9v9M37.500 30v-4M34 26l3.500-6 3.500 6z\"/\u003e\u003c/g\u003e\u003crect x=\"9\" y=\"19\" width=\"9\" height=\"5\" rx=\"2.500\" fill=\"currentColor\"/\u003e\u003c/symbol\u003e\n  \u003c!-- Single: one narrow bed, one pillow --\u003e\n  \u003csymbol id=\"i-single\" viewBox=\"0 0 48 48\"\u003e\u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M7 12v28M7 34h32v6M39 34v-9H11\"/\u003e\u003c/g\u003e\u003crect x=\"12\" y=\"19\" width=\"10\" height=\"6\" rx=\"3\" fill=\"currentColor\"/\u003e\u003c/symbol\u003e\n  \u003c!-- Double: wide bed, two pillows --\u003e\n  \u003csymbol id=\"i-double\" viewBox=\"0 0 48 48\"\u003e\u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M4 12v28M4 34h40v6M44 34v-9H8\"/\u003e\u003c/g\u003e\u003crect x=\"9\" y=\"19\" width=\"12\" height=\"6\" rx=\"3\" fill=\"currentColor\"/\u003e\u003crect x=\"24\" y=\"19\" width=\"12\" height=\"6\" rx=\"3\" fill=\"currentColor\"/\u003e\u003c/symbol\u003e\n  \u003c!-- Deluxe: bed + private bathroom (shower and tub) --\u003e\n  \u003csymbol id=\"i-deluxe\" viewBox=\"0 0 48 48\"\u003e\u003cg fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003cpath d=\"M4 18v22M4 35h21v5M25 35v-8H8\"/\u003e\u003cpath d=\"M29 30h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zM41 30V9h-6M35 9v3\"/\u003e\u003c/g\u003e\u003crect x=\"8\" y=\"22\" width=\"9\" height=\"5\" rx=\"2.500\" fill=\"currentColor\"/\u003e\u003cg fill=\"currentColor\"\u003e\u003ccircle cx=\"32.500\" cy=\"17\" r=\"1.500\"/\u003e\u003ccircle cx=\"36\" cy=\"20\" r=\"1.500\"/\u003e\u003ccircle cx=\"33\" cy=\"23.500\" r=\"1.500\"/\u003e\u003c/g\u003e\u003c/symbol\u003e\n  \u003csymbol id=\"i-plane\" viewBox=\"0 0 48 48\"\u003e\u003cpath d=\"M44 8 4 24l12 5 5 12 5-8 9 6z M16 29 44 8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/\u003e\u003c/symbol\u003e\n  \u003csymbol id=\"i-car\" viewBox=\"0 0 48 48\"\u003e\u003cpath d=\"M8 30v-7l4-9h24l4 9v7zM8 30v6h6v-6M34 30v6h6v-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/\u003e\u003ccircle cx=\"15\" cy=\"25\" r=\"2\" fill=\"currentColor\"/\u003e\u003ccircle cx=\"33\" cy=\"25\" r=\"2\" fill=\"currentColor\"/\u003e\u003c/symbol\u003e\n  \u003csymbol id=\"i-phone\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/\u003e\u003c/symbol\u003e\n  \u003csymbol id=\"i-mail\" viewBox=\"0 0 24 24\"\u003e\u003crect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/\u003e\u003cpath d=\"m4 7 8 6 8-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/\u003e\u003c/symbol\u003e\n  \u003csymbol id=\"i-pin\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/\u003e\u003ccircle cx=\"12\" cy=\"9.500\" r=\"2.500\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/\u003e\u003c/symbol\u003e\n  \u003csymbol id=\"i-check\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"m5 12.500 4.500 4.500L19 7.500\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/\u003e\u003c/symbol\u003e\n  \u003csymbol id=\"i-camera\" viewBox=\"0 0 24 24\"\u003e\u003cpath d=\"M4 8h3l1.500-2.500h7L17 8h3v11H4z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/\u003e\u003ccircle cx=\"12\" cy=\"13\" r=\"3.500\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/\u003e\u003c/symbol\u003e\n  \u003csymbol id=\"i-gmail\" viewBox=\"0 0 48 48\"\u003e\u003cpath fill=\"#4caf50\" d=\"M45 16.2l-5 2.75-5 4.75L35 40h7c1.657 0 3-1.343 3-3z\"/\u003e\u003cpath fill=\"#1e88e5\" d=\"M3 16.2l3.614 1.71L13 23.7V40H6c-1.657 0-3-1.343-3-3z\"/\u003e\u003cpath fill=\"#e53935\" d=\"M35 11.2 24 19.45 13 11.2 12 17l1 6.7 11 8.25 11-8.25 1-6.7z\"/\u003e\u003cpath fill=\"#c62828\" d=\"M3 12.298V16.2l10 7.5V11.2L9.876 8.859A4.3 4.3 0 0 0 7.298 8C4.924 8 3 9.924 3 12.298z\"/\u003e\u003cpath fill=\"#fbc02d\" d=\"M45 12.298V16.2l-10 7.5V11.2l3.124-2.341A4.3 4.3 0 0 1 40.702 8C43.076 8 45 9.924 45 12.298z\"/\u003e\u003c/symbol\u003e\n\u003c/svg\u003e\n\n\u003cdiv class=\"app\"\u003e\n\n  \u003c!-- ============ HERO / BRAND ============ --\u003e\n  \u003caside class=\"hero\" id=\"hero\"\u003e\n    \u003cdiv class=\"cover-band\"\u003e\n      \u003cimg class=\"cover-img\" src=\"/assets/hhl-cover.svg\" alt=\"Hotel Hera Lodge. Hotel and Lodging Services\" width=\"712\" height=\"386\"\u003e\n      \u003cimg class=\"brand-logo\" src=\"/assets/hhl-logo-english.svg\" alt=\"Hotel Hera Lodge logo\" width=\"84\" height=\"88\"\u003e\n    \u003c/div\u003e\n    \u003cimg class=\"hero-leaves\" src=\"/assets/hhl-leaves-unique.png\" alt=\"\" aria-hidden=\"true\" width=\"520\" height=\"286\"\u003e\n\n    \u003cdiv class=\"hero-inner\"\u003e\n      \u003ch1\u003eOnline Guest \u003cspan class=\"accent\"\u003eReservation\u003c/span\u003e\u003c/h1\u003e\n\n      \u003cnav class=\"desk\" aria-label=\"Contact the hotel\"\u003e\n        \u003cp class=\"desk-title\"\u003e\u003cspan\u003e\u003c/span\u003eContact the hotel\u003c/p\u003e\n        \u003cdiv class=\"desk-grid\"\u003e\n          \u003ca class=\"desk-tile\" href=\"tel:+9779851090217\"\u003e\u003cspan class=\"ci\"\u003e\u003csvg class=\"ico\"\u003e\u003cuse href=\"#i-phone\"/\u003e\u003c/svg\u003e\u003c/span\u003e\u003csmall\u003eCall / WhatsApp\u003c/small\u003e\u003cb\u003e+977 985-1090217\u003c/b\u003e\u003c/a\u003e\n          \u003ca class=\"desk-tile\" href=\"tel:+9779841625002\"\u003e\u003cspan class=\"ci\"\u003e\u003csvg class=\"ico\"\u003e\u003cuse href=\"#i-phone\"/\u003e\u003c/svg\u003e\u003c/span\u003e\u003csmall\u003eSecond line\u003c/small\u003e\u003cb\u003e+977 984-1625002\u003c/b\u003e\u003c/a\u003e\n          \u003ca class=\"desk-wide\" href=\"mailto:hotelheralodge@gmail.com\"\u003e\u003cspan class=\"ci gm\"\u003e\u003csvg class=\"ico\"\u003e\u003cuse href=\"#i-gmail\"/\u003e\u003c/svg\u003e\u003c/span\u003e\u003cspan class=\"dw-txt\"\u003e\u003csmall\u003eEmail us\u003c/small\u003e\u003cb\u003ehotelheralodge@gmail.com\u003c/b\u003e\u003c/span\u003e\u003csvg class=\"arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"\u003e\u003cpath d=\"M5 12h14M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/\u003e\u003c/svg\u003e\u003c/a\u003e\n        \u003c/div\u003e\n      \u003c/nav\u003e\n\n      \u003ca class=\"start-cta\" href=\"#panel\" id=\"startBtn\"\u003eStart your reservation \u003csvg viewBox=\"0 0 24 24\" aria-hidden=\"true\"\u003e\u003cpath d=\"M12 5v14M6 13l6 6 6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/\u003e\u003c/svg\u003e\u003c/a\u003e\n      \u003cbutton class=\"install hidden\" id=\"installBtn\" type=\"button\"\u003eInstall this as an app\u003c/button\u003e\n      \u003cp class=\"install-hint hidden\" id=\"iosHint\"\u003eOn iPhone: tap \u003cb\u003eShare\u003c/b\u003e → \u003cb\u003eAdd to Home Screen\u003c/b\u003e.\u003c/p\u003e\n      \u003cp class=\"credit credit-side\"\u003eDesign by \u003ca href=\"https://teamredesign.com\" target=\"_blank\" rel=\"noopener\"\u003eTeam Redesign\u003c/a\u003e\u003c/p\u003e\n    \u003c/div\u003e\n  \u003c/aside\u003e\n\n  \u003c!-- ============ FORM PANEL ============ --\u003e\n  \u003cmain class=\"panel\" id=\"panel\"\u003e\n    \u003cdiv class=\"mobile-step\" id=\"mobileStep\" aria-live=\"polite\"\u003e\n      \u003cdiv class=\"ms-row\"\u003e\u003cspan class=\"ms-l\"\u003e\u003cb id=\"msTitle\"\u003eStep 1 of 4\u003c/b\u003e\u003cspan id=\"msName\"\u003eYour stay\u003c/span\u003e\u003c/span\u003e\u003cbutton type=\"button\" class=\"ms-restart\" id=\"restartBtn2\"\u003e\u003cspan aria-hidden=\"true\"\u003e↺\u003c/span\u003e Start over\u003c/button\u003e\u003c/div\u003e\n      \u003cdiv class=\"ms-bar\"\u003e\u003ci id=\"msFill\"\u003e\u003c/i\u003e\u003c/div\u003e\n    \u003c/div\u003e\n    \u003cdiv class=\"form-badge\"\u003e\u003cspan aria-hidden=\"true\"\u003e📝\u003c/span\u003e\u003cspan\u003e\u003cb\u003eReservation form\u003c/b\u003e · takes about 2 minutes\u003c/span\u003e\u003c/div\u003e\n    \u003cdiv class=\"offline hidden\" id=\"offlineBar\" role=\"status\"\u003eYou\u0027re offline. You can still fill this in. We\u0027ll send it when you\u0027re back online.\u003c/div\u003e\n\n    \u003cp class=\"panel-intro\"\u003e\u003csvg class=\"ico\"\u003e\u003cuse href=\"#i-check\"/\u003e\u003c/svg\u003e\u003cspan\u003eFour quick steps. A PDF confirmation with your booking details is emailed to you automatically.\u003c/span\u003e\u003c/p\u003e\n\n    \u003cnav class=\"trail\" aria-label=\"Progress\"\u003e\n      \u003cdiv class=\"trail-track\" aria-hidden=\"true\"\u003e\n        \u003csvg class=\"road-svg\" id=\"roadSvg\" aria-hidden=\"true\"\u003e\u003cpath class=\"road-base\" id=\"roadBase\"/\u003e\u003cpath class=\"road-dash\" id=\"roadDash\"/\u003e\u003cpath class=\"road-fill\" id=\"roadFill\"/\u003e\u003cg id=\"roadStops\"\u003e\u003c/g\u003e\u003c/svg\u003e\n        \u003csvg class=\"car\" id=\"car\" viewBox=\"0 0 56 28\" aria-hidden=\"true\"\u003e\n          \u003cpath d=\"M2 21V8c0-1.7 1.3-3 3-3h29.500l9.500 7.200h6.500c1.700 0 3 1.300 3 3V21c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1z\" fill=\"#004e7a\"/\u003e\n          \u003cpath d=\"M36 7.600l6.500 5H36z\" fill=\"#d6ecf8\"/\u003e\n          \u003crect x=\"22\" y=\"8\" width=\"11\" height=\"5\" rx=\"1.200\" fill=\"#d6ecf8\"/\u003e\n          \u003crect x=\"7\" y=\"8\" width=\"11\" height=\"5\" rx=\"1.200\" fill=\"#d6ecf8\"/\u003e\n          \u003cpath d=\"M2 17h52\" stroke=\"#61ac27\" stroke-width=\"1.800\"/\u003e\n          \u003ctext x=\"9\" y=\"15.800\" font-family=\"Montserrat,Arial,sans-serif\" font-size=\"4.600\" font-weight=\"800\" fill=\"#fff\" letter-spacing=\".4\" display=\"none\"\u003eHHL\u003c/text\u003e\n          \u003crect x=\"51\" y=\"14.500\" width=\"3.500\" height=\"2.200\" rx=\"1.100\" fill=\"#ffd36b\"/\u003e\n          \u003cg class=\"wheel\" style=\"transform-origin:14px 22px\"\u003e\u003ccircle cx=\"14\" cy=\"22\" r=\"4.600\" fill=\"#00243a\"/\u003e\u003ccircle cx=\"14\" cy=\"22\" r=\"1.800\" fill=\"#d5dee4\"/\u003e\u003cpath d=\"M14 18.800v6.400M10.800 22h6.400\" stroke=\"#d5dee4\" stroke-width=\"1\"/\u003e\u003c/g\u003e\n          \u003cg class=\"wheel\" style=\"transform-origin:43px 22px\"\u003e\u003ccircle cx=\"43\" cy=\"22\" r=\"4.600\" fill=\"#00243a\"/\u003e\u003ccircle cx=\"43\" cy=\"22\" r=\"1.800\" fill=\"#d5dee4\"/\u003e\u003cpath d=\"M43 18.800v6.400M39.800 22h6.400\" stroke=\"#d5dee4\" stroke-width=\"1\"/\u003e\u003c/g\u003e\n        \u003c/svg\u003e\n      \u003c/div\u003e\n      \u003col class=\"trail-labels\" id=\"trailLabels\"\u003e\n        \u003cli\u003e\u003cbutton type=\"button\" data-go=\"0\"\u003e\u003cb\u003e1\u003c/b\u003eStay\u003c/button\u003e\u003c/li\u003e\n        \u003cli\u003e\u003cbutton type=\"button\" data-go=\"1\"\u003e\u003cb\u003e2\u003c/b\u003eArrival\u003c/button\u003e\u003c/li\u003e\n        \u003cli\u003e\u003cbutton type=\"button\" data-go=\"2\"\u003e\u003cb\u003e3\u003c/b\u003eYou\u003c/button\u003e\u003c/li\u003e\n        \u003cli\u003e\u003cbutton type=\"button\" data-go=\"3\"\u003e\u003cb\u003e4\u003c/b\u003eConfirm\u003c/button\u003e\u003c/li\u003e\n      \u003c/ol\u003e\n    \u003c/nav\u003e\n\n    \u003cform id=\"form\" novalidate autocomplete=\"on\"\u003e\n      \u003cp class=\"req-note\"\u003e\u003cspan class=\"star\"\u003e*\u003c/span\u003e required · everything else is optional\u003c/p\u003e\n\n      \u003c!-- STEP 1 · STAY --\u003e\n      \u003csection class=\"step\" data-step=\"0\" aria-labelledby=\"h0\"\u003e\n        \u003ch2 id=\"h0\"\u003eYour stay\u003c/h2\u003e\n        \u003cp class=\"step-sub\"\u003eWhen are you arriving and leaving?\u003c/p\u003e\n\n        \u003cdiv class=\"when-grid\"\u003e\n          \u003cdiv class=\"field when-card\" data-f=\"checkIn\"\u003e\n            \u003cinput type=\"hidden\" id=\"checkIn\" name=\"checkIn\"\u003e\n            \u003cdiv class=\"when-head\"\u003e\u003cb class=\"when-num\"\u003e1\u003c/b\u003e\u003cspan\u003eWhen do you \u003cem\u003earrive\u003c/em\u003e? \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/span\u003e\u003c/div\u003e\n            \u003cdiv class=\"when-row\"\u003e\n              \u003cdiv class=\"when-col\"\u003e\u003clabel for=\"checkInDate\"\u003eDay\u003c/label\u003e\u003cinput type=\"date\" id=\"checkInDate\" name=\"checkInDate\"\u003e\u003c/div\u003e\n              \u003cdiv class=\"when-col\"\u003e\u003clabel for=\"checkInTime\"\u003eTime\u003c/label\u003e\u003cselect id=\"checkInTime\" name=\"checkInTime\" data-times\u003e\u003c/select\u003e\u003c/div\u003e\n            \u003c/div\u003e\n            \u003cdiv class=\"chips quick when-chips\" id=\"chipsIn\"\u003e\n              \u003cbutton type=\"button\" class=\"pill-btn\" data-day=\"0\"\u003eToday\u003c/button\u003e\n              \u003cbutton type=\"button\" class=\"pill-btn\" data-day=\"1\"\u003eTomorrow\u003c/button\u003e\n            \u003c/div\u003e\n            \u003cdiv class=\"when-echo\" id=\"echoIn\" aria-live=\"polite\"\u003e\u003c/div\u003e\n            \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"field when-card out\" data-f=\"checkOut\"\u003e\n            \u003cinput type=\"hidden\" id=\"checkOut\" name=\"checkOut\"\u003e\n            \u003cdiv class=\"when-head\"\u003e\u003cb class=\"when-num\"\u003e2\u003c/b\u003e\u003cspan\u003eWhen do you \u003cem\u003eleave\u003c/em\u003e? \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/span\u003e\u003c/div\u003e\n            \u003cdiv class=\"when-row\"\u003e\n              \u003cdiv class=\"when-col\"\u003e\u003clabel for=\"checkOutDate\"\u003eDay\u003c/label\u003e\u003cinput type=\"date\" id=\"checkOutDate\" name=\"checkOutDate\"\u003e\u003c/div\u003e\n              \u003cdiv class=\"when-col\"\u003e\u003clabel for=\"checkOutTime\"\u003eTime\u003c/label\u003e\u003cselect id=\"checkOutTime\" name=\"checkOutTime\" data-times\u003e\u003c/select\u003e\u003c/div\u003e\n            \u003c/div\u003e\n            \u003cdiv class=\"chips quick when-chips\" id=\"chipsOut\"\u003e\n              \u003cbutton type=\"button\" class=\"pill-btn\" data-nights=\"1\"\u003e1 night\u003c/button\u003e\n              \u003cbutton type=\"button\" class=\"pill-btn\" data-nights=\"2\"\u003e2 nights\u003c/button\u003e\n              \u003cbutton type=\"button\" class=\"pill-btn\" data-nights=\"3\"\u003e3 nights\u003c/button\u003e\n              \u003cbutton type=\"button\" class=\"pill-btn\" data-nights=\"7\"\u003e1 week\u003c/button\u003e\n            \u003c/div\u003e\n            \u003cdiv class=\"when-echo\" id=\"echoOut\" aria-live=\"polite\"\u003e\u003c/div\u003e\n            \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n          \u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"nights\" id=\"nights\" aria-live=\"polite\"\u003e\u003c/div\u003e\n\n        \u003cdiv class=\"steppers\"\u003e\n          \u003cdiv class=\"stepper-box\"\u003e\n            \u003cspan class=\"st-label\"\u003eAdults \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/span\u003e\n            \u003cdiv class=\"stepper\" data-name=\"adults\" data-min=\"1\" data-max=\"5\"\u003e\n              \u003cbutton type=\"button\" class=\"st-minus\" aria-label=\"Fewer adults\"\u003e−\u003c/button\u003e\n              \u003coutput class=\"st-val\"\u003e1\u003c/output\u003e\n              \u003cbutton type=\"button\" class=\"st-plus\" aria-label=\"More adults\"\u003e+\u003c/button\u003e\n              \u003cinput type=\"hidden\" name=\"adults\" value=\"1\"\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"stepper-box\"\u003e\n            \u003cspan class=\"st-label\"\u003eChildren \u003csmall\u003e(under 12)\u003c/small\u003e\u003c/span\u003e\n            \u003cdiv class=\"stepper\" data-name=\"children\" data-min=\"0\" data-max=\"4\"\u003e\n              \u003cbutton type=\"button\" class=\"st-minus\" aria-label=\"Fewer children\"\u003e−\u003c/button\u003e\n              \u003coutput class=\"st-val\"\u003e0\u003c/output\u003e\n              \u003cbutton type=\"button\" class=\"st-plus\" aria-label=\"More children\"\u003e+\u003c/button\u003e\n              \u003cinput type=\"hidden\" name=\"children\" value=\"0\"\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"stepper-box\"\u003e\n            \u003cspan class=\"st-label\"\u003eRooms \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/span\u003e\n            \u003cdiv class=\"stepper\" data-name=\"rooms\" data-min=\"1\" data-max=\"4\"\u003e\n              \u003cbutton type=\"button\" class=\"st-minus\" aria-label=\"Fewer rooms\"\u003e−\u003c/button\u003e\n              \u003coutput class=\"st-val\"\u003e1\u003c/output\u003e\n              \u003cbutton type=\"button\" class=\"st-plus\" aria-label=\"More rooms\"\u003e+\u003c/button\u003e\n              \u003cinput type=\"hidden\" name=\"rooms\" value=\"1\"\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n        \u003c/div\u003e\n        \u003cp class=\"helper\" id=\"groupHelper\"\u003e\u003c/p\u003e\n\n        \u003cfieldset class=\"field\" data-f=\"roomType\"\u003e\n          \u003clegend\u003eRoom type \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/legend\u003e\n          \u003cdiv class=\"cards\"\u003e\n            \u003clabel class=\"card-opt\"\u003e\u003cinput type=\"radio\" name=\"roomType\" value=\"Standard Room\" required\u003e\n              \u003cspan class=\"card-body\"\u003e\u003csvg class=\"card-ico\"\u003e\u003cuse href=\"#i-standard\"/\u003e\u003c/svg\u003e\u003cb\u003eStandard Room\u003c/b\u003e\u003csmall\u003eComfortable, great value\u003c/small\u003e\u003c/span\u003e\u003c/label\u003e\n            \u003clabel class=\"card-opt\"\u003e\u003cinput type=\"radio\" name=\"roomType\" value=\"Single Room\" required\u003e\n              \u003cspan class=\"card-body\"\u003e\u003csvg class=\"card-ico\"\u003e\u003cuse href=\"#i-single\"/\u003e\u003c/svg\u003e\u003cb\u003eSingle Room\u003c/b\u003e\u003csmall\u003eIdeal for solo travellers\u003c/small\u003e\u003c/span\u003e\u003c/label\u003e\n            \u003clabel class=\"card-opt\"\u003e\u003cinput type=\"radio\" name=\"roomType\" value=\"Double Room\" required\u003e\n              \u003cspan class=\"card-body\"\u003e\u003csvg class=\"card-ico\"\u003e\u003cuse href=\"#i-double\"/\u003e\u003c/svg\u003e\u003cb\u003eDouble Room\u003c/b\u003e\u003csmall\u003eIdeal for couples or two guests\u003c/small\u003e\u003c/span\u003e\u003c/label\u003e\n            \u003clabel class=\"card-opt\"\u003e\u003cinput type=\"radio\" name=\"roomType\" value=\"Deluxe Room with Private Bathroom\" required\u003e\n              \u003cspan class=\"card-body\"\u003e\u003csvg class=\"card-ico\"\u003e\u003cuse href=\"#i-deluxe\"/\u003e\u003c/svg\u003e\u003cb\u003eDeluxe Room\u003c/b\u003e\u003csmall\u003eWith private attached bathroom\u003c/small\u003e\u003c/span\u003e\u003c/label\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n        \u003c/fieldset\u003e\n      \u003c/section\u003e\n\n      \u003c!-- STEP 2 · ARRIVAL --\u003e\n      \u003csection class=\"step\" data-step=\"1\" aria-labelledby=\"h1\" hidden\u003e\n        \u003ch2 id=\"h1\"\u003eYour arrival\u003c/h2\u003e\n        \u003cp class=\"step-sub\"\u003eHelp us welcome you the right way.\u003c/p\u003e\n\n        \u003cdiv class=\"cols2\"\u003e\n\u003cdiv class=\"col\"\u003e\n\u003cfieldset class=\"field\" data-f=\"airportPickup\"\u003e\n          \u003clegend\u003eAirport pickup \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/legend\u003e\n          \u003cdiv class=\"toggle2\"\u003e\n            \u003clabel class=\"card-opt wide\"\u003e\u003cinput type=\"radio\" name=\"airportPickup\" value=\"Yes\" required\u003e\n              \u003cspan class=\"card-body row\"\u003e\u003csvg class=\"card-ico sm\"\u003e\u003cuse href=\"#i-car\"/\u003e\u003c/svg\u003e\u003cspan\u003e\u003cb\u003eYes, please\u003c/b\u003e\u003csmall\u003eTribhuvan Int\u0027l Airport\u003c/small\u003e\u003c/span\u003e\u003c/span\u003e\u003c/label\u003e\n            \u003clabel class=\"card-opt wide\"\u003e\u003cinput type=\"radio\" name=\"airportPickup\" value=\"No\" required\u003e\n              \u003cspan class=\"card-body row\"\u003e\u003csvg class=\"card-ico sm\"\u003e\u003cuse href=\"#i-pin\"/\u003e\u003c/svg\u003e\u003cspan\u003e\u003cb\u003eNo thanks\u003c/b\u003e\u003csmall\u003eI\u0027ll arrange my own way\u003c/small\u003e\u003c/span\u003e\u003c/span\u003e\u003c/label\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n        \u003c/fieldset\u003e\n\n        \u003cdiv class=\"reveal\" id=\"flightWrap\"\u003e\n          \u003cdiv class=\"reveal-in\"\u003e\n            \u003cinput type=\"hidden\" id=\"flightDetails\" name=\"flightDetails\"\u003e\n            \u003cinput type=\"hidden\" id=\"flightNo\" name=\"flightNo\"\u003e\n            \u003cdiv class=\"field\" data-f=\"flightAirline\"\u003e\n              \u003clabel for=\"flightAirline\"\u003eWhich airline? \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/label\u003e\n              \u003cselect id=\"flightAirline\" name=\"flightAirline\"\u003e\n                \u003coption value=\"\"\u003eChoose your airline\u003c/option\u003e\n                \u003coptgroup label=\"Nepal\"\u003e\n                  \u003coption value=\"RA\"\u003eNepal Airlines (RA)\u003c/option\u003e\u003coption value=\"U4\"\u003eBuddha Air (U4)\u003c/option\u003e\u003coption value=\"YT\"\u003eYeti Airlines (YT)\u003c/option\u003e\u003coption value=\"H9\"\u003eHimalaya Airlines (H9)\u003c/option\u003e\u003coption value=\"N9\"\u003eShree Airlines (N9)\u003c/option\u003e\n                \u003c/optgroup\u003e\n                \u003coptgroup label=\"Other airlines\"\u003e\n                  \u003coption value=\"QR\"\u003eQatar Airways (QR)\u003c/option\u003e\u003coption value=\"EK\"\u003eEmirates (EK)\u003c/option\u003e\u003coption value=\"FZ\"\u003eflydubai (FZ)\u003c/option\u003e\u003coption value=\"G9\"\u003eAir Arabia (G9)\u003c/option\u003e\u003coption value=\"EY\"\u003eEtihad Airways (EY)\u003c/option\u003e\u003coption value=\"TK\"\u003eTurkish Airlines (TK)\u003c/option\u003e\u003coption value=\"AI\"\u003eAir India (AI)\u003c/option\u003e\u003coption value=\"6E\"\u003eIndiGo (6E)\u003c/option\u003e\u003coption value=\"SG\"\u003eSpiceJet (SG)\u003c/option\u003e\u003coption value=\"TG\"\u003eThai Airways (TG)\u003c/option\u003e\u003coption value=\"MH\"\u003eMalaysia Airlines (MH)\u003c/option\u003e\u003coption value=\"SQ\"\u003eSingapore Airlines (SQ)\u003c/option\u003e\u003coption value=\"CX\"\u003eCathay Pacific (CX)\u003c/option\u003e\u003coption value=\"KE\"\u003eKorean Air (KE)\u003c/option\u003e\u003coption value=\"CZ\"\u003eChina Southern (CZ)\u003c/option\u003e\u003coption value=\"CA\"\u003eAir China (CA)\u003c/option\u003e\u003coption value=\"BG\"\u003eBiman Bangladesh (BG)\u003c/option\u003e\n                \u003c/optgroup\u003e\n                \u003coption value=\"OTHER\"\u003eMy airline is not listed\u003c/option\u003e\n              \u003c/select\u003e\n              \u003cinput type=\"text\" id=\"flightCode\" name=\"flightCode\" class=\"hidden other-code\" placeholder=\"Airline\u0027s 2 letters, e.g. QR\" maxlength=\"3\" autocapitalize=\"characters\" autocomplete=\"off\"\u003e\n              \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n            \u003c/div\u003e\n            \u003cdiv class=\"flight-row\"\u003e\n              \u003cdiv class=\"field\" data-f=\"flightNo\"\u003e\n                \u003clabel for=\"flightDigits\"\u003eFlight number \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/label\u003e\n                \u003cdiv class=\"fn-box\"\u003e\u003cspan class=\"fn-prefix\" id=\"fnPrefix\" aria-hidden=\"true\"\u003e– –\u003c/span\u003e\u003cinput type=\"text\" id=\"flightDigits\" name=\"flightDigits\" inputmode=\"numeric\" pattern=\"[0-9]*\" autocomplete=\"off\" maxlength=\"4\" enterkeyhint=\"next\" aria-label=\"Flight number digits\"\u003e\u003c/div\u003e\n                \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n              \u003c/div\u003e\n              \u003cdiv class=\"field\" data-f=\"flightTime\"\u003e\n                \u003clabel for=\"flightTime\"\u003eLanding time \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/label\u003e\n                \u003cselect id=\"flightTime\" name=\"flightTime\"\u003e\u003c/select\u003e\n                \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n              \u003c/div\u003e\n            \u003c/div\u003e\n            \u003cdiv class=\"helper flight-help\"\u003eAll of this is on your ticket. Not sure of the exact minute? Pick the nearest time.\u003c/div\u003e\n          \u003c/div\u003e\n        \u003c/div\u003e\n\n        \u003cdiv class=\"field\" data-f=\"arrivingFrom\"\u003e\n          \u003clabel for=\"arrivingFrom\"\u003eArriving from \u003csmall\u003e(optional)\u003c/small\u003e\u003c/label\u003e\n          \u003cinput type=\"text\" id=\"arrivingFrom\" name=\"arrivingFrom\" placeholder=\"City / country\" autocomplete=\"off\"\u003e\n        \u003c/div\u003e\n\n        \u003c/div\u003e\n\u003cdiv class=\"col\"\u003e\n\u003cfieldset class=\"field\" data-f=\"purposeOfStay\"\u003e\n          \u003clegend\u003ePurpose of stay \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/legend\u003e\n          \u003cdiv class=\"chips\"\u003e\n            \u003clabel class=\"pill\"\u003e\u003cinput type=\"radio\" name=\"purposeOfStay\" value=\"Visa and Immigration\" required\u003e\u003cspan\u003eVisa \u0026amp; Immigration\u003c/span\u003e\u003c/label\u003e\n            \u003clabel class=\"pill\"\u003e\u003cinput type=\"radio\" name=\"purposeOfStay\" value=\"Tourism and Leisure\" required\u003e\u003cspan\u003eTourism \u0026amp; Leisure\u003c/span\u003e\u003c/label\u003e\n            \u003clabel class=\"pill\"\u003e\u003cinput type=\"radio\" name=\"purposeOfStay\" value=\"Departing Flight (Transit Stay)\" required\u003e\u003cspan\u003eDeparting flight / Transit\u003c/span\u003e\u003c/label\u003e\n            \u003clabel class=\"pill\"\u003e\u003cinput type=\"radio\" name=\"purposeOfStay\" value=\"General Stay (Locals)\" required\u003e\u003cspan\u003eGeneral stay (Locals)\u003c/span\u003e\u003c/label\u003e\n            \u003clabel class=\"pill\"\u003e\u003cinput type=\"radio\" name=\"purposeOfStay\" value=\"Visiting Family Members or Guest\" required\u003e\u003cspan\u003eVisiting family or a guest\u003c/span\u003e\u003c/label\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n        \u003c/fieldset\u003e\n\n        \u003cdiv class=\"reveal\" id=\"visitWrap\"\u003e\n          \u003cdiv class=\"reveal-in\"\u003e\n            \u003cinput type=\"hidden\" id=\"guestNameRoomNo\" name=\"guestNameRoomNo\"\u003e\n            \u003cdiv class=\"flight-row visit-row\"\u003e\n              \u003cdiv class=\"field\" data-f=\"visitGuestName\"\u003e\n                \u003clabel for=\"visitGuestName\"\u003eGuest\u0027s name \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/label\u003e\n                \u003cinput type=\"text\" id=\"visitGuestName\" name=\"visitGuestName\" placeholder=\"e.g. Ram Shah\" autocomplete=\"off\" enterkeyhint=\"next\"\u003e\n                \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n              \u003c/div\u003e\n              \u003cdiv class=\"field\" data-f=\"visitRoomNo\"\u003e\n                \u003clabel for=\"visitRoomNo\"\u003eRoom no. \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/label\u003e\n                \u003cinput type=\"text\" id=\"visitRoomNo\" name=\"visitRoomNo\" placeholder=\"e.g. 203\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" enterkeyhint=\"next\"\u003e\n                \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n              \u003c/div\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n        \u003c/div\u003e\n\n        \u003cdiv class=\"field\" data-f=\"specialRequests\"\u003e\n          \u003clabel for=\"specialRequests\"\u003eSpecial requests \u003csmall\u003e(optional)\u003c/small\u003e\u003c/label\u003e\n          \u003cdiv class=\"chips quick\" id=\"quickReq\"\u003e\n            \u003cbutton type=\"button\" class=\"pill-btn\" data-add=\"Early check-in\"\u003eEarly check-in\u003c/button\u003e\n            \u003cbutton type=\"button\" class=\"pill-btn\" data-add=\"Late check-out\"\u003eLate check-out\u003c/button\u003e\n            \u003cbutton type=\"button\" class=\"pill-btn\" data-add=\"Quiet room\"\u003eQuiet room\u003c/button\u003e\n            \u003cbutton type=\"button\" class=\"pill-btn\" data-add=\"Extra bed / bedding\"\u003eExtra bed\u003c/button\u003e\n            \u003cbutton type=\"button\" class=\"pill-btn\" data-add=\"Dietary needs\"\u003eDietary needs\u003c/button\u003e\n          \u003c/div\u003e\n          \u003ctextarea id=\"specialRequests\" name=\"specialRequests\" rows=\"3\" maxlength=\"500\" placeholder=\"Anything else we should know?\"\u003e\u003c/textarea\u003e\n        \u003c/div\u003e\n      \u003c/div\u003e\n\u003c/div\u003e\n      \u003c/section\u003e\n\n      \u003c!-- STEP 3 · GUEST --\u003e\n      \u003csection class=\"step\" data-step=\"2\" aria-labelledby=\"h2\" hidden\u003e\n        \u003ch2 id=\"h2\"\u003eAbout you\u003c/h2\u003e\n        \u003cp class=\"step-sub\"\u003eUsed for your official reservation confirmation and guest registration.\u003c/p\u003e\n\n        \u003cdiv class=\"grid2\"\u003e\n\u003cdiv class=\"field\" data-f=\"customerName\"\u003e\n          \u003clabel for=\"customerName\"\u003eFull name as on ID \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/label\u003e\n          \u003cinput type=\"text\" id=\"customerName\" name=\"customerName\" autocomplete=\"name\" required enterkeyhint=\"next\"\u003e\n          \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n        \u003c/div\u003e\n\n        \u003cdiv class=\"field\" data-f=\"customerEmail\"\u003e\n          \u003clabel for=\"customerEmail\"\u003eEmail address \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/label\u003e\n          \u003cinput type=\"email\" id=\"customerEmail\" name=\"customerEmail\" autocomplete=\"email\" inputmode=\"email\" required placeholder=\"you@example.com\"\u003e\n          \u003cdiv class=\"helper\"\u003eYour confirmation PDF is sent here.\u003c/div\u003e\n          \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n        \u003c/div\u003e\n\n        \u003c/div\u003e\n\n        \u003cdiv class=\"grid2\"\u003e\n          \u003cdiv class=\"field\" data-f=\"contactNumber\"\u003e\n            \u003clabel for=\"contactNumber\"\u003ePrimary contact number \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/label\u003e\n            \u003cinput type=\"tel\" id=\"contactNumber\" name=\"contactNumber\" autocomplete=\"tel\" inputmode=\"tel\" required placeholder=\"+977 98…\"\u003e\n            \u003clabel class=\"mini-check\"\u003e\u003cinput type=\"checkbox\" id=\"whatsapp\" name=\"whatsapp\" value=\"Yes\"\u003e\u003cspan\u003eThis number is on WhatsApp\u003c/span\u003e\u003c/label\u003e\n            \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"field\" data-f=\"emergencyContactNumber\"\u003e\n            \u003clabel for=\"emergencyContactNumber\"\u003eEmergency contact number \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/label\u003e\n            \u003cinput type=\"tel\" id=\"emergencyContactNumber\" name=\"emergencyContactNumber\" inputmode=\"tel\" required placeholder=\"+…\"\u003e\n            \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n          \u003c/div\u003e\n        \u003c/div\u003e\n\n        \u003cdiv class=\"grid2\"\u003e\n          \u003cdiv class=\"field\" data-f=\"idType\"\u003e\n            \u003clabel for=\"idType\"\u003eID type \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/label\u003e\n            \u003cselect id=\"idType\" name=\"idType\" required\u003e\n              \u003coption value=\"\"\u003eSelect…\u003c/option\u003e\n              \u003coption\u003ePassport\u003c/option\u003e\n              \u003coption\u003eNational ID / Citizenship Card\u003c/option\u003e\n              \u003coption\u003eDriving Licence\u003c/option\u003e\n              \u003coption\u003eOther Government ID\u003c/option\u003e\n            \u003c/select\u003e\n            \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"field\" data-f=\"passportId\"\u003e\n            \u003clabel for=\"passportId\"\u003ePassport or national ID number \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/label\u003e\n            \u003cinput type=\"text\" id=\"passportId\" name=\"passportId\" autocomplete=\"off\" autocapitalize=\"characters\" required\u003e\n            \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n          \u003c/div\u003e\n        \u003c/div\u003e\n\n        \u003cdiv class=\"grid2\"\u003e\n\u003cdiv class=\"field\" data-f=\"nationality\"\u003e\n          \u003clabel for=\"nationality\"\u003eNationality / country \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/label\u003e\n          \u003cinput type=\"text\" id=\"nationality\" name=\"nationality\" autocomplete=\"off\"\u003e\n          \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n        \u003c/div\u003e\n\n        \u003cdiv class=\"reveal\" id=\"visaWrap\"\u003e\n          \u003cdiv class=\"reveal-in\"\u003e\n            \u003cdiv class=\"field\" data-f=\"visaExpiry\"\u003e\n              \u003clabel for=\"visaExpiry\"\u003eNepal visa expiry date \u003csmall\u003e(optional, for foreign guests)\u003c/small\u003e\u003c/label\u003e\n              \u003cinput type=\"date\" id=\"visaExpiry\" name=\"visaExpiry\"\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n        \u003c/div\u003e\n\n        \u003c/div\u003e\n\n        \u003cdiv class=\"field\" data-f=\"passportPhoto\"\u003e\n          \u003clabel id=\"photoLbl\" for=\"passportPhoto\"\u003ePassport or national ID photo \u003cspan class=\"star\"\u003e*\u003c/span\u003e\u003c/label\u003e\n          \u003cdiv class=\"drop\" id=\"drop\"\u003e\n            \u003cinput type=\"file\" id=\"passportPhoto\" name=\"passportPhoto\" accept=\"image/*\"\u003e\n            \u003cdiv class=\"drop-empty\" id=\"dropEmpty\"\u003e\n              \u003csvg class=\"card-ico sm\"\u003e\u003cuse href=\"#i-camera\"/\u003e\u003c/svg\u003e\n              \u003cb\u003eTap to take or choose a photo\u003c/b\u003e\n              \u003csmall\u003eClear photo of the photo page · JPG / PNG / HEIC\u003c/small\u003e\n            \u003c/div\u003e\n            \u003cdiv class=\"drop-filled hidden\" id=\"dropFilled\"\u003e\n              \u003cimg id=\"photoPrev\" alt=\"Preview of uploaded ID\"\u003e\n              \u003cdiv class=\"pf-meta\"\u003e\u003cb id=\"photoName\"\u003e\u003c/b\u003e\u003csmall id=\"photoSize\"\u003e\u003c/small\u003e\u003c/div\u003e\n              \u003cbutton type=\"button\" id=\"photoRemove\" class=\"link-btn\"\u003eReplace\u003c/button\u003e\n            \u003c/div\u003e\n          \u003c/div\u003e\n          \u003cdiv class=\"helper\"\u003e🔒 Used only to verify your identity for registration. Large photos are shrunk automatically.\u003c/div\u003e\n          \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n        \u003c/div\u003e\n      \u003c/section\u003e\n\n      \u003c!-- STEP 4 · CONFIRM --\u003e\n      \u003csection class=\"step\" data-step=\"3\" aria-labelledby=\"h3\" hidden\u003e\n        \u003ch2 id=\"h3\"\u003eReview \u0026amp; confirm\u003c/h2\u003e\n        \u003cp class=\"step-sub\"\u003ePlease check everything. Tap \u003cb\u003eEdit\u003c/b\u003e to change anything.\u003c/p\u003e\n        \u003cdiv id=\"summary\" class=\"summary\"\u003e\u003c/div\u003e\n\n        \u003cdiv class=\"field\" data-f=\"termsAccepted\"\u003e\n          \u003clabel class=\"terms\"\u003e\n            \u003cinput type=\"checkbox\" id=\"termsAccepted\" name=\"termsAccepted\" required\u003e\n            \u003cspan\u003eI confirm that all information provided is correct. I understand that Hotel Hera Lodge will use these details to generate and email my official reservation confirmation PDF, and will store my ID photo securely for guest registration.\u003c/span\u003e\n          \u003c/label\u003e\n          \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"avail-note\" role=\"note\"\u003e\u003cb\u003eNote:\u003c/b\u003e Your reservation with us has been confirmed; however, the final availability of the room will be confirmed in person once you arrive at the Hotel.\u003c/div\u003e\n        \u003cdiv class=\"field\" data-f=\"availabilityAck\"\u003e\n          \u003clabel class=\"terms\"\u003e\n            \u003cinput type=\"checkbox\" id=\"availabilityAck\" name=\"availabilityAck\" required\u003e\n            \u003cspan\u003eI understand that the final availability of the room will be confirmed in person when I arrive at Hotel Hera Lodge.\u003c/span\u003e\n          \u003c/label\u003e\n          \u003cdiv class=\"err\" role=\"alert\"\u003e\u003c/div\u003e\n        \u003c/div\u003e\n        \u003cdiv class=\"msg\" id=\"msg\" role=\"status\" aria-live=\"polite\"\u003e\u003c/div\u003e\n      \u003c/section\u003e\n    \u003c/form\u003e\n\n    \u003cdiv class=\"bar\" id=\"bar\"\u003e\n      \u003cbutton type=\"button\" class=\"btn ghost\" id=\"backBtn\"\u003eBack\u003c/button\u003e\n      \u003cbutton type=\"button\" class=\"restart\" id=\"restartBtn\"\u003e\u003cspan aria-hidden=\"true\"\u003e↺\u003c/span\u003e Start over\u003c/button\u003e\n      \u003cbutton type=\"button\" class=\"btn primary\" id=\"nextBtn\"\u003e\u003cspan id=\"nextTxt\"\u003eContinue\u003c/span\u003e\u003cspan class=\"spin\" aria-hidden=\"true\"\u003e\u003c/span\u003e\u003c/button\u003e\n    \u003c/div\u003e\n    \u003cp class=\"credit credit-form\"\u003eDesign by \u003ca href=\"https://teamredesign.com\" target=\"_blank\" rel=\"noopener\"\u003eTeam Redesign\u003c/a\u003e\u003c/p\u003e\n  \u003c/main\u003e\n\n  \u003c!-- ============ SUCCESS ============ --\u003e\n  \u003csection class=\"success hidden\" id=\"success\" aria-live=\"polite\"\u003e\n    \u003cdiv class=\"success-card\"\u003e\n      \u003csvg class=\"summit\" viewBox=\"0 0 220 120\" aria-hidden=\"true\"\u003e\n        \u003cpath d=\"M10 112 80 34l30 34 24-24 76 68z\" fill=\"#004e7b\"/\u003e\n        \u003cpath d=\"m80 34 14 16-9-3-8 8-8-8z\" fill=\"#fff\"/\u003e\n        \u003cpath d=\"M80 34V6\" stroke=\"#004e7a\" stroke-width=\"3\" stroke-linecap=\"round\"/\u003e\n        \u003cpath class=\"flagwave\" d=\"M80 6l28 9-28 9z\" fill=\"#61ac27\"/\u003e\n      \u003c/svg\u003e\n      \u003ch2 id=\"okTitle\"\u003eReservation received!\u003c/h2\u003e\n      \u003cp id=\"okText\" class=\"muted\"\u003e\u003c/p\u003e\n      \u003cdiv class=\"refs\" id=\"okRefs\"\u003e\u003c/div\u003e\n      \u003cdiv class=\"ok-actions\"\u003e\n        \u003cbutton class=\"btn primary\" id=\"icsBtn\" type=\"button\"\u003eAdd to calendar\u003c/button\u003e\n        \u003ca class=\"btn ghost\" href=\"tel:+9779851090217\"\u003eCall the hotel\u003c/a\u003e\n        \u003cbutton class=\"btn ghost\" id=\"againBtn\" type=\"button\"\u003eNew reservation\u003c/button\u003e\n      \u003c/div\u003e\n    \u003c/div\u003e\n  \u003c/section\u003e\n\u003c/div\u003e\n\n\u003cdiv class=\"toast\" id=\"toast\" role=\"status\" aria-live=\"polite\"\u003e\u003c/div\u003e";
+/* The page markup. Elements marked data-i18n are translated by lib/i18n.ts: the English text written here is the source (and the key). */
+export const MARKUP: string = `<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Standard: bed + bedside table with lamp -->
+  <symbol id="i-standard" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14v25M5 33h27v6M32 33v-8H8"><path d="M33 39v-9h9v9M37.500 30v-4M34 26l3.500-6 3.500 6z"></g><rect x="9" y="19" width="9" height="5" rx="2.500" fill="currentColor"></symbol>
+  <!-- Single: one narrow bed, one pillow -->
+  <symbol id="i-single" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12v28M7 34h32v6M39 34v-9H11"></g><rect x="12" y="19" width="10" height="6" rx="3" fill="currentColor"></symbol>
+  <!-- Double: wide bed, two pillows -->
+  <symbol id="i-double" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v28M4 34h40v6M44 34v-9H8"></g><rect x="9" y="19" width="12" height="6" rx="3" fill="currentColor"><rect x="24" y="19" width="12" height="6" rx="3" fill="currentColor"></symbol>
+  <!-- Deluxe: bed + private bathroom (shower and tub) -->
+  <symbol id="i-deluxe" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v22M4 35h21v5M25 35v-8H8"><path d="M29 30h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zM41 30V9h-6M35 9v3"></g><rect x="8" y="22" width="9" height="5" rx="2.500" fill="currentColor"><g fill="currentColor"><circle cx="32.500" cy="17" r="1.500"><circle cx="36" cy="20" r="1.500"><circle cx="33" cy="23.500" r="1.500"></g></symbol>
+  <symbol id="i-plane" viewBox="0 0 48 48"><path d="M44 8 4 24l12 5 5 12 5-8 9 6z M16 29 44 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></symbol>
+  <symbol id="i-car" viewBox="0 0 48 48"><path d="M8 30v-7l4-9h24l4 9v7zM8 30v6h6v-6M34 30v6h6v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="25" r="2" fill="currentColor"><circle cx="33" cy="25" r="2" fill="currentColor"></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="9.500" r="2.500" fill="none" stroke="currentColor" stroke-width="1.8"></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.500-2.500h7L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="13" r="3.500" fill="none" stroke="currentColor" stroke-width="1.8"></symbol>
+  <symbol id="i-gmail" viewBox="0 0 48 48"><path fill="#4caf50" d="M45 16.2l-5 2.75-5 4.75L35 40h7c1.657 0 3-1.343 3-3z"><path fill="#1e88e5" d="M3 16.2l3.614 1.71L13 23.7V40H6c-1.657 0-3-1.343-3-3z"><path fill="#e53935" d="M35 11.2 24 19.45 13 11.2 12 17l1 6.7 11 8.25 11-8.25 1-6.7z"><path fill="#c62828" d="M3 12.298V16.2l10 7.5V11.2L9.876 8.859A4.3 4.3 0 0 0 7.298 8C4.924 8 3 9.924 3 12.298z"><path fill="#fbc02d" d="M45 12.298V16.2l-10 7.5V11.2l3.124-2.341A4.3 4.3 0 0 1 40.702 8C43.076 8 45 9.924 45 12.298z"></symbol>
+</svg>
+
+<div class="app">
+
+  <!-- ============ HERO / BRAND ============ -->
+  <aside class="hero" id="hero">
+    <div class="cover-band">
+      <img class="cover-img" src="/assets/hhl-cover.svg" alt="Hotel Hera Lodge. Hotel and Lodging Services" width="712" height="386">
+      <img class="brand-logo" src="/assets/hhl-logo-english.svg" alt="Hotel Hera Lodge logo" width="84" height="88">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang="ne" lang="ne" aria-pressed="false">नेपाली</button><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button></div>
+    </div>
+    <img class="hero-leaves" src="/assets/hhl-leaves-unique.png" alt="" aria-hidden="true" width="520" height="286">
+
+    <div class="hero-inner">
+      <h1><span data-i18n>Online Guest</span> <span class="accent" data-i18n>Reservation</span></h1>
+
+      <nav class="desk" aria-label="Contact the hotel">
+        <p class="desk-title"><span></span><span data-i18n>Contact the hotel</span></p>
+        <div class="desk-grid">
+          <a class="desk-tile" href="tel:+9779851090217"><span class="ci"><svg class="ico"><use href="#i-phone"></svg></span><small data-i18n>Call / WhatsApp</small><b>+977 985-1090217</b></a>
+          <a class="desk-tile" href="tel:+9779841625002"><span class="ci"><svg class="ico"><use href="#i-phone"></svg></span><small data-i18n>Second line</small><b>+977 984-1625002</b></a>
+          <a class="desk-wide" href="mailto:hotelheralodge@gmail.com"><span class="ci gm"><svg class="ico"><use href="#i-gmail"></svg></span><span class="dw-txt"><small data-i18n>Email us</small><b>hotelheralodge@gmail.com</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></svg></a>
+        </div>
+      </nav>
+
+      <a class="start-cta" href="#panel" id="startBtn"><span data-i18n>Start your reservation</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></svg></a>
+      <button class="install hidden" id="installBtn" type="button" data-i18n>Install this as an app</button>
+      <p class="install-hint hidden" id="iosHint" data-i18n>On iPhone: tap <b>Share</b> → <b>Add to Home Screen</b>.</p>
+      <p class="credit credit-side"><span data-i18n>Design by</span> <a href="https://teamredesign.com" target="_blank" rel="noopener" data-i18n>Team Redesign</a></p>
+    </div>
+  </aside>
+
+  <!-- ============ FORM PANEL ============ -->
+  <main class="panel" id="panel">
+    <div class="mobile-step" id="mobileStep" aria-live="polite">
+      <div class="ms-row"><span class="ms-l"><b id="msTitle">Step 1 of 4</b><span id="msName">Your stay</span></span><button type="button" class="ms-restart" id="restartBtn2"><span aria-hidden="true">↺</span> <span data-i18n>Start over</span></button></div>
+      <div class="ms-bar"><i id="msFill"></i></div>
+    </div>
+    <div class="form-badge"><span aria-hidden="true">📝</span><span data-i18n><b>Reservation form</b> · takes about 2 minutes</span></div>
+    <div class="offline hidden" id="offlineBar" role="status" data-i18n>You're offline. You can still fill this in. We'll send it when you're back online.</div>
+
+    <p class="panel-intro"><svg class="ico"><use href="#i-check"></svg><span data-i18n>Four quick steps. A PDF confirmation with your booking details is emailed to you automatically.</span></p>
+
+    <nav class="trail" aria-label="Progress">
+      <div class="trail-track" aria-hidden="true">
+        <svg class="road-svg" id="roadSvg" aria-hidden="true"><path class="road-base" id="roadBase"><path class="road-dash" id="roadDash"><path class="road-fill" id="roadFill"><g id="roadStops"></g></svg>
+        <svg class="car" id="car" viewBox="0 0 56 28" aria-hidden="true">
+          <path d="M2 21V8c0-1.7 1.3-3 3-3h29.500l9.500 7.200h6.500c1.700 0 3 1.300 3 3V21c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1z" fill="#004e7a">
+          <path d="M36 7.600l6.500 5H36z" fill="#d6ecf8">
+          <rect x="22" y="8" width="11" height="5" rx="1.200" fill="#d6ecf8">
+          <rect x="7" y="8" width="11" height="5" rx="1.200" fill="#d6ecf8">
+          <path d="M2 17h52" stroke="#61ac27" stroke-width="1.800">
+          <text x="9" y="15.800" font-family="Montserrat,Arial,sans-serif" font-size="4.600" font-weight="800" fill="#fff" letter-spacing=".4" display="none">HHL</text>
+          <rect x="51" y="14.500" width="3.500" height="2.200" rx="1.100" fill="#ffd36b">
+          <g class="wheel" style="transform-origin:14px 22px"><circle cx="14" cy="22" r="4.600" fill="#00243a"><circle cx="14" cy="22" r="1.800" fill="#d5dee4"><path d="M14 18.800v6.400M10.800 22h6.400" stroke="#d5dee4" stroke-width="1"></g>
+          <g class="wheel" style="transform-origin:43px 22px"><circle cx="43" cy="22" r="4.600" fill="#00243a"><circle cx="43" cy="22" r="1.800" fill="#d5dee4"><path d="M43 18.800v6.400M39.800 22h6.400" stroke="#d5dee4" stroke-width="1"></g>
+        </svg>
+      </div>
+      <ol class="trail-labels" id="trailLabels">
+        <li><button type="button" data-go="0" data-i18n><b>1</b>Stay</button></li>
+        <li><button type="button" data-go="1" data-i18n><b>2</b>Arrival</button></li>
+        <li><button type="button" data-go="2" data-i18n><b>3</b>You</button></li>
+        <li><button type="button" data-go="3" data-i18n><b>4</b>Confirm</button></li>
+      </ol>
+    </nav>
+
+    <form id="form" novalidate autocomplete="on">
+      <p class="req-note" data-i18n><span class="star">*</span> required · everything else is optional</p>
+
+      <!-- STEP 1 · STAY -->
+      <section class="step" data-step="0" aria-labelledby="h0">
+        <h2 id="h0" data-i18n>Your stay</h2>
+        <p class="step-sub" data-i18n>When are you arriving and leaving?</p>
+
+        <div class="when-grid">
+          <div class="field when-card" data-f="checkIn">
+            <input type="hidden" id="checkIn" name="checkIn">
+            <div class="when-head"><b class="when-num">1</b><span data-i18n>When do you <em>arrive</em>? <span class="star">*</span></span></div>
+            <div class="when-row">
+              <div class="when-col"><label for="checkInDate" data-i18n>Day</label><input type="date" id="checkInDate" name="checkInDate"></div>
+              <div class="when-col"><label for="checkInTime" data-i18n>Time</label><select id="checkInTime" name="checkInTime" data-times></select></div>
+            </div>
+            <div class="chips quick when-chips" id="chipsIn">
+              <button type="button" class="pill-btn" data-day="0" data-i18n>Today</button>
+              <button type="button" class="pill-btn" data-day="1" data-i18n>Tomorrow</button>
+            </div>
+            <div class="when-echo" id="echoIn" aria-live="polite"></div>
+            <div class="err" role="alert"></div>
+          </div>
+          <div class="field when-card out" data-f="checkOut">
+            <input type="hidden" id="checkOut" name="checkOut">
+            <div class="when-head"><b class="when-num">2</b><span data-i18n>When do you <em>leave</em>? <span class="star">*</span></span></div>
+            <div class="when-row">
+              <div class="when-col"><label for="checkOutDate" data-i18n>Day</label><input type="date" id="checkOutDate" name="checkOutDate"></div>
+              <div class="when-col"><label for="checkOutTime" data-i18n>Time</label><select id="checkOutTime" name="checkOutTime" data-times></select></div>
+            </div>
+            <div class="chips quick when-chips" id="chipsOut">
+              <button type="button" class="pill-btn" data-nights="1" data-i18n>1 night</button>
+              <button type="button" class="pill-btn" data-nights="2" data-i18n>2 nights</button>
+              <button type="button" class="pill-btn" data-nights="3" data-i18n>3 nights</button>
+              <button type="button" class="pill-btn" data-nights="7" data-i18n>1 week</button>
+            </div>
+            <div class="when-echo" id="echoOut" aria-live="polite"></div>
+            <div class="err" role="alert"></div>
+          </div>
+        </div>
+        <div class="nights" id="nights" aria-live="polite"></div>
+
+        <div class="steppers">
+          <div class="stepper-box">
+            <span class="st-label" data-i18n>Adults <span class="star">*</span></span>
+            <div class="stepper" data-name="adults" data-min="1" data-max="5">
+              <button type="button" class="st-minus" aria-label="Fewer adults">−</button>
+              <output class="st-val">1</output>
+              <button type="button" class="st-plus" aria-label="More adults">+</button>
+              <input type="hidden" name="adults" value="1">
+            </div>
+          </div>
+          <div class="stepper-box">
+            <span class="st-label" data-i18n>Children <small>(under 12)</small></span>
+            <div class="stepper" data-name="children" data-min="0" data-max="4">
+              <button type="button" class="st-minus" aria-label="Fewer children">−</button>
+              <output class="st-val">0</output>
+              <button type="button" class="st-plus" aria-label="More children">+</button>
+              <input type="hidden" name="children" value="0">
+            </div>
+          </div>
+          <div class="stepper-box">
+            <span class="st-label" data-i18n>Rooms <span class="star">*</span></span>
+            <div class="stepper" data-name="rooms" data-min="1" data-max="4">
+              <button type="button" class="st-minus" aria-label="Fewer rooms">−</button>
+              <output class="st-val">1</output>
+              <button type="button" class="st-plus" aria-label="More rooms">+</button>
+              <input type="hidden" name="rooms" value="1">
+            </div>
+          </div>
+        </div>
+        <p class="helper" id="groupHelper"></p>
+
+        <fieldset class="field" data-f="roomType">
+          <legend data-i18n>Room type <span class="star">*</span></legend>
+          <div class="cards">
+            <label class="card-opt"><input type="radio" name="roomType" value="Standard Room" required>
+              <span class="card-body"><svg class="card-ico"><use href="#i-standard"></svg><b data-i18n>Standard Room</b><small data-i18n>Comfortable, great value</small></span></label>
+            <label class="card-opt"><input type="radio" name="roomType" value="Single Room" required>
+              <span class="card-body"><svg class="card-ico"><use href="#i-single"></svg><b data-i18n>Single Room</b><small data-i18n>Ideal for solo travellers</small></span></label>
+            <label class="card-opt"><input type="radio" name="roomType" value="Double Room" required>
+              <span class="card-body"><svg class="card-ico"><use href="#i-double"></svg><b data-i18n>Double Room</b><small data-i18n>Ideal for couples or two guests</small></span></label>
+            <label class="card-opt"><input type="radio" name="roomType" value="Deluxe Room with Private Bathroom" required>
+              <span class="card-body"><svg class="card-ico"><use href="#i-deluxe"></svg><b data-i18n>Deluxe Room</b><small data-i18n>With private attached bathroom</small></span></label>
+          </div>
+          <div class="err" role="alert"></div>
+        </fieldset>
+      </section>
+
+      <!-- STEP 2 · ARRIVAL -->
+      <section class="step" data-step="1" aria-labelledby="h1" hidden>
+        <h2 id="h1" data-i18n>Your arrival</h2>
+        <p class="step-sub" data-i18n>Help us welcome you the right way.</p>
+
+        <div class="cols2">
+<div class="col">
+<fieldset class="field" data-f="airportPickup">
+          <legend data-i18n>Airport pickup <span class="star">*</span></legend>
+          <div class="toggle2">
+            <label class="card-opt wide"><input type="radio" name="airportPickup" value="Yes" required>
+              <span class="card-body row"><svg class="card-ico sm"><use href="#i-car"></svg><span><b data-i18n>Yes, please</b><small data-i18n>Tribhuvan Int'l Airport</small></span></span></label>
+            <label class="card-opt wide"><input type="radio" name="airportPickup" value="No" required>
+              <span class="card-body row"><svg class="card-ico sm"><use href="#i-pin"></svg><span><b data-i18n>No thanks</b><small data-i18n>I'll arrange my own way</small></span></span></label>
+          </div>
+          <div class="err" role="alert"></div>
+        </fieldset>
+
+        <div class="reveal" id="flightWrap">
+          <div class="reveal-in">
+            <input type="hidden" id="flightDetails" name="flightDetails">
+            <input type="hidden" id="flightNo" name="flightNo">
+            <div class="field" data-f="flightAirline">
+              <label for="flightAirline" data-i18n>Which airline? <span class="star">*</span></label>
+              <select id="flightAirline" name="flightAirline">
+                <option value="" data-i18n>Choose your airline</option>
+                <optgroup label="Nepal">
+                  <option value="RA" data-i18n>Nepal Airlines (RA)</option><option value="U4" data-i18n>Buddha Air (U4)</option><option value="YT" data-i18n>Yeti Airlines (YT)</option><option value="H9" data-i18n>Himalaya Airlines (H9)</option><option value="N9" data-i18n>Shree Airlines (N9)</option>
+                </optgroup>
+                <optgroup label="Other airlines">
+                  <option value="QR" data-i18n>Qatar Airways (QR)</option><option value="EK" data-i18n>Emirates (EK)</option><option value="FZ" data-i18n>flydubai (FZ)</option><option value="G9" data-i18n>Air Arabia (G9)</option><option value="EY" data-i18n>Etihad Airways (EY)</option><option value="TK" data-i18n>Turkish Airlines (TK)</option><option value="AI" data-i18n>Air India (AI)</option><option value="6E" data-i18n>IndiGo (6E)</option><option value="SG" data-i18n>SpiceJet (SG)</option><option value="TG" data-i18n>Thai Airways (TG)</option><option value="MH" data-i18n>Malaysia Airlines (MH)</option><option value="SQ" data-i18n>Singapore Airlines (SQ)</option><option value="CX" data-i18n>Cathay Pacific (CX)</option><option value="KE" data-i18n>Korean Air (KE)</option><option value="CZ" data-i18n>China Southern (CZ)</option><option value="CA" data-i18n>Air China (CA)</option><option value="BG" data-i18n>Biman Bangladesh (BG)</option>
+                </optgroup>
+                <option value="OTHER" data-i18n>My airline is not listed</option>
+              </select>
+              <input type="text" id="flightCode" name="flightCode" class="hidden other-code" placeholder="Airline's 2 letters, e.g. QR" maxlength="3" autocapitalize="characters" autocomplete="off">
+              <div class="err" role="alert"></div>
+            </div>
+            <div class="flight-row">
+              <div class="field" data-f="flightNo">
+                <label for="flightDigits" data-i18n>Flight number <span class="star">*</span></label>
+                <div class="fn-box"><span class="fn-prefix" id="fnPrefix" aria-hidden="true">– –</span><input type="text" id="flightDigits" name="flightDigits" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="4" enterkeyhint="next" aria-label="Flight number digits"></div>
+                <div class="err" role="alert"></div>
+              </div>
+              <div class="field" data-f="flightTime">
+                <label for="flightTime" data-i18n>Landing time <span class="star">*</span></label>
+                <select id="flightTime" name="flightTime"></select>
+                <div class="err" role="alert"></div>
+              </div>
+            </div>
+            <div class="helper flight-help" data-i18n>All of this is on your ticket. Not sure of the exact minute? Pick the nearest time.</div>
+          </div>
+        </div>
+
+        <div class="field" data-f="arrivingFrom">
+          <label for="arrivingFrom" data-i18n>Arriving from <small>(optional)</small></label>
+          <input type="text" id="arrivingFrom" name="arrivingFrom" placeholder="City / country" autocomplete="off">
+        </div>
+
+        </div>
+<div class="col">
+<fieldset class="field" data-f="purposeOfStay">
+          <legend data-i18n>Purpose of stay <span class="star">*</span></legend>
+          <div class="chips">
+            <label class="pill"><input type="radio" name="purposeOfStay" value="Visa and Immigration" required><span data-i18n>Visa &amp; Immigration</span></label>
+            <label class="pill"><input type="radio" name="purposeOfStay" value="Tourism and Leisure" required><span data-i18n>Tourism &amp; Leisure</span></label>
+            <label class="pill"><input type="radio" name="purposeOfStay" value="Departing Flight (Transit Stay)" required><span data-i18n>Departing flight / Transit</span></label>
+            <label class="pill"><input type="radio" name="purposeOfStay" value="General Stay (Locals)" required><span data-i18n>General stay (Locals)</span></label>
+            <label class="pill"><input type="radio" name="purposeOfStay" value="Visiting Family Members or Guest" required><span data-i18n>Visiting family or a guest</span></label>
+          </div>
+          <div class="err" role="alert"></div>
+        </fieldset>
+
+        <div class="reveal" id="visitWrap">
+          <div class="reveal-in">
+            <input type="hidden" id="guestNameRoomNo" name="guestNameRoomNo">
+            <div class="flight-row visit-row">
+              <div class="field" data-f="visitGuestName">
+                <label for="visitGuestName" data-i18n>Guest's name <span class="star">*</span></label>
+                <input type="text" id="visitGuestName" name="visitGuestName" placeholder="e.g. Ram Shah" autocomplete="off" enterkeyhint="next">
+                <div class="err" role="alert"></div>
+              </div>
+              <div class="field" data-f="visitRoomNo">
+                <label for="visitRoomNo" data-i18n>Room no. <span class="star">*</span></label>
+                <input type="text" id="visitRoomNo" name="visitRoomNo" placeholder="e.g. 203" inputmode="numeric" autocomplete="off" maxlength="6" enterkeyhint="next">
+                <div class="err" role="alert"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" data-f="specialRequests">
+          <label for="specialRequests" data-i18n>Special requests <small>(optional)</small></label>
+          <div class="chips quick" id="quickReq">
+            <button type="button" class="pill-btn" data-add="Early check-in" data-i18n>Early check-in</button>
+            <button type="button" class="pill-btn" data-add="Late check-out" data-i18n>Late check-out</button>
+            <button type="button" class="pill-btn" data-add="Quiet room" data-i18n>Quiet room</button>
+            <button type="button" class="pill-btn" data-add="Extra bed / bedding" data-i18n>Extra bed</button>
+            <button type="button" class="pill-btn" data-add="Dietary needs" data-i18n>Dietary needs</button>
+          </div>
+          <textarea id="specialRequests" name="specialRequests" rows="3" maxlength="500" placeholder="Anything else we should know?"></textarea>
+        </div>
+      </div>
+</div>
+      </section>
+
+      <!-- STEP 3 · GUEST -->
+      <section class="step" data-step="2" aria-labelledby="h2" hidden>
+        <h2 id="h2" data-i18n>About you</h2>
+        <p class="step-sub" data-i18n>Used for your official reservation confirmation and guest registration.</p>
+
+        <div class="grid2">
+<div class="field" data-f="customerName">
+          <label for="customerName" data-i18n>Full name as on ID <span class="star">*</span></label>
+          <input type="text" id="customerName" name="customerName" autocomplete="name" required enterkeyhint="next">
+          <div class="err" role="alert"></div>
+        </div>
+
+        <div class="field" data-f="customerEmail">
+          <label for="customerEmail" data-i18n>Email address <span class="star">*</span></label>
+          <input type="email" id="customerEmail" name="customerEmail" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+          <div class="helper" data-i18n>Your confirmation PDF is sent here.</div>
+          <div class="err" role="alert"></div>
+        </div>
+
+        </div>
+
+        <div class="grid2">
+          <div class="field" data-f="contactNumber">
+            <label for="contactNumber" data-i18n>Primary contact number <span class="star">*</span></label>
+            <input type="tel" id="contactNumber" name="contactNumber" autocomplete="tel" inputmode="tel" required placeholder="+977 98…">
+            <label class="mini-check"><input type="checkbox" id="whatsapp" name="whatsapp" value="Yes"><span data-i18n>This number is on WhatsApp</span></label>
+            <div class="err" role="alert"></div>
+          </div>
+          <div class="field" data-f="emergencyContactNumber">
+            <label for="emergencyContactNumber" data-i18n>Emergency contact number <span class="star">*</span></label>
+            <input type="tel" id="emergencyContactNumber" name="emergencyContactNumber" inputmode="tel" required placeholder="+…">
+            <div class="err" role="alert"></div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field" data-f="idType">
+            <label for="idType" data-i18n>ID type <span class="star">*</span></label>
+            <select id="idType" name="idType" required>
+              <option value="" data-i18n>Select…</option>
+              <option data-i18n value="Passport">Passport</option>
+              <option data-i18n value="National ID / Citizenship Card">National ID / Citizenship Card</option>
+              <option data-i18n value="Driving Licence">Driving Licence</option>
+              <option data-i18n value="Other Government ID">Other Government ID</option>
+            </select>
+            <div class="err" role="alert"></div>
+          </div>
+          <div class="field" data-f="passportId">
+            <label for="passportId" data-i18n>Passport or national ID number <span class="star">*</span></label>
+            <input type="text" id="passportId" name="passportId" autocomplete="off" autocapitalize="characters" required>
+            <div class="err" role="alert"></div>
+          </div>
+        </div>
+
+        <div class="grid2">
+<div class="field" data-f="nationality">
+          <label for="nationality" data-i18n>Nationality / country <span class="star">*</span></label>
+          <input type="text" id="nationality" name="nationality" autocomplete="off">
+          <div class="err" role="alert"></div>
+        </div>
+
+        <div class="reveal" id="visaWrap">
+          <div class="reveal-in">
+            <div class="field" data-f="visaExpiry">
+              <label for="visaExpiry" data-i18n>Nepal visa expiry date <small>(optional, for foreign guests)</small></label>
+              <input type="date" id="visaExpiry" name="visaExpiry">
+            </div>
+          </div>
+        </div>
+
+        </div>
+
+        <div class="field" data-f="passportPhoto">
+          <label id="photoLbl" for="passportPhoto" data-i18n>Passport or national ID photo <span class="star">*</span></label>
+          <div class="drop" id="drop">
+            <input type="file" id="passportPhoto" name="passportPhoto" accept="image/*">
+            <div class="drop-empty" id="dropEmpty">
+              <svg class="card-ico sm"><use href="#i-camera"></svg>
+              <b data-i18n>Tap to take or choose a photo</b>
+              <small data-i18n>Clear photo of the photo page · JPG / PNG / HEIC</small>
+            </div>
+            <div class="drop-filled hidden" id="dropFilled">
+              <img id="photoPrev" alt="Preview of uploaded ID">
+              <div class="pf-meta"><b id="photoName"></b><small id="photoSize"></small></div>
+              <button type="button" id="photoRemove" class="link-btn" data-i18n>Replace</button>
+            </div>
+          </div>
+          <div class="helper" data-i18n>🔒 Used only to verify your identity for registration. Large photos are shrunk automatically.</div>
+          <div class="err" role="alert"></div>
+        </div>
+      </section>
+
+      <!-- STEP 4 · CONFIRM -->
+      <section class="step" data-step="3" aria-labelledby="h3" hidden>
+        <h2 id="h3" data-i18n>Review &amp; confirm</h2>
+        <p class="step-sub" data-i18n>Please check everything. Tap <b>Edit</b> to change anything.</p>
+        <div id="summary" class="summary"></div>
+
+        <div class="field" data-f="termsAccepted">
+          <label class="terms">
+            <input type="checkbox" id="termsAccepted" name="termsAccepted" required>
+            <span data-i18n>I confirm that all information provided is correct. I understand that Hotel Hera Lodge will use these details to generate and email my official reservation confirmation PDF, and will store my ID photo securely for guest registration.</span>
+          </label>
+          <div class="err" role="alert"></div>
+        </div>
+        <div class="avail-note" role="note" data-i18n><b>Note:</b> Your reservation with us has been confirmed; however, the final availability of the room will be confirmed in person once you arrive at the Hotel.</div>
+        <div class="field" data-f="availabilityAck">
+          <label class="terms">
+            <input type="checkbox" id="availabilityAck" name="availabilityAck" required>
+            <span data-i18n>I understand that the final availability of the room will be confirmed in person when I arrive at Hotel Hera Lodge.</span>
+          </label>
+          <div class="err" role="alert"></div>
+        </div>
+        <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      </section>
+    </form>
+
+    <div class="bar" id="bar">
+      <button type="button" class="btn ghost" id="backBtn" data-i18n>Back</button>
+      <button type="button" class="restart" id="restartBtn"><span aria-hidden="true">↺</span> <span data-i18n>Start over</span></button>
+      <button type="button" class="btn primary" id="nextBtn"><span id="nextTxt">Continue</span><span class="spin" aria-hidden="true"></span></button>
+    </div>
+    <p class="credit credit-form"><span data-i18n>Design by</span> <a href="https://teamredesign.com" target="_blank" rel="noopener" data-i18n>Team Redesign</a></p>
+  </main>
+
+  <!-- ============ SUCCESS ============ -->
+  <section class="success hidden" id="success" aria-live="polite">
+    <div class="success-card">
+      <svg class="summit" viewBox="0 0 220 120" aria-hidden="true">
+        <path d="M10 112 80 34l30 34 24-24 76 68z" fill="#004e7b">
+        <path d="m80 34 14 16-9-3-8 8-8-8z" fill="#fff">
+        <path d="M80 34V6" stroke="#004e7a" stroke-width="3" stroke-linecap="round">
+        <path class="flagwave" d="M80 6l28 9-28 9z" fill="#61ac27">
+      </svg>
+      <h2 id="okTitle">Reservation received!</h2>
+      <p id="okText" class="muted"></p>
+      <div class="refs" id="okRefs"></div>
+      <div class="ok-actions">
+        <button class="btn primary" id="icsBtn" type="button" data-i18n>Add to calendar</button>
+        <a class="btn ghost" href="tel:+9779851090217" data-i18n>Call the hotel</a>
+        <button class="btn ghost" id="againBtn" type="button" data-i18n>New reservation</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>`;

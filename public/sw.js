@@ -1,5 +1,5 @@
 /* Hotel Hera Lodge service worker: offline shell + background-sync nudge for queued reservations */
-const VERSION = 'hhl-next-v2';
+const VERSION = 'hhl-next-v3';
 const SHELL = [
   '/',
   '/manifest.webmanifest',

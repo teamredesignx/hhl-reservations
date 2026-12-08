@@ -18,6 +18,7 @@ It was designed for guests of all reading and technology levels: large touch tar
 - Optional airport pickup, with the flight details collected in a ticket-style layout.
 - Photo upload for the guest's ID, shrunk automatically on the device before sending.
 - A review screen with **Edit** buttons, a **Start over** button, and a draft that is saved automatically if the page is closed.
+- **Three languages**: English, Nepali (नेपाली) and Hindi (हिन्दी). The switch sits at the top of the left panel; the logo and the big cover change with the language, and so do the confirmation PDF and the emails. The language is locked once the guest starts filling the form; **Start over** unlocks it.
 - Works **offline**: a reservation completed without internet is kept safely and sent when the connection returns.
 - Installable on a phone's home screen like an app (PWA).
 - A **PDF confirmation** emailed automatically, with booking confirmation and reference numbers.
@@ -70,10 +71,11 @@ The website itself stores no guest data. Reservations and documents live only in
 | `app/markup.ts` | The form's HTML (header, four steps, pop-ups, success screen) |
 | `app/ReservationApp.tsx` | Small client component that starts the form logic in the browser |
 | `app/globals.css` | All styling (laptop, tablet and phone layouts) |
+| `lib/i18n.ts` | All Nepali and Hindi wording (English text is the key), date formats, and the code that switches the page language |
 | `lib/reservation.ts` | Form logic: steps, checks, pickers, draft saving, Start over, offline queue, submit |
 | `public/sw.js` | Service worker (offline shell and queued reservations) |
 | `public/manifest.webmanifest` | App install settings (name, icons, colours) |
-| `public/assets`, `public/icons`, `public/fonts` | Logo, cover image, leaves, app icons, Montserrat font |
+| `public/assets`, `public/icons`, `public/fonts` | Logos and covers (`hhl-logo-<language>.svg`, `hhl-cover-<language>.svg`), leaves, app icons, Montserrat and Noto Sans Devanagari fonts |
 | `backend/Code.gs` | The complete Google Apps Script backend |
 | `backend/appsscript.json` | Apps Script settings (time zone, web app access) |
 | `backend/README.md` | Backend setup, safety and maintenance guide |
@@ -156,3 +158,10 @@ This project was designed and built by **Team Redesign X**, a website redesign s
 | **Based in** | Australia |
 
 &copy; 2026 Team Redesign X. All rights reserved. Built for Hotel Hera Lodge.
+
+## Languages
+
+- Wording lives in `lib/i18n.ts` (English text → Nepali, Hindi). To change or add a sentence, edit that table; the English text in `app/markup.ts` / `lib/reservation.ts` is the key.
+- Replace `public/assets/hhl-logo-nepali.svg` (currently a copy of the Hindi logo, as the Devanagari title is the same) if the hotel has a dedicated Nepali logo.
+- What the guest picks or types is saved in their language, exactly as filled: Nepali stays Nepali and Hindi stays Hindi in the Google Sheet (a **Language** column is added at the end). Booking numbers come from one shared counter, so they never depend on the language.
+- The backend (`backend/Code.gs`) writes the PDF, the guest email, the code email and its replies to the website in the guest's language. The hotel notice email stays in English.

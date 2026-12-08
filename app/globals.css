@@ -1,3 +1,4 @@
+@font-face{font-family:"Noto Sans Devanagari";src:url("/fonts/noto-devanagari-var.woff2") format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
 @font-face{font-family:"Montserrat";src:url("/fonts/montserrat-var.woff2") format("woff2");font-weight:400 900;font-display:swap}
 
 /* Brand palette taken from the Hotel Hera Lodge logo:
@@ -13,7 +14,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--blue);min-height:100vh;min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.5}
+body{margin:0;font-family:"Montserrat","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--blue);min-height:100vh;min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.5}
 .hidden{display:none!important}
 .accent{color:var(--leaf-l)}
 .ico{width:1.1em;height:1.1em;flex:none;vertical-align:-.15em}
@@ -46,7 +47,7 @@ h1{margin:0;text-align:center;white-space:nowrap;font-size:clamp(16px,4.7vw,30px
 /* same width as the lettering of the big title (the cover artwork's text is ~94% of the image) */
 .desk{margin-top:22px;margin-left:auto;margin-right:auto;width:calc(min(100%,var(--tw)) * .946);position:relative;left:calc(min(100%,var(--tw)) * -.0055);max-width:none;padding:16px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.22);box-shadow:0 14px 34px rgba(0,20,34,.3),inset 0 1px 0 rgba(255,255,255,.22);backdrop-filter:blur(8px)}
 .desk-title{display:flex;align-items:center;gap:10px;margin:0 0 10px 2px;font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#cfe6f4}
-.desk-title span{width:22px;height:3px;border-radius:3px;background:var(--leaf)}
+.desk-title span:not([data-i18n]){width:22px;height:3px;border-radius:3px;background:var(--leaf)}
 .desk-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .desk-tile{min-width:0}
 .desk-tile,.desk-wide{position:relative;display:flex;color:#fff;text-decoration:none;background:rgba(0,36,58,.38);border:1px solid rgba(255,255,255,.12);border-radius:14px;transition:transform .2s var(--ease),background .2s,border-color .2s}
@@ -386,7 +387,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
   .mobile-step{display:block;position:sticky;top:0;z-index:15;max-width:none!important;margin:-26px -20px 16px!important;padding:12px 20px 10px;background:rgba(240,247,252,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--ice)}
   .ms-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--navy)}
   .ms-row b{color:var(--leaf-d);font-size:15px;font-weight:800}
-  .ms-row span{font-weight:700}
+  .ms-row span:not([data-i18n]){font-weight:700}
   .ms-bar{height:7px;margin-top:8px;border-radius:7px;background:var(--ice);overflow:hidden}
   .ms-bar i{display:block;height:100%;width:25%;border-radius:7px;background:linear-gradient(90deg,var(--leaf-d),var(--leaf));transition:width .5s var(--ease)}
 }
@@ -777,3 +778,22 @@ input[type=time]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,78,1
 
 /* ---------- availability note on the confirm step ---------- */
 .avail-note{margin:14px 0 10px;padding:12px 14px;border-left:4px solid #e0a100;border-radius:10px;background:#fff6e0;color:#4a3b00;font-size:14px;line-height:1.6}
+
+/* ---------- LANGUAGE SWITCH + NEPALI / HINDI ---------- */
+.lang-switch{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 24px);right:20px;display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.92);border:1.5px solid rgba(0,78,122,.22);box-shadow:0 6px 16px rgba(0,36,58,.18)}
+.lang-switch button{border:0;background:transparent;color:var(--blue);font-weight:700;font-size:13px;line-height:1.2;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,opacity .2s}
+.lang-switch button:hover{background:rgba(0,78,122,.1)}
+.lang-switch button[aria-pressed="true"]{background:var(--blue);color:#fff;cursor:default}
+.lang-switch.locked button[aria-pressed="false"]{opacity:.45;cursor:not-allowed}
+.lang-switch.locked::before{content:"🔒";align-self:center;font-size:12px;padding:0 4px 0 7px}
+@media (max-width:420px){.lang-switch{right:12px}.lang-switch button{padding:7px 9px;font-size:12.5px}}
+/* hidden until the right language is on screen for returning Nepali / Hindi guests; always revealed after 3 seconds */
+html.i18n-wait .app{visibility:hidden;animation:i18nShow 0s linear 3s forwards}
+@keyframes i18nShow{to{visibility:visible}}
+/* Devanagari: letter-spacing would pull conjunct letters apart, and the script needs more line height than Latin */
+html:lang(ne) *,html:lang(hi) *{letter-spacing:0!important}
+html:lang(ne) .otp-in,html:lang(hi) .otp-in{letter-spacing:.5em!important}
+html:lang(ne) body,html:lang(hi) body{line-height:1.65}
+html:lang(ne) h1,html:lang(hi) h1{line-height:1.45}
+html:lang(ne) h2,html:lang(hi) h2{line-height:1.4;font-weight:800}
+html:lang(ne) .desk small,html:lang(hi) .desk small,html:lang(ne) .desk-title,html:lang(hi) .desk-title,html:lang(ne) .sum-head b,html:lang(hi) .sum-head b,html:lang(ne) .ref small,html:lang(hi) .ref small,html:lang(ne) .tp-group,html:lang(hi) .tp-group{text-transform:none;font-size:12.5px}
